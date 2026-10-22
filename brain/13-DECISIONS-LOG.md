@@ -1,0 +1,69 @@
+# 13 — Decisions log
+
+Newest decisions at the bottom. Add an entry whenever a confirmed decision changes. Statuses: `CONFIRMED`, `PROPOSED`, `PENDING`, `VERIFIED`.
+
+## Confirmed decisions
+
+| ID | Date | Decision | Reason | Status |
+|---|---|---|---|---|
+| D-001 | 2026-10-23 (initial commit) | Build a single-page static site with plain HTML/CSS/JS; no framework or backend. | Lead generation needs speed and simplicity; free static hosting; no data storage. | `CONFIRMED` |
+| D-002 | 2026-10-23 | Hindi is the default language; English is available through an in-page toggle. | Local audience; English for wider comprehension. | `CONFIRMED` |
+| D-003 | 2026-10-23 | Use navy `#0B1C2C`, electric yellow `#F4BD32`, and white as the brand palette. | Owner-supplied visual identity. | `CONFIRMED` |
+| D-004 | 2026-10-23 | Show two contact persons: the electrician and an enquiry coordinator. | Direct access to the tradesperson plus a routed enquiry path. | `CONFIRMED` |
+| D-005 | 2026-10-23 | The enquiry form prepares a WhatsApp message for the coordinator; the visitor must press Send. | No backend; WhatsApp is the practical local channel; no silent sending. | `CONFIRMED` |
+| D-006 | 2026-10-23 | Hide unconfigured contact buttons and show an honest setup message instead of broken links. | Avoid fake or dead contact paths. | `CONFIRMED` |
+| D-007 | 2026-10-23 | Do not invent contact details, reviews, prices, hours, certifications, or completed-work proof. Use honest placeholders. | Trust and accuracy. | `CONFIRMED` |
+| D-008 | 2026-10-23 | The site is for lead generation, not e-commerce. | Owner brief; no products, cart, or payments. | `CONFIRMED` |
+| D-009 | 2026-10-23 | Target free static hosting, preferably Cloudflare Pages. | Cost and simplicity; not yet deployed. | `CONFIRMED` as target; deployment `PENDING` |
+| D-010 | 2026-10-23 | Create this `brain/` knowledge base and a short root `README.md`; keep `README-HI-EN.md` as the detailed setup guide. | Preserve project context across sessions without duplicating everything. | `CONFIRMED` |
+| D-011 | 2026-10-23 | Keep `config.js` as the single runtime source for contact values. | One safe place to configure, no scattered numbers. | `CONFIRMED` |
+| D-012 | 2026-10-23 | Use `https://vinod-electrical-services.vercel.app/` as the canonical deployment URL for metadata, robots.txt, and sitemap until a custom domain is decided. | Owner provided the live Vercel URL; single host keeps canonical clean. | `CONFIRMED` |
+
+## Recommendations — not yet approved
+
+| ID | Date | Recommendation | Why | Status |
+|---|---|---|---|---|
+| R-001 | 2026-10-23 | Track `config.js` in Git before deployment. | It is currently untracked; a deploy would ship without contact configuration. | `PROPOSED` |
+| R-002 | 2026-10-23 | Align service copy with the confirmed catalogue: make sensor lighting and complete house/building work explicit. | Current cards omit those two items explicitly. | `PROPOSED` |
+| R-003 | 2026-10-23 | Add the real `assets/logo.png` and genuine project photos. | Current badge and panels are honest placeholders, not finished proof. | `PENDING` |
+| R-004 | 2026-10-23 | Add canonical, `og:image`, `robots.txt`, `sitemap.xml` after the domain exists. | They require a final URL. | `PROPOSED` |
+| R-005 | 2026-10-23 | Add `LocalBusiness`/`Electrician` JSON-LD only after verified NAP, hours, and area. | Avoid invalid or invented structured data. | `PROPOSED` |
+| R-006 | 2026-10-23 | Add a short privacy page before enabling analytics, email forms, or a CRM. | The current inline notice covers the WhatsApp path only. | `PROPOSED` |
+| R-007 | 2026-10-23 | Fix the optional email path so an invalid email submit does not show the WhatsApp setup notice. | Low impact while the email button is hidden, but misleading if enabled. | `PROPOSED` |
+| R-008 | 2026-10-23 | Add `_headers` security headers on Cloudflare Pages after testing. | Cheap hardening for a static site. | `PROPOSED` |
+| R-009 | 2026-10-23 | Confirm whether the mobile bar should prioritise the electrician instead of the coordinator. | Current code prefers the coordinator. | `PENDING` |
+
+## Open questions — owner input needed
+
+1. Electrician phone and WhatsApp numbers?
+2. Who is the enquiry coordinator, and may their name/number be published?
+3. Coordinator phone and WhatsApp numbers?
+4. Business email and Instagram URL, if any?
+5. Exact service area/radius and any localities to name?
+6. Operating hours, emergency availability, and response expectations?
+7. Pricing policy or call-out charge wording?
+8. Is the generated logo available as a file? Where is it?
+9. Which real photos are available, and is permission cleared?
+10. Will the GitHub repo be public or private?
+11. Custom domain preference?
+12. Should the site claim any certifications, licences, or years of experience? (Only with evidence.)
+13. Should the mobile bar prioritise the electrician?
+14. Should English get its own URL for search visibility?
+
+## Conflicts and discrepancies — flagged, not silently resolved
+
+| ID | Discrepancy | Current handling |
+|---|---|---|
+| C-001 | Confirmed catalogue includes LED/sensor lighting and complete house/building work; the page's four cards say "lighting" and "new-house fitting" without those explicit phrases. | Documented in [06](./06-CONTENT-HI-EN.md); owner decision needed before copy changes. |
+| C-002 | `README-HI-EN.md` describes an optional FormSubmit email path; `script.js` only enables it for endpoints beginning `https://formsubmit.app/f/`, and the path is untested. | Do not advertise email enquiries. Verify the provider before enabling. |
+| C-003 | `README-HI-EN.md` mentions WebP/JPG photos; the code references `.jpg` paths only. | Use `.jpg` for now, or update code and docs together. |
+| C-004 | The brief says a circular logo has been generated; no logo file exists in `assets/`. | Recorded as `PENDING`; inline badge remains. |
+| C-005 | `README-HI-EN.md` says contact numbers are blank; `config.js` is also untracked in Git, so the blank state is not even committed. | Add `config.js` intentionally before deployment. |
+| C-006 | The optional email path reuses the WhatsApp setup notice on an invalid submit. | Documented in [05](./05-CONTACT-AND-LEADS.md); fix if the email path is enabled. |
+| C-007 | Docs (D-009, [11](./11-DEPLOYMENT.md)) assumed Cloudflare Pages as the hosting target, but the owner confirmed on 2026-10-23 that the site is live on **Vercel** (`https://vinod-electrical-services.vercel.app/`). Cloudflare instructions remain as an option; Vercel is the actual host until an owner-reversible change. | Resolved in favour of reality: [11](./11-DEPLOYMENT.md) now records the Vercel URL as live. D-009 downgraded to an alternative. Ask the owner how the deployment is produced. |
+
+## Related
+
+- [00-START-HERE.md](./00-START-HERE.md)
+- [01-BUSINESS-PROFILE.md](./01-BUSINESS-PROFILE.md)
+- [14-TASKS-AND-PROGRESS.md](./14-TASKS-AND-PROGRESS.md)

@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+Disallow: /brain/
+Disallow: /AGENTS.md
+Disallow: /README.md
+
+Sitemap: https://vinod-electrical-services.vercel.app/sitemap.xml

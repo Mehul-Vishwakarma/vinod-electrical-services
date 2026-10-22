@@ -1,0 +1,50 @@
+# Agent instructions
+
+## Read first
+
+Before any significant coding, content, SEO, or deployment work, read [`brain/00-START-HERE.md`](brain/00-START-HERE.md). It is the map of the project's persistent knowledge base and source-of-truth rules.
+
+Then read the specific brain document for the task (business, contact/leads, content, SEO, architecture, security, testing, deployment, assets, decisions, tasks).
+
+## Project invariants
+
+- Public brand: **Vinod Electrical Services**; owner: **Vinod Kumar Vishwakarma**; location: **Shahdol, Madhya Pradesh**.
+- Hindi is the default language; English is an in-page toggle. Every new visible string needs both `data-hi` and `data-en` unless it is a proper noun.
+- Contact values live only in `config.js`, which is public client-side code. **Never add secrets, tokens, passwords, or private customer data.**
+- The form prepares a WhatsApp message for the enquiry coordinator; the visitor must press Send. Do not claim the site saves, emails, or confirms enquiries.
+- Do not invent phone numbers, addresses, prices, hours, reviews, ratings, certifications, or completed-work claims.
+- Unconfigured contact actions must stay hidden or show an honest setup message.
+- Placeholders and stock images must never be described as real completed work.
+- `config.js` is currently untracked in Git. Do not deploy without intentionally tracking it.
+
+## Working rules
+
+- Preserve the existing static stack (HTML/CSS/JS, no build step) unless the owner explicitly approves a change.
+- Keep the design system: navy `#0B1C2C`, electric yellow `#F4BD32`, white; Manrope/DM Sans/Noto Sans Devanagari.
+- Make focused changes. Do not rewrite working sections or add features outside the approved scope.
+- Update the owning brain document when behaviour, requirements, copy, assets, or deployment state changes.
+- Add an entry to [`brain/13-DECISIONS-LOG.md`](brain/13-DECISIONS-LOG.md) for a confirmed decision change.
+- Update [`brain/14-TASKS-AND-PROGRESS.md`](brain/14-TASKS-AND-PROGRESS.md) only at meaningful milestones, with evidence.
+- Mark status honestly: `CONFIRMED`, `PROPOSED`, `PENDING`, `VERIFIED`. Never mark work complete just because code was written.
+- Do not commit unless the owner explicitly asks. Never force-push or rewrite history.
+
+## Verification
+
+There is no test suite or build. Minimum checks after code changes:
+
+```powershell
+node --check script.js
+node --check config.js
+```
+
+Also:
+
+- Open the page through a local server (`python -m http.server 8000`) and test the changed flow.
+- Verify every in-page anchor still resolves.
+- Keep `data-hi` / `data-en` pairs in sync.
+- For contact changes, test on a real phone and send one complete WhatsApp enquiry.
+- Check the relevant sections of [`brain/10-TESTING-CHECKLIST.md`](brain/10-TESTING-CHECKLIST.md).
+
+## When two documents conflict
+
+Do not silently choose. Record the discrepancy as a `CONFLICT`/`C-00x` entry in [`brain/13-DECISIONS-LOG.md`](brain/13-DECISIONS-LOG.md) and ask the owner. Current open discrepancies are listed there.

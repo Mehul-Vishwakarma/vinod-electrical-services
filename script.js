@@ -159,6 +159,8 @@
   if (serviceArea) {
     document.querySelectorAll("[data-service-area]").forEach((el) => {
       el.textContent = serviceArea;
+      el.setAttribute("data-hi", serviceArea);
+      el.setAttribute("data-en", serviceArea);
     });
   }
 
@@ -202,6 +204,14 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && !mobileNav.hidden) closeNav();
     });
+    document.addEventListener("click", (e) => {
+      if (mobileNav.hidden) return;
+      if (mobileNav.contains(e.target) || navToggle.contains(e.target)) return;
+      closeNav();
+    });
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 700 && !mobileNav.hidden) closeNav();
+    });
   }
 
   /* ── Logo placeholder → real logo (assets/logo.png) ───────── */
@@ -225,6 +235,8 @@
 
   const form = $("enquiryForm");
   const notice = $("formNotice");
+  const waFallback = $("waFallback");
+  const waFallbackLink = $("waFallbackLink");
 
   function getValues() {
     const e = form.elements;
@@ -327,6 +339,10 @@
   /* ── Enquiry → coordinator WhatsApp ───────────────────────── */
 
   $("waFromForm").addEventListener("click", () => {
+    if (waFallback) {
+      waFallback.hidden = true;
+      if (waFallbackLink) waFallbackLink.removeAttribute("href");
+    }
     const v = getValues();
     const errs = collectErrors(v);
     if (Object.values(errs).some(Boolean)) {
@@ -339,6 +355,10 @@
       return;
     }
     const url = `https://wa.me/${target.replace("https://wa.me/", "")}?text=${encodeURIComponent(waMessage(v))}`;
+    if (waFallback && waFallbackLink) {
+      waFallbackLink.href = url;
+      waFallback.hidden = false;
+    }
     window.open(url, "_blank", "noopener,noreferrer");
     notify("noticeSentWhatsApp");
   });
