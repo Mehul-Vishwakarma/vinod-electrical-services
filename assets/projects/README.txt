@@ -1,0 +1,1 @@
+Place genuine, permission-cleared project photos here. Required names: hero-project.jpg, project-01.jpg, project-02.jpg, project-03.jpg. Do not present stock images as completed work.

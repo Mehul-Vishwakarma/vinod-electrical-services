@@ -1,0 +1,421 @@
+/*
+  Vinod Electrical Services — Shahdol, Madhya Pradesh
+  Behaviour:
+  · Hindi/English switching via [data-hi] / [data-en]
+  · Call/WhatsApp buttons stay hidden until valid numbers exist in config.js
+  · WhatsApp links: digits only, country code 91 added/verified
+  · Enquiry form: bilingual validation + readable WhatsApp message routed to
+    the enquiry coordinator. The site never sends anything by itself —
+    the visitor presses Send in WhatsApp.
+*/
+(() => {
+  "use strict";
+
+  const config = window.VKV_CONFIG || {};
+  const $ = (id) => document.getElementById(id);
+  let language = "hi";
+  let noticeState = null; // null | "setupNoWhatsApp" | "sentWhatsApp"
+
+  const T = {
+    hi: {
+      toggleAria: "English में बदलें",
+      navAria: "मोबाइल नेविगेशन",
+      coordinatorFallback: "Enquiry समन्वयक",
+      electricianAriaFallback: "विनोद जी (इलेक्ट्रिशियन)",
+      coordinatorAriaFallback: "Enquiry समन्वयक",
+      callAria: (who) => `${who} को कॉल करें`,
+      waAria: (who) => `${who} को WhatsApp करें`,
+      errors: {
+        customer_name: "कृपया अपना नाम लिखें।",
+        phone: "कृपया सही 10 अंकों का मोबाइल नंबर लिखें (जैसे 98XXXXXXXX)।",
+        locality: "कृपया काम का इलाका / लोकेशन लिखें।",
+        service: "कृपया काम का प्रकार चुनें।",
+        preferred_contact: "कृपया बताएँ कि आपको किस माध्यम पर संपर्क करना है।"
+      },
+      labels: {
+        name: "नाम",
+        phone: "मोबाइल नंबर",
+        locality: "इलाका / लोकेशन",
+        service: "काम का प्रकार",
+        details: "विवरण",
+        contact: "संपर्क का माध्यम"
+      },
+      contactCall: "कॉल",
+      msgHeader: "नई enquiry — Vinod Electrical Services",
+      noticeSetupNoWhatsApp:
+        "Enquiry coordinator का WhatsApp नंबर अभी config.js में सेट नहीं है, इसलिए फॉर्म से enquiry नहीं भेजी जा सकती। सेटअप पूरा होने पर यह बटन काम करेगा — तब तक ऊपर दिए किसी संपर्क विकल्प से बात करें।",
+      noticeSentWhatsApp:
+        "आपकी enquiry WhatsApp में तैयार है। WhatsApp खुलेगा — वहाँ 'Send' दबाएँ, तभी संदेश enquiry संपर्क तक जाएगा। यह वेबसाइट कुछ भी अपने-आप नहीं भेजती; enquiry न सेव होती है, न ईमेल।"
+    },
+    en: {
+      toggleAria: "Switch to Hindi",
+      navAria: "Mobile navigation",
+      coordinatorFallback: "Enquiry coordinator",
+      electricianAriaFallback: "Vinod ji (electrician)",
+      coordinatorAriaFallback: "the enquiry coordinator",
+      callAria: (who) => `Call ${who}`,
+      waAria: (who) => `WhatsApp ${who}`,
+      errors: {
+        customer_name: "Please enter your name.",
+        phone: "Please enter a valid 10-digit mobile number (e.g. 98XXXXXXXX).",
+        locality: "Please enter the area / locality of the job.",
+        service: "Please choose the type of work.",
+        preferred_contact: "Please choose how you would like to be contacted."
+      },
+      labels: {
+        name: "Name",
+        phone: "Phone number",
+        locality: "Area / locality",
+        service: "Service required",
+        details: "Details",
+        contact: "Preferred contact method"
+      },
+      contactCall: "Call",
+      msgHeader: "New enquiry — Vinod Electrical Services",
+      noticeSetupNoWhatsApp:
+        "The enquiry coordinator's WhatsApp number is not set in config.js yet, so the form enquiry cannot be prepared. This button will work once the setup is complete — meanwhile use any of the direct contact options above.",
+      noticeSentWhatsApp:
+        "Your enquiry is ready in WhatsApp. It opens now — press Send there so the enquiry coordinator actually receives it. The website never sends anything by itself; nothing is stored or emailed."
+    }
+  };
+
+  const txt = () => T[language];
+
+  /* ── Number validation ─────────────────────────────────────── */
+
+  const digitsOnly = (v) => String(v || "").replace(/\D/g, "");
+
+  // WhatsApp: digits only, country code 91. Accepts "91XXXXXXXXXX" or a
+  // 10-digit Indian mobile (91 is added automatically). Returns wa.me URL or "".
+  function whatsappHref(value) {
+    let d = digitsOnly(value);
+    if (/^[6-9]\d{9}$/.test(d)) d = "91" + d;
+    if (!/^91[6-9]\d{9}$/.test(d)) return "";
+    return `https://wa.me/${d}`;
+  }
+
+  // Call: digits only (8–15 digits), rendered as tel: with + prefix.
+  function telHref(value) {
+    const d = digitsOnly(value);
+    return /^\d{8,15}$/.test(d) ? `tel:+${d}` : "";
+  }
+
+  /* ── Contact buttons: hide unconfigured, link configured ───── */
+
+  function setLink(id, href) {
+    const el = $(id);
+    if (!el) return null;
+    if (href) {
+      el.hidden = false;
+      el.href = href;
+      const isWa = id.toLowerCase().includes("whatsapp");
+      el.target = isWa ? "_blank" : null;
+      if (isWa) el.rel = "noopener";
+      return el;
+    }
+    el.hidden = true;
+    el.removeAttribute("href");
+    return null;
+  }
+
+  const electrician = {
+    call: setLink("electricianCall", telHref(config.electricianPhone)),
+    wa: setLink("electricianWhatsApp", whatsappHref(config.electricianWhatsApp))
+  };
+  const coordinator = {
+    call: setLink("coordinatorCall", telHref(config.coordinatorPhone)),
+    wa: setLink("coordinatorWhatsApp", whatsappHref(config.coordinatorWhatsApp))
+  };
+
+  const electricianRow = $("electricianRow");
+  const coordinatorRow = $("coordinatorRow");
+  if (!electrician.call && !electrician.wa) electricianRow.hidden = true;
+  else electricianRow.hidden = false;
+  if (!coordinator.call && !coordinator.wa) coordinatorRow.hidden = true;
+  else coordinatorRow.hidden = false;
+
+  const electricianName = String(config.electricianDisplayName || "").trim() || "Vinod Kumar Vishwakarma";
+  const coordinatorNameFilled = String(config.coordinatorDisplayName || "").trim();
+
+  /* ── Email + Instagram methods (shown only when valid) ────── */
+
+  const businessEmail = String(config.businessEmail || "").trim();
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(businessEmail)) {
+    $("methodEmail").hidden = false;
+    const link = $("emailLink");
+    link.textContent = businessEmail;
+    link.href = `mailto:${businessEmail}`;
+  }
+  const instagram = String(config.instagramUrl || "").trim();
+  if (/^https:\/\/(www\.)?instagram\.com\//i.test(instagram)) {
+    $("methodInstagram").hidden = false;
+    $("instagramLink").textContent = "Instagram";
+    $("instagramLink").href = instagram;
+  }
+
+  /* ── Service area ─────────────────────────────────────────── */
+
+  const serviceArea = String(config.serviceArea || "").trim();
+  if (serviceArea) {
+    document.querySelectorAll("[data-service-area]").forEach((el) => {
+      el.textContent = serviceArea;
+    });
+  }
+
+  /* ── Mobile fixed contact bar ─────────────────────────────── */
+
+  const barCallHref = telHref(config.coordinatorPhone) || telHref(config.electricianPhone);
+  const barWaHref = whatsappHref(config.coordinatorWhatsApp) || whatsappHref(config.electricianWhatsApp);
+  const bar = $("contactBar");
+  if (barCallHref || barWaHref) {
+    bar.hidden = false;
+    document.body.classList.add("has-bar");
+    if (barCallHref) {
+      $("barCall").href = barCallHref;
+      $("barCall").hidden = false;
+    } else {
+      $("barCall").hidden = true;
+    }
+    if (barWaHref) {
+      $("barWhatsApp").href = barWaHref;
+      $("barWhatsApp").hidden = false;
+    } else {
+      $("barWhatsApp").hidden = true;
+    }
+  }
+
+  /* ── Mobile navigation ────────────────────────────────────── */
+
+  const navToggle = $("navToggle");
+  const mobileNav = $("mobileNav");
+  function closeNav() {
+    if (!mobileNav) return;
+    mobileNav.hidden = true;
+    navToggle.setAttribute("aria-expanded", "false");
+  }
+  if (navToggle && mobileNav) {
+    navToggle.addEventListener("click", () => {
+      mobileNav.hidden = !mobileNav.hidden;
+      navToggle.setAttribute("aria-expanded", String(!mobileNav.hidden));
+    });
+    mobileNav.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeNav));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !mobileNav.hidden) closeNav();
+    });
+  }
+
+  /* ── Logo placeholder → real logo (assets/logo.png) ───────── */
+
+  const logoSrc = "assets/logo.png";
+  const logoProbe = new Image();
+  logoProbe.addEventListener("load", () => {
+    document.querySelectorAll(".brand-mark").forEach((mark) => {
+      const img = document.createElement("img");
+      img.src = logoSrc;
+      img.alt = "";
+      mark.textContent = "";
+      mark.appendChild(img);
+    });
+    const fav = $("favicon");
+    if (fav) fav.href = logoSrc;
+  });
+  logoProbe.src = logoSrc;
+
+  /* ── Form: values, validation, error display ──────────────── */
+
+  const form = $("enquiryForm");
+  const notice = $("formNotice");
+
+  function getValues() {
+    const e = form.elements;
+    return {
+      name: String(e.customer_name.value || "").trim(),
+      phone: String(e.phone.value || "").trim(),
+      locality: String(e.locality.value || "").trim(),
+      service: String(e.service.value || "").trim(),
+      details: String(e.job_details.value || "").trim(),
+      contact: String(e.preferred_contact.value || "").trim()
+    };
+  }
+
+  function collectErrors(v) {
+    const errs = {};
+    if (!v.name) errs.customer_name = txt().errors.customer_name;
+    const phoneDigits = digitsOnly(v.phone);
+    // Indian mobile: 10 digits starting 6–9, optionally prefixed by 91.
+    if (!/^(91)?[6-9]\d{9}$/.test(phoneDigits)) errs.phone = txt().errors.phone;
+    if (!v.locality) errs.locality = txt().errors.locality;
+    if (!v.service) errs.service = txt().errors.service;
+    if (!v.contact) errs.preferred_contact = txt().errors.preferred_contact;
+    return errs;
+  }
+
+  function clearErrors() {
+    form.querySelectorAll(".field-error").forEach((el) => {
+      el.textContent = "";
+      el.classList.remove("visible");
+    });
+    form.querySelectorAll("[aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
+  }
+
+  function showErrors(errs) {
+    clearErrors();
+    let firstInput = null;
+    Object.entries(errs).forEach(([key, message]) => {
+      const errEl = $(`err_${key}`);
+      const input = $(`f_${key}`);
+      if (errEl) {
+        errEl.textContent = message;
+        errEl.classList.add("visible");
+      }
+      if (input) {
+        input.setAttribute("aria-invalid", "true");
+        if (!firstInput) firstInput = input;
+      }
+    });
+    if (firstInput) firstInput.focus();
+  }
+
+  ["f_customer_name", "f_phone", "f_locality", "f_service", "f_preferred_contact"].forEach((id) => {
+    const el = $(id);
+    if (!el) return;
+    el.addEventListener("input", () => {
+      const errEl = el.closest("label") ? el.closest("label").querySelector(".field-error") : null;
+      if (errEl) {
+        errEl.textContent = "";
+        errEl.classList.remove("visible");
+      }
+      el.removeAttribute("aria-invalid");
+    });
+    el.addEventListener("change", () => el.dispatchEvent(new Event("input")));
+  });
+
+  function notify(stateKey) {
+    noticeState = stateKey;
+    renderNotice();
+  }
+
+  function renderNotice() {
+    if (!noticeState) {
+      notice.hidden = true;
+      notice.textContent = "";
+      return;
+    }
+    notice.hidden = false;
+    notice.textContent = txt()[noticeState];
+  }
+
+  /* ── Readable WhatsApp message ────────────────────────────── */
+
+  function waMessage(v) {
+    const hi = language === "hi";
+    const contactLabel = hi
+      ? (v.contact === "Call" ? txt().contactCall : "WhatsApp")
+      : v.contact;
+    const lines = [
+      txt().msgHeader,
+      `${txt().labels.name}: ${v.name}`,
+      `${txt().labels.phone}: ${v.phone}`,
+      `${txt().labels.locality}: ${v.locality}`,
+      `${txt().labels.service}: ${v.service}`
+    ];
+    if (v.details) lines.push(`${txt().labels.details}: ${v.details}`);
+    lines.push(`${txt().labels.contact}: ${contactLabel}`);
+    return lines.join("\n");
+  }
+
+  /* ── Enquiry → coordinator WhatsApp ───────────────────────── */
+
+  $("waFromForm").addEventListener("click", () => {
+    const v = getValues();
+    const errs = collectErrors(v);
+    if (Object.values(errs).some(Boolean)) {
+      showErrors(errs);
+      return;
+    }
+    const target = whatsappHref(config.coordinatorWhatsApp);
+    if (!target) {
+      notify("noticeSetupNoWhatsApp");
+      return;
+    }
+    const url = `https://wa.me/${target.replace("https://wa.me/", "")}?text=${encodeURIComponent(waMessage(v))}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+    notify("noticeSentWhatsApp");
+  });
+
+  /* ── Optional email path (FormSubmit) — unchanged behaviour ─ */
+
+  const emailEndpoint = String(config.emailFormEndpoint || "").trim();
+  if (emailEndpoint.startsWith("https://formsubmit.app/f/")) {
+    $("emailSubmit").hidden = false;
+  }
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const v = getValues();
+    const errs = collectErrors(v);
+    if (Object.values(errs).some(Boolean)) {
+      showErrors(errs);
+      return;
+    }
+    if (!emailEndpoint.startsWith("https://formsubmit.app/f/")) {
+      notify("noticeSetupNoWhatsApp"); // kept simple: same guidance slot
+      return;
+    }
+    const subjectInput = document.createElement("input");
+    subjectInput.type = "hidden";
+    subjectInput.name = "_subject";
+    subjectInput.value = `Vinod Electrical Services enquiry: ${v.service}`;
+    form.appendChild(subjectInput);
+    const oldAction = form.action;
+    const oldMethod = form.method;
+    form.action = emailEndpoint;
+    form.method = "POST";
+    form.submit(); // native submission → provider shows its success/error page
+    form.action = oldAction;
+    form.method = oldMethod;
+  });
+
+  /* ── Hindi / English toggle ───────────────────────────────── */
+
+  const toggle = $("langToggle");
+
+  function applyLanguage(next) {
+    language = next;
+    document.documentElement.lang = language;
+    document.querySelectorAll("[data-hi][data-en]").forEach((el) => {
+      const value = el.getAttribute(`data-${language}`);
+      if (value !== null) el.innerHTML = value;
+    });
+    toggle.textContent = language === "hi" ? "EN" : "हि";
+    toggle.setAttribute("aria-label", txt().toggleAria);
+    if (navToggle) navToggle.setAttribute("aria-label", language === "hi" ? "मेनू खोलें या बंद करें" : "Open or close the menu");
+    if (mobileNav) mobileNav.setAttribute("aria-label", txt().navAria);
+
+    // Person names + grouping labels
+    $("electricianName").textContent = electricianName;
+    $("coordinatorName").textContent = coordinatorNameFilled || txt().coordinatorFallback;
+
+    // Accessible button labels with the person's name
+    setAria("electricianCall", txt().callAria(electricianName || txt().electricianAriaFallback));
+    setAria("electricianWhatsApp", txt().waAria(electricianName || txt().electricianAriaFallback));
+    const coordAriaName = coordinatorNameFilled || txt().coordinatorAriaFallback;
+    setAria("coordinatorCall", txt().callAria(coordAriaName));
+    setAria("coordinatorWhatsApp", txt().waAria(coordAriaName));
+
+    renderNotice();
+  }
+
+  function setAria(id, label) {
+    const el = $(id);
+    if (el) el.setAttribute("aria-label", label);
+  }
+
+  toggle.addEventListener("click", () => applyLanguage(language === "hi" ? "en" : "hi"));
+
+  /* ── Small misc: year ─────────────────────────────────────── */
+
+  $("year").textContent = new Date().getFullYear();
+
+  applyLanguage("hi");
+})();
