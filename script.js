@@ -13,7 +13,7 @@
 
   const config = window.VKV_CONFIG || {};
   const $ = (id) => document.getElementById(id);
-  let language = "hi";
+  let language = "en";
   let noticeState = null; // null | "setupNoWhatsApp" | "sentWhatsApp"
 
   const T = {
@@ -453,7 +453,7 @@
 
   $("year").textContent = new Date().getFullYear();
 
-  applyLanguage("hi");
+  applyLanguage("en");
 
   /* ── Progressive section reveals ─────────────────────────── */
 
