@@ -17,12 +17,11 @@ Supporting tokens exist in `styles.css` (`--navy2 #102b41`, `--navy3 #17364e`, `
 Note: some text uses darker amber values such as `#a77900`, `#9b7100`, `#b0810a`, `#936b00` on light backgrounds. Treat these as darker amber derivatives, not replacements for the brand yellow; verify contrast when changing them.
 
 ## Logo
+- Status: `CONFIRMED` — the owner-provided circular logo is now at `assets/logo.png` (320×320 PNG, ~129 KB; compressed from the 1254×1254 original, which is kept outside the repo). Added 2026-10-23.
 
-- Status: `PENDING` in the repository. A circular logo has been generated externally per the owner brief, but **no logo file exists in `assets/`** as of 2026-10-23.
 - Expected path: `assets/logo.png`.
-- Current behaviour: an inline navy/yellow badge (`V ⚡ K`) is rendered by HTML/CSS. On load, `script.js` probes `assets/logo.png`; if the image loads, it replaces the badge in the header and footer and switches the favicon.
-- Until the real file is added, do not describe the badge as the final logo and do not claim the favicon is the brand logo.
-- When adding the logo, use a square, high-resolution PNG with transparency or a circular-safe composition. The CSS crops it into a circle (`object-fit: cover`).
+- Current behaviour: `script.js` probes `assets/logo.png`; when it loads (it now exists), it replaces the header/footer badge and switches the favicon. The inline navy/yellow `V ⚡ K` badge stays as the no-JS/fallback view only.
+- The file is a square, circular-safe composition; the CSS crops it into a circle (`object-fit: cover`).
 
 ## Typography
 

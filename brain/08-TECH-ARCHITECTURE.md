@@ -37,7 +37,7 @@ vkv-electrical services/
         └── README.txt      # Legacy notes folder; the gallery was removed
 ```
 
-The six pages share the same header, contact bar, footer, and script tags, **duplicated by hand** — there is no build step or templating, so shared-markup edits must be applied to every page. `assets/logo.png` is expected by the code but **does not exist** yet; the inline monogram remains. No project photo assets are referenced anymore.
+The six pages share the same header, contact bar, footer, and script tags, **duplicated by hand** — there is no build step or templating, so shared-markup edits must be applied to every page. `assets/logo.png` (owner's circular logo, 320×320 PNG) exists and is auto-loaded by the logo probe. No project photo assets are referenced anymore.
 
 ## Load order
 
@@ -118,7 +118,7 @@ Before changing contact behaviour, set test values in `config.js`, run the serve
 ## Implementation notes and known technical issues
 
 - **`config.js` is tracked and served live** (HTTP `200`). It currently holds the owner-supplied electrician/enquiry number (D-023); email, Instagram, and the form endpoint stay empty. Keep it tracked so contact configuration ships.
-- **Missing assets cause 404s:** `assets/logo.png` is absent. The UI degrades gracefully (inline monogram), but the network panel will show one failed request. No project photos are referenced.
+- **Local assets:** `assets/logo.png` (present) and `assets/og-image.png` (present). The only asset that can 404 is the logo if it gets deleted; the UI degrades to the inline monogram. No project photos are referenced.
 - **The optional email path is untested** and shares the WhatsApp setup notice on an invalid submit; see [05-CONTACT-AND-LEADS.md](./05-CONTACT-AND-LEADS.md).
 - **`innerHTML` is used for language switching.** Safe today because only static `data-*` copy is injected. Never put user input or remote content into those attributes.
 - **Shared markup is duplicated by hand across six pages.** Any header/footer/nav/contact-bar edit must be repeated on every page or navigation diverges silently.

@@ -30,7 +30,7 @@ Do not mark a task complete because code was written. "Complete" requires the ve
 | Service-area page section | `area.html`; `.area-layout`; Google Maps search link | `IMPLEMENTED`; landmark accuracy `PENDING` |
 | Site nav across six pages at 900px breakpoint | every page's header + `styles.css` + `script.js` | `VERIFIED` structurally (same header markup everywhere); mobile menu device check `PENDING` |
 | Progressive section reveals and reduced-motion safety | `script.js` `IntersectionObserver`; `styles.css` | `VERIFIED` (single-page era); content visible without JS |
-| Honest logo fallback | inline badge; designed hero graphic | `VERIFIED` |
+| Honest logo fallback | `assets/logo.png` present; inline badge remains the no-JS/fallback view | `VERIFIED` structurally; visual check `PENDING` |
 | Mobile navigation, skip link, focus styles, reduced-motion support | every page / `styles.css` | `IMPLEMENTED`; accessibility test `PENDING` |
 | Business/design/requirements knowledge base | `brain/*.md` | `VERIFIED` for link integrity; mid-sync for the multi-page change (01/11/12/13/14 updated 2026-10-23) |
 | Root project overview + agent instructions | `README.md`, `README-HI-EN.md`, `AGENTS.md` | `VERIFIED` — revised for the multi-page, English-default site |
@@ -54,9 +54,9 @@ Do not mark a task complete because code was written. "Complete" requires the ve
 | 3 | ~~Set coordinator name, call + WhatsApp numbers~~ — **done 2026-10-23** | Owner | No separate coordinator; form targets the owner's number (D-023). |
 | 4 | Test every contact link on a real phone | Task 1 | Links are now live in `config.js`; include hero direct actions and the mobile bar. Also check `tel:+9752399005` dials correctly (10-digit form; switch to `919752399005` if not). |
 | 5 | Send one complete form enquiry to the owner's WhatsApp | Task 1 | Confirm the visitor must press Send and the message arrives. |
-| 6 | Add the real logo at `assets/logo.png` or approve the monogram as final | Owner asset | Loader already supports it (probes every page). |
+| 6 | ~~Add the real logo at `assets/logo.png`~~ — **done 2026-10-23** | — | Owner-supplied file placed (320×320, ~129 KB); header/footer/favicon swap enabled by the probe. Visual check on real device still pending. |
 | 7 | Confirm the `#area` landmark is accurate and approved for public directions | Owner | Landmark is directions-only and must not become structured-data NAP. |
-| 8 | Run the full responsive/accessibility/content test pass on real devices across all six pages | Tasks 1, 6–7 | Use [10](./10-TESTING-CHECKLIST.md). Covers language popup, nav, and forms per page. |
+| 8 | Run the full responsive/accessibility/content test pass on real devices across all six pages | Tasks 1, 7 | Use [10](./10-TESTING-CHECKLIST.md). Covers language popup, nav, logo swap, and forms per page. |
 | 9 | Deploy to Vercel and verify the live six-page upgrade | Tasks 1–8 | Update [11](./11-DEPLOYMENT.md) only after verification. |
 
 Project photos are no longer a task: the gallery was removed (D-019). Re-adding photos requires an owner decision first ([12](./12-ASSETS-AND-PHOTOS.md)).
@@ -83,7 +83,7 @@ Project photos are no longer a task: the gallery was removed (D-019). Re-adding 
 
 ## Blockers
 
-- **Owner input:** landmark confirmation, optional email/Instagram, logo file, deploy approval.
+- **Owner input:** landmark confirmation, optional email/Instagram, deploy approval.
 - **Approval:** the committed upgrade must not be pushed or deployed without explicit owner approval.
 - **Technical:** local upgrade not deployed; Vercel Git-integration behaviour not confirmed in the dashboard.
 - **Verification:** headless/code-level tests pass; real phone, screen reader, six-page visual pass, and end-to-end WhatsApp send are still `PENDING`.
@@ -113,7 +113,7 @@ Project photos are no longer a task: the gallery was removed (D-019). Re-adding 
 
 Then run the device pass on all six pages ([10](./10-TESTING-CHECKLIST.md)): language popup first visit + persistence, page navigation, contact links (note the 10-digit `tel:` form caveat in [05](./05-CONTACT-AND-LEADS.md)), the contact form with one complete WhatsApp enquiry, and the pricing wording.
 
-Remaining owner inputs: real `assets/logo.png`, landmark confirmation, optional email/Instagram.
+Remaining owner inputs: landmark confirmation, optional email/Instagram (logo done 2026-10-23).
 
 ## Related
 

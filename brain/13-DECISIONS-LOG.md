@@ -36,7 +36,7 @@ Newest decisions at the bottom. Add an entry whenever a confirmed decision chang
 |---|---|---|---|---|
 | R-001 | 2026-10-23 | Track `config.js` in Git before deployment. | It was untracked; a deploy would ship without contact configuration. | `VERIFIED` — tracked and served live empty |
 | R-002 | 2026-10-23 | Align service copy with the confirmed catalogue: make sensor lighting and complete house/building work explicit. | Current cards omit those two items explicitly. | `VERIFIED` — cards now include both; C-001 resolved |
-| R-003 | 2026-10-23 | Add the real `assets/logo.png` and genuine project photos. | Current badge and panels are honest placeholders, not finished proof. | `PENDING` |
+| R-003 | 2026-10-23 | Add the real `assets/logo.png` and genuine project photos. | Current badge and panels are honest placeholders, not finished proof. | Logo: **done 2026-10-23** (`assets/logo.png`, compressed). Photos: gallery removed — only if the owner ever re-approves photos. |
 | R-004 | 2026-10-23 | Add canonical, `og:image`, `robots.txt`, `sitemap.xml` after the domain exists. | They require a final URL. | `VERIFIED` — in repo and live for the Vercel URL |
 | R-005 | 2026-10-23 | Add `LocalBusiness`/`Electrician` JSON-LD only after verified NAP, hours, and area. | Avoid invalid or invented structured data. | `PROPOSED` |
 | R-006 | 2026-10-23 | Add a short privacy page before enabling analytics, email forms, or a CRM. | The current inline notice covers the WhatsApp path only. | `PROPOSED` |
@@ -53,7 +53,7 @@ Newest decisions at the bottom. Add an entry whenever a confirmed decision chang
 5. Exact service area/radius and any localities to name?
 6. Operating hours, emergency availability, and response expectations?
 7. ~~Pricing policy or call-out charge wording?~~ — **Resolved (2026-10-23, D-022):** no rates published; "decided after we discuss your work".
-8. Is the generated logo available as a file? Where is it?
+8. ~~Is the generated logo available as a file? Where is it?~~ — **Resolved (2026-10-23):** the owner dropped `Vinod-Electrical-Services-logo.png`; it is now at `assets/logo.png` (compressed).
 9. Which real photos are available, and is permission cleared? (Gallery removed; only if photos ever return.)
 10. Will the GitHub repo be public or private?
 11. Custom domain preference?
@@ -70,7 +70,7 @@ Newest decisions at the bottom. Add an entry whenever a confirmed decision chang
 | C-001 | Confirmed catalogue includes LED/sensor lighting and complete house/building work; the page's four cards say "lighting" and "new-house fitting" without those explicit phrases. | **Resolved 2026-10-23:** cards now explicitly include LED/sensor lighting and complete house/building fitting. See [06](./06-CONTENT-HI-EN.md). |
 | C-002 | `README-HI-EN.md` describes an optional FormSubmit email path; `script.js` only enables it for endpoints beginning `https://formsubmit.app/f/`, and the path is untested. | Do not advertise email enquiries. Verify the provider before enabling. |
 | C-003 | `README-HI-EN.md` mentions WebP/JPG photos; the code references `.jpg` paths only. | Use `.jpg` for now, or update code and docs together. |
-| C-004 | The brief says a circular logo has been generated; no logo file exists in `assets/`. | Recorded as `PENDING`; inline badge remains. |
+| C-004 | The brief says a circular logo has been generated; no logo file existed in `assets/`. | **Resolved 2026-10-23:** the owner-supplied file was placed, resized, and committed at `assets/logo.png`; [12](./12-ASSETS-AND-PHOTOS.md) records the original kept outside the repo. |
 | C-005 | `README-HI-EN.md` says contact numbers are blank; `config.js` was also untracked in Git, so the blank state was not even committed. | **Resolved 2026-10-23:** `config.js` is tracked and served live with blank values. `README-HI-EN.md` still describes the old state; treat the brain docs as current. |
 | C-006 | The optional email path reuses the WhatsApp setup notice on an invalid submit. | Documented in [05](./05-CONTACT-AND-LEADS.md); fix if the email path is enabled. |
 | C-007 | Docs (D-009, [11](./11-DEPLOYMENT.md)) assumed Cloudflare Pages as the hosting target, but the owner confirmed on 2026-10-23 that the site is live on **Vercel** (`https://vinod-electrical-services.vercel.app/`). Cloudflare instructions remain as an option; Vercel is the actual host until an owner-reversible change. | Resolved in favour of reality: [11](./11-DEPLOYMENT.md) now records the Vercel URL as live. D-009 downgraded to an alternative. Ask the owner how the deployment is produced. |

@@ -34,7 +34,7 @@ Number format: **digits only, country code 91**, e.g. `"91XXXXXXXXXX"` (12 digit
 
 ## 3. Logo
 
-Drop the circular logo file at `assets/logo.png` and every page automatically uses it in the header, footer and favicon. Until then a clearly-documented navy/yellow round badge stands in.
+The circular logo lives at `assets/logo.png` and every page automatically uses it in the header, footer and favicon (the inline badge is only the no-JS fallback).
 
 ## 4. Project photos — removed
 
@@ -68,7 +68,7 @@ Guide: https://developers.cloudflare.com/pages/get-started/git-integration/
 - [x] Electrician call + WhatsApp numbers set in `config.js` (owner-supplied, 2026-10-23)
 - [x] Enquiry coordinator name, call + WhatsApp numbers set (no separate coordinator — the owner's number receives the form enquiries)
 - [ ] Optional: business email, Instagram URL, service-area text
-- [ ] Logo file at `assets/logo.png`
+- [x] Logo file at `assets/logo.png` (added 2026-10-23)
 - [ ] Every advertised service actually offered
 - [ ] Every contact link tested on a real phone
 - [ ] One test WhatsApp enquiry sent end-to-end

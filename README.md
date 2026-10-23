@@ -11,7 +11,7 @@ The six-page site is implemented with the owner-supplied contact number configur
 - The owner-supplied electrician/enquiry number is set in `config.js` (no separate coordinator; the owner receives all enquiries); email and Instagram stay empty and their buttons stay hidden.
 - `config.js` is tracked in Git.
 - Contact links and the form still need one real-phone test with a complete WhatsApp enquiry.
-- The logo (`assets/logo.png`) is missing; the inline `V ⚡ K` badge is shown.
+- The owner's circular logo is in place at `assets/logo.png` (320×320 PNG, auto-loads in the header/footer/favicon).
 - The projects/photos section has been removed, so no project photos are requested.
 - A live Vercel deployment exists at `https://vinod-electrical-services.vercel.app/`, but it serves an older release; the six-page upgrade is **not deployed**. The owner has placed a deployment hold, and no custom domain is recorded.
 
@@ -80,7 +80,7 @@ styles.css        all styling, responsive rules, and view transitions
 script.js         language popup/toggle, navigation, form, contact wiring
 config.js         public contact configuration
 sitemap.xml       six page URLs
-assets/           social share image and logo (logo currently missing)
+assets/           social share image and the site logo
 brain/            persistent project knowledge base
 ```
 

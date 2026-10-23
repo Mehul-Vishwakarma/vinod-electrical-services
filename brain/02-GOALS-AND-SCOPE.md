@@ -68,7 +68,7 @@ No conversion may depend on a feature that does not exist (booking, payment, aut
 ## Future possibilities — `PROPOSED`, not approved
 
 - Replace placeholders with genuine project photos (the gallery was removed; needs an owner decision to return).
-- Add a logo file at `assets/logo.png` (already supported by the loader).
+- ~~Add a logo file at `assets/logo.png`~~ — **done 2026-10-23** (already supported by the loader).
 - Add a custom domain and Cloudflare Pages deployment.
 - Add `LocalBusiness` structured data **only after** verified name, address, phone, hours, and area exist.
 - Add `robots.txt` and `sitemap.xml` after the final URL is known.

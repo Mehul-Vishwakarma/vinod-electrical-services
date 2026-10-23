@@ -6,7 +6,7 @@
 
 | Asset | Expected path | Status |
 |---|---|---|
-| Logo | `assets/logo.png` | **Missing** — circular logo reportedly generated outside the repo, not present here |
+| Logo | `assets/logo.png` | **Present** — owner-supplied circular logo, 320×320 PNG, ~129 KB, added 2026-10-23 |
 | Favicon | Inline SVG data URI in every page's `<head>` | Present as a temporary navy/yellow bolt |
 | Hero visual | CSS/SVG electrical graphic (home page) | Present; no photo slot |
 | Project photos | — | **REMOVED.** The projects/gallery section was deleted; no photo slots exist. Re-adding one requires an explicit owner decision |
@@ -17,11 +17,10 @@ There are no real photographs in the repository. Never describe a placeholder or
 
 ## Logo
 
-- Drop the real circular logo at `assets/logo.png`.
-- `script.js` probes that path on load. If it loads, it replaces the `V ⚡ K` badge in the header/footer and sets the favicon to the same file.
+- The real circular logo is in place at `assets/logo.png` (owner-supplied file `Vinod-Electrical-Services-logo.png`, 1254×1254 original kept outside the repo; web copy resized to 320×320 PNG, ~129 KB, added 2026-10-23).
+- `script.js` probes that path on load. When it loads, it replaces the `V ⚡ K` badge in the header/footer and sets the favicon to the same file.
 - CSS renders the badge as a circle and crops the image with `object-fit: cover`.
-- Recommended file: square PNG, at least 512×512, transparent or with a safe circular composition, optimised under ~100 KB.
-- Do not rename the path unless you also update `script.js`.
+- To swap it later, replace `assets/logo.png` (square PNG, circular-safe composition, optimised well under ~150 KB). Do not rename the path unless you also update `script.js`.
 - If a true multi-size favicon is needed later, add the files and explicit `<link>` tags; the current loader only swaps to `logo.png`.
 
 ## Photo slots (removed)
@@ -62,9 +61,8 @@ The hero uses a deliberate navy/yellow graphic (grid, overlay, bolt SVG) rather 
 
 ## Missing-asset behaviour
 
-- The site does not break when `assets/logo.png` is missing; it shows the inline badge and designed hero graphic.
-- Browser DevTools will show a 404 for `assets/logo.png`. That is expected until the logo is added.
-- Do not "fix" the 404 by deleting the probing code; it is the hook for the real logo.
+- With `assets/logo.png` in place, the favicon swap is a square PNG with the logo's white background; tabs show the roundel. Only swap to a transparent-background file if the owner wants tab-corner differences removed.
+- If the logo path ever breaks, the site does not break; it shows the inline badge again, and DevTools shows one 404. That is the graceful fallback — do not delete the probing code.
 
 ## Related
 

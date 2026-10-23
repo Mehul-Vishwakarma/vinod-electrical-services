@@ -23,7 +23,7 @@ Git state (`VERIFIED` 2026-10-23):
 ## Prerequisites before the next deploy (still open)
 
 1. ~~Configure real contact values in `config.js`~~ — **done 2026-10-23** (owner-supplied number; D-023). Real-phone test still pending.
-2. Add the real logo, or intentionally keep the inline monogram ([12-ASSETS-AND-PHOTOS.md](./12-ASSETS-AND-PHOTOS.md)).
+2. ~~Add the real logo~~ — **done 2026-10-23** (`assets/logo.png`, compressed from the owner's 1254×1254 original; [12](./12-ASSETS-AND-PHOTOS.md)).
 3. Confirm the landmark may be published, or adjust the copy before release ([07](./07-SEO-AND-LOCAL.md)).
 4. Test the multi-page navigation and language popup on a real phone ([10](./10-TESTING-CHECKLIST.md)).
 5. Get explicit owner approval to push/deploy the current upgrade.
