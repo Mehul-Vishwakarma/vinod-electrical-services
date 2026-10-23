@@ -414,3 +414,10 @@ body.modal-open{overflow:hidden}
   .trust-item{padding:14px 18px}
   .trust-item:first-child{padding-left:18px}
 }
+
+.site-header {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}

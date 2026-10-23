@@ -566,5 +566,89 @@
     }, 5000);
   }
 
-  setupReveals();
+  
+
+  // Back to top button
+  const backToTop = ;
+  if (backToTop) {
+    // Show/hide button on scroll
+    window.addEventListener("scroll", () => {
+      if (window.pageYOffset > 300) {
+        backToTop.style.opacity = "1";
+        backToTop.style.visibility = "visible";
+        backToTop.style.transform = "translateY(0)";
+      } else {
+        backToTop.style.opacity = "0";
+        backToTop.style.visibility = "hidden";
+        backToTop.style.transform = "translateY(10px)";
+      }
+    });
+    // Scroll to top on click
+    backToTop.addEventListener("click", (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+setupReveals();
+
+  // Back to top button
+  const backToTop = $("back-to-top");
+  if (backToTop) {
+    window.addEventListener("scroll", () => {
+      if (window.pageYOffset > 300) {
+        backToTop.style.opacity = "1";
+        backToTop.style.visibility = "visible";
+        backToTop.style.transform = "translateY(0)";
+      } else {
+        backToTop.style.opacity = "0";
+        backToTop.style.visibility = "hidden";
+        backToTop.style.transform = "translateY(10px)";
+      }
+    });
+    backToTop.addEventListener("click", (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  // Back to top button
+  const backToTop = ;
+  if (backToTop) {
+    window.addEventListener("scroll", () => {
+      if (window.pageYOffset > 300) {
+        backToTop.style.opacity = "1";
+        backToTop.style.visibility = "visible";
+        backToTop.style.transform = "translateY(0)";
+      } else {
+        backToTop.style.opacity = "0";
+        backToTop.style.visibility = "hidden";
+        backToTop.style.transform = "translateY(10px)";
+      }
+    });
+    backToTop.addEventListener("click", (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
 })();
+
+  // Back to top button
+  const backToTop = ;
+  if (backToTop) {
+    window.addEventListener("scroll", () => {
+      if (window.pageYOffset > 300) {
+        backToTop.style.opacity = "1";
+        backToTop.style.visibility = "visible";
+        backToTop.style.transform = "translateY(0)";
+      } else {
+        backToTop.style.opacity = "0";
+        backToTop.style.visibility = "hidden";
+        backToTop.style.transform = "translateY(10px)";
+      }
+    });
+    backToTop.addEventListener("click", (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+}
