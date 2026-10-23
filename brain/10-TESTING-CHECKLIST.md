@@ -13,44 +13,51 @@
 | 2026-10-23 | Empty-config and fake-config behavior | `VERIFIED` at code level: contact UI hidden with empty config; hero direct, coordinator bar priority, call/WhatsApp URLs, form target, fallback, language ARIA, and setup/validation notices work with fake numbers. |
 | 2026-10-23 | Motion and no-JS safety | `VERIFIED`: reduced motion leaves zero pending reveals; reveal fallback completes; no reveal classes are applied without JS, so content stays visible. |
 | 2026-10-23 | Live deployment check | `VERIFIED`: page/config/robots/sitemap/og-image return `200`; CSP and security headers active; live page is the previous release and does **not** yet include the local upgrade. |
+| 2026-10-23 | Multi-page split verification | `VERIFIED` statically: all six pages pass — one `h1` each; `data-hi`/`data-en` counts equal per page (home 62, services 39, about 32, area 34, faq 38, contact 67); no dead in-page anchors; every internal `*.html` link target exists; no page references the removed `#projects`. `node --check` passes for `script.js` and `config.js`. **Browser/device testing of the six pages is still `PENDING`.** |
 
 Known expected failures before configuration:
 
 - `assets/logo.png` absent → logo probe falls back to the inline badge.
-- `assets/projects/project-01..03.jpg` absent → placeholder panels and failed image requests. `hero-project.jpg` is no longer referenced.
 - All contact values empty → hero direct actions, contact cards, and mobile bar hidden; form cannot open WhatsApp.
 
 ## 1. Static and structure checks
 
 - [ ] `node --check script.js` passes.
 - [ ] `node --check config.js` passes.
-- [ ] Every nav/footer `href="#..."` points to an existing `id`.
-- [ ] Every `data-hi` element has a matching `data-en` and vice versa.
-- [ ] No broken local paths in `index.html`, `styles.css`, or `script.js`.
+- [ ] Every nav/footer in-page `href="#..."` points to an existing `id` (including `#top`, `#main`).
+- [ ] Every internal `*.html` link target exists (all six pages).
+- [ ] Every page has exactly one `<h1>` and its own title, meta description, and canonical.
+- [ ] `FAQPage` JSON-LD exists on `faq.html` only and matches the visible FAQ copy.
+- [ ] Every `data-hi` element has a matching `data-en` and vice versa, on all six pages.
+- [ ] No broken local paths in any HTML page, `styles.css`, or `script.js`.
+- [ ] No page references the removed `#projects` section.
 - [ ] No secrets, tokens, or customer data in the repo or `config.js`.
 - [ ] `config.js` is tracked in Git before deployment.
 - [ ] Only intended files are staged; no OS/editor junk.
 
 ## 2. Functional tests
 
-### Language toggle
+### Language popup and toggle
 
-- [ ] Page loads in English; `<html lang="en">`; the static HTML text is English before JS runs.
-- [ ] Toggle switches all visible copy to Hindi; `<html lang="hi">`.
-- [ ] Toggle back restores English.
+- [ ] Home loads in English; `<html lang="en">`; the static HTML text is English before JS runs.
+- [ ] First visit to `index.html` shows the language popup: English / हिंदी / "Skip (English)".
+- [ ] Choosing हिंदी applies Hindi immediately and persists to other pages.
+- [ ] Choosing English or Skip keeps English and remembers the choice (popup does not return).
+- [ ] `Escape` and clicking the backdrop both skip to English.
+- [ ] With a stored choice or `?lang=hi`, the popup does not appear and the language is applied on every page.
+- [ ] Toggle switches all visible copy to Hindi; `<html lang="hi">`; toggling back restores English and persists.
 - [ ] No untranslated visible strings (except proper nouns).
 - [ ] Validation errors and notices follow the current language.
 - [ ] `<em>` emphasis survives the switch (no raw HTML text).
-- [ ] Reload returns to English (current expected behaviour).
 
-### Navigation
+### Navigation (multi-page)
 
-- [ ] All six desktop nav links scroll to the correct section.
-- [ ] Header CTA scrolls to contact.
+- [ ] Desktop nav links (Services, About, Service Area, FAQ, Contact) open the correct pages, and the current page shows `aria-current="page"`.
+- [ ] Brand link returns to `index.html`; footer "Back to top" scrolls up; header CTA opens `contact.html`.
+- [ ] View Transitions render a smooth cross-fade in supporting browsers; pages still navigate normally in others.
 - [ ] Mobile hamburger opens/closes the menu; `aria-expanded` follows state.
 - [ ] Menu closes on link click and on `Escape`.
 - [ ] Skip link appears on first Tab and jumps to main content.
-- [ ] Brand link returns to top.
 
 ### Contact actions
 

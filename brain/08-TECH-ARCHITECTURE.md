@@ -14,14 +14,19 @@ All technical statements below were checked against the repository on 2026-10-23
 
 ```text
 vkv-electrical services/
-├── index.html              # Single page, all markup and bilingual copy
+├── index.html              # Home page
+├── services.html           # Services listing page
+├── about.html              # Process ("how it works") page
+├── area.html               # Service area page
+├── faq.html                # FAQ page; carries the FAQPage JSON-LD
+├── contact.html            # Contact/enquiry page
 ├── styles.css              # All styling, responsive rules, brand tokens
-├── script.js               # Config wiring, language toggle, nav, form, WhatsApp, reveals
+├── script.js               # Config wiring, language popup/toggle, nav, form, WhatsApp, reveals
 ├── config.js               # Public runtime contact configuration
 ├── vercel.json             # Vercel security headers and internal-doc noindex
 ├── _headers                # Portable static-host security headers
 ├── robots.txt              # Crawl rules and sitemap URL
-├── sitemap.xml             # Single-page sitemap
+├── sitemap.xml             # Six-URL sitemap (one per page)
 ├── README.md               # Short project overview
 ├── README-HI-EN.md         # Original bilingual setup/launch guide
 ├── AGENTS.md               # Instructions for coding agents
@@ -29,10 +34,10 @@ vkv-electrical services/
 └── assets/
     ├── og-image.png        # 1200×630 social preview card
     └── projects/
-        └── README.txt      # Photo instructions; no project photos present yet
+        └── README.txt      # Legacy notes folder; the gallery was removed
 ```
 
-`assets/logo.png` is expected by the code but **does not exist** yet; the inline monogram remains. `assets/projects/hero-project.jpg` is no longer referenced by the current design ([12-ASSETS-AND-PHOTOS.md](./12-ASSETS-AND-PHOTOS.md)).
+The six pages share the same header, contact bar, footer, and script tags, **duplicated by hand** — there is no build step or templating, so shared-markup edits must be applied to every page. `assets/logo.png` is expected by the code but **does not exist** yet; the inline monogram remains. No project photo assets are referenced anymore.
 
 ## Load order
 
@@ -74,17 +79,17 @@ An IIFE with `"use strict"`, about 480 lines:
 
 1. **Translation dictionary** `T.hi` / `T.en` for dynamic strings (errors, notices, labels).
 2. **Number normalisation** — `whatsappHref()` and `telHref()` validate and build links.
-3. **Contact wiring** — `setLink()` shows/hides buttons; rows and groups hide when neither action is valid. Generated WhatsApp links get `rel="noopener noreferrer"`.
-4. **Hero direct actions** — `#heroCall` / `#heroWhatsApp` use the electrician numbers; `#heroDirect` stays hidden unless at least one is valid.
-5. **Optional methods** — email and Instagram are shown only for valid patterns.
+3. **Contact wiring** — `setLink()` shows/hides buttons; rows and groups hide when neither action is valid. Generated WhatsApp links get `rel="noopener noreferrer"`. All page-only lookups (`electricianRow`, `coordinatorRow`, `methodEmail`, `methodInstagram`, form elements, person names, contact bar) are null-guarded, so the same script runs safely on every page.
+4. **Hero direct actions** — `#heroCall` / `#heroWhatsApp` use the electrician numbers; `#heroDirect` stays hidden unless at least one is valid (home page only the hero exists there).
+5. **Optional methods** — email and Instagram are shown only for valid patterns (contact page only).
 6. **Service area** — replaces every `[data-service-area]` and mirrors the value into `data-hi`/`data-en` so the language pass does not overwrite it.
-7. **Mobile bar** — prefers coordinator number, then electrician.
+7. **Mobile bar** — present on every page; prefers coordinator number, then electrician.
 8. **Mobile navigation** — toggle, close on link click, `Escape`, outside click, resize above 900px, `aria-expanded`.
 9. **Logo probe** — loads `assets/logo.png`; on success replaces `.brand-mark` contents and the favicon.
-10. **Form validation** — required fields, Indian mobile pattern, inline errors, focus management.
+10. **Form validation** (contact page only, null-guarded) — required fields, Indian mobile pattern, inline errors, focus management.
 11. **WhatsApp message** — builds a localized multi-line message and opens `wa.me` with encoded text.
 12. **Optional email** — native POST to FormSubmit when configured.
-13. **Language toggle** — runs `applyLanguage("en")` on load (English default), swaps `[data-hi][data-en]` via `innerHTML`, and updates `<html lang>`, ARIA labels, and notices.
+13. **Language persistence + toggle** — `savedLanguage()` reads `?lang=` then `localStorage` (`vkv-lang`); `rememberLanguage()` stores the choice; `applyLanguage(initialLanguage || "en")` runs on load (English default), swaps `[data-hi][data-en]` via `innerHTML`, and updates `<html lang>`, ARIA labels, and notices. `#langModal` on the home page shows the first-visit popup (English / हिंदी / Skip (English), Escape or backdrop = Skip) whenever no choice is stored; Escape also unlocks scroll via `body.modal-open`.
 14. **Progressive reveals** — `IntersectionObserver` on `[data-reveal]`; only below-fold sections are hidden first, reduced motion is skipped, and a 5-second fallback reveals everything.
 15. **Footer year** — current year at runtime.
 
@@ -92,10 +97,10 @@ An IIFE with `"use strict"`, about 480 lines:
 
 - CSS custom properties in `:root` for the palette, width, and tokens.
 - Mobile-first base. The original `max-width: 980px` / `700px` rules remain, with an additive layer using `900px` (nav/menu), `700px` (single-column layouts), `420px`, and `380px` compact adjustments.
-- Google Fonts are loaded via preconnect + `<link>` in `index.html`, not CSS `@import`.
+- Google Fonts are loaded via preconnect + `<link>` in every page's `<head>`, not CSS `@import`.
 - `prefers-reduced-motion` disables transitions, smooth scroll, and reveal animation; `@media print` simplifies the page.
-- A "component additions" block at the end holds the newer tokens, hero direct actions, service-card polish, area card, footer, contact readability, and progressive reveals.
-- `body.has-bar` adds bottom padding on mobile when the contact bar is visible.
+- A "component additions" block at the end holds the newer tokens, hero direct actions, service-card polish, area card, footer, contact readability, progressive reveals, the multi-page layer (`@view-transition` cross-document navigation, `.page-hero`, `.trust-strip`, `.cta-band`, `.hero-badge`), and the language popup styles.
+- `body.has-bar` adds bottom padding on mobile when the contact bar is visible; `body.modal-open` locks scroll during the language popup.
 
 ## Local development
 
@@ -113,22 +118,25 @@ Before changing contact behaviour, set test values in `config.js`, run the serve
 ## Implementation notes and known technical issues
 
 - **`config.js` is tracked and served live** (HTTP `200`, all values empty). Keep it tracked so contact configuration ships.
-- **Missing assets cause 404s:** `assets/logo.png` and `assets/projects/project-01..03.jpg` are absent. The UI degrades gracefully (inline monogram, placeholder panels), but the network panel will show failed requests.
+- **Missing assets cause 404s:** `assets/logo.png` is absent. The UI degrades gracefully (inline monogram), but the network panel will show one failed request. No project photos are referenced.
 - **The optional email path is untested** and shares the WhatsApp setup notice on an invalid submit; see [05-CONTACT-AND-LEADS.md](./05-CONTACT-AND-LEADS.md).
 - **`innerHTML` is used for language switching.** Safe today because only static `data-*` copy is injected. Never put user input or remote content into those attributes.
+- **Shared markup is duplicated by hand across six pages.** Any header/footer/nav/contact-bar edit must be repeated on every page or navigation diverges silently.
+- **Language persistence relies on `localStorage`** (`vkv-lang`); private/incognito modes that clear storage re-show the popup, which is acceptable. `?lang=` overrides are remembered on next visit through the same key.
 - **No cache busting/versioning.** Static hosts may cache `styles.css`/`script.js`; use a hard refresh or invalidate the deployment after changes. A stale CSS cache caused a false mobile-menu failure during headless testing; disabling cache confirmed the rule was correct.
 - **Security headers and CSP are in `vercel.json` and `_headers`** and were `VERIFIED` live on 2026-10-23; see [09-SECURITY-AND-PRIVACY.md](./09-SECURITY-AND-PRIVACY.md).
 - **No service worker/PWA, no offline support.**
-- **JavaScript is required for mobile navigation and contact actions.** Without JS the page still displays English content and desktop anchors work, but the hamburger, Hindi toggle, config-gated actions, and form do nothing. Reveals are not applied without JS, so content stays visible.
-- **No dedicated tests or lint config.** `node --check script.js` and `node --check config.js` catch syntax errors; use the temporary static verifier for anchors/bilingual/local references.
+- **JavaScript is required for mobile navigation, contact actions, and the language toggle.** Without JS every page still displays English content and page links work, but the hamburger, popup/toggle, config-gated actions, and form do nothing. Reveals are not applied without JS, so content stays visible.
+- **No dedicated tests or lint config.** `node --check script.js` and `node --check config.js` catch syntax errors; use the temporary static verifier for anchors/bilingual/local references across all six pages.
 
 ## Change impact map
 
 | Change | Also update |
 |---|---|
 | Contact fields or routing | `config.js`, [05](./05-CONTACT-AND-LEADS.md), [10](./10-TESTING-CHECKLIST.md), [14](./14-TASKS-AND-PROGRESS.md) |
-| New visible copy | `index.html` + `script.js` if dynamic, [06](./06-CONTENT-HI-EN.md) |
-| New section/anchor | `index.html`, nav links, [04](./04-WEBSITE-STRUCTURE.md) |
+| New visible copy | The relevant page(s) + `script.js` if dynamic, [06](./06-CONTENT-HI-EN.md) — remember `data-hi`/`data-en` pairs |
+| Shared header/footer/nav/contact-bar edit | All six HTML pages, [04](./04-WEBSITE-STRUCTURE.md) |
+| New page | New HTML file, nav links on all six pages, `sitemap.xml`, [04](./04-WEBSITE-STRUCTURE.md), [07](./07-SEO-AND-LOCAL.md) |
 | New colours/fonts | `styles.css`, [03](./03-BRAND-IDENTITY.md) |
 | New asset paths | [12](./12-ASSETS-AND-PHOTOS.md) |
 | Deployment/domain | [07](./07-SEO-AND-LOCAL.md), [11](./11-DEPLOYMENT.md) |

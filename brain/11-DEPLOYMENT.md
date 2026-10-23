@@ -6,16 +6,17 @@
 
 - **URL:** `https://vinod-electrical-services.vercel.app/` (Vercel free subdomain).
 - **Live check `VERIFIED` 2026-10-23:** the page, `config.js`, `robots.txt`, `sitemap.xml`, and `assets/og-image.png` all return HTTP `200`. `config.js` is served with all contact values empty, so contact actions are hidden live (honest state, D-006).
-- **Live release:** the previous release (`c811bd9`). The live title is `Vinod Electrical Services | Shahdol, Madhya Pradesh`, and the live page does **not** contain `#area`, hero direct actions, or deferred scripts. The newer working-tree upgrade is **not deployed**.
-- **Security headers `VERIFIED` live:** `vercel.json` headers are active, including CSP and HSTS ([09](./09-SECURITY-AND-PRIVACY.md)).
-- **Deployment trigger is not fully documented:** GitHub remote exists and pushes have previously produced a Vercel deployment, but the Vercel project's Git integration has not been inspected in the dashboard. Confirm before relying on push-to-deploy.
+- **Live release:** the previous release (`c811bd9`). The live site is still the old single page. The newer working-tree upgrade (six pages, experience highlight, language popup) is **not deployed**.
 
 Git state (`VERIFIED` 2026-10-23):
 
 - Local branch: `main`; remote `origin` = `https://github.com/Mehul-Vishwakarma/vkv-electrical-services.git`.
-- Commits: `e807608` (initial), `c811bd9` (previous live release).
-- Working tree has uncommitted changes to `index.html`, `styles.css`, and `script.js` (the current upgrade). `config.js` is tracked and unchanged.
-- **Per owner instructions, do not commit, push, or deploy the current upgrade without explicit approval.** Pushing to `main` may deploy.
+- Commits: `e807608` (initial), `c811bd9` (previous live release), then local commits `1395045` (site upgrade), `62c8da2` (brain sync), `c0bfcab` (English default), `8e5e09d` (docs), followed by the current multi-page/experience/language work.
+- All changes are **committed locally but not pushed**. Pushing to `main` may deploy.
+- **Security headers `VERIFIED` live:** `vercel.json` headers are active, including CSP and HSTS ([09](./09-SECURITY-AND-PRIVACY.md)).
+- **Deployment trigger is not fully documented:** pushes have previously produced a Vercel deployment, but the Vercel project's Git integration has not been inspected in the dashboard. Confirm before relying on push-to-deploy.
+
+`HOLD`: the standing owner instruction is **“Do not deploy.”** Treat the local upgrade as review-ready, not released.
 
 `HOLD`: the latest owner instruction was **“Do not deploy.”** Treat the local upgrade as review-ready, not released.
 
@@ -23,9 +24,10 @@ Git state (`VERIFIED` 2026-10-23):
 
 1. Configure real contact values in `config.js` ([05-CONTACT-AND-LEADS.md](./05-CONTACT-AND-LEADS.md)).
 2. Add the real logo, or intentionally keep the inline monogram ([12-ASSETS-AND-PHOTOS.md](./12-ASSETS-AND-PHOTOS.md)).
-3. Confirm the `#area` landmark may be published, or adjust the copy before release ([07](./07-SEO-AND-LOCAL.md)).
-4. Get explicit owner approval to commit/push/deploy the current upgrade.
-5. Run a real-phone and one complete WhatsApp enquiry test after configuration ([10](./10-TESTING-CHECKLIST.md)).
+3. Confirm the landmark may be published, or adjust the copy before release ([07](./07-SEO-AND-LOCAL.md)).
+4. Test the multi-page navigation and language popup on a real phone ([10](./10-TESTING-CHECKLIST.md)).
+5. Get explicit owner approval to push/deploy the current upgrade.
+6. Run a real-phone and one complete WhatsApp enquiry test after configuration ([10](./10-TESTING-CHECKLIST.md)).
 
 ## GitHub repository — `DONE`
 
@@ -34,7 +36,7 @@ The repository already exists at `https://github.com/Mehul-Vishwakarma/vkv-elect
 ```powershell
 git status
 git diff
-git add index.html styles.css script.js config.js
+git add index.html services.html about.html area.html faq.html contact.html styles.css script.js config.js sitemap.xml
 git commit -m "Describe the change"
 git push origin main
 ```
@@ -88,7 +90,7 @@ If the dashboard requires a different output setting for a root-level static sit
 - [ ] Configure and test contact values.
 - [ ] Get explicit approval to commit/push the current local upgrade (no deploy without approval).
 - [ ] Confirm with the owner how the Vercel deployment is produced (Git import or CLI) and document the update flow.
-- [ ] After the next deploy, run the full live pass (mobile, desktop, language toggle, `#area`, contact links, one complete WhatsApp enquiry).
+- [ ] After the next deploy, run the full live pass (mobile, desktop, language popup/toggle, all six pages, contact links, one complete WhatsApp enquiry).
 - [ ] Choose and connect a custom domain (optional).
 
 ## Related

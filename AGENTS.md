@@ -9,13 +9,15 @@ Then read the specific brain document for the task (business, contact/leads, con
 ## Project invariants
 
 - Public brand: **Vinod Electrical Services**; owner: **Vinod Kumar Vishwakarma**; location: **Shahdol, Madhya Pradesh**.
-- English is the default language; Hindi is available through the in-page toggle. Every new visible string needs both `data-hi` and `data-en` unless it is a proper noun.
+- The site is **multi-page**, not a single page: `index.html` (home), `services.html`, `about.html`, `area.html`, `faq.html`, and `contact.html`. Each page repeats the same header, contact bar, footer, and script tags by hand. There is still **no build step or templating**; shared-markup edits must be applied to all six pages.
+- English is the default language. A first-visit language popup appears on `index.html` only; the visitor's choice is persisted in `localStorage` under the key `vkv-lang` and can also be set with `?lang=hi` / `?lang=en`. Every new visible string needs both `data-hi` and `data-en` unless it is a proper noun.
+- **"16 Years of Experience"** is the owner-confirmed experience claim (no "+"). It is highlighted in the home-page hero badge and trust strip.
 - Contact values live only in `config.js`, which is public client-side code. **Never add secrets, tokens, passwords, or private customer data.**
 - The form prepares a WhatsApp message for the enquiry coordinator; the visitor must press Send. Do not claim the site saves, emails, or confirms enquiries.
-- Do not invent phone numbers, addresses, prices, hours, reviews, ratings, certifications, or completed-work claims.
+- Do not invent phone numbers, addresses, prices, hours, reviews, ratings, certifications, or completed-work claims. The only experience claim is the owner-confirmed 16 years.
 - Unconfigured contact actions must stay hidden or show an honest setup message.
-- Placeholders and stock images must never be described as real completed work.
-- `config.js` is currently untracked in Git. Do not deploy without intentionally tracking it.
+- Placeholders and stock images must never be described as real completed work. The projects/photos section has been removed; do not re-add project photo slots without an owner decision.
+- `config.js` is tracked in Git with all contact values currently empty. Do not deploy without the owner's explicit approval.
 
 ## Working rules
 
@@ -39,9 +41,10 @@ node --check config.js
 
 Also:
 
-- Open the page through a local server (`python -m http.server 8000`) and test the changed flow.
-- Verify every in-page anchor still resolves.
-- Keep `data-hi` / `data-en` pairs in sync.
+- Open the site root through a local server (`python -m http.server 8000`) and test the changed flow on every affected page.
+- Verify every in-page anchor still resolves and every internal `*.html` link target exists.
+- Keep `data-hi` / `data-en` pairs in sync on all six pages.
+- Check one `<h1>` per page and page-specific title, meta description, canonical, and structured data.
 - For contact changes, test on a real phone and send one complete WhatsApp enquiry.
 - Check the relevant sections of [`brain/10-TESTING-CHECKLIST.md`](brain/10-TESTING-CHECKLIST.md).
 

@@ -45,8 +45,9 @@ No conversion may depend on a feature that does not exist (booking, payment, aut
 
 ## In scope
 
-- Single-page marketing site with hero, services, project gallery, process, service area, FAQ, contact, and footer.
+- Six-page marketing site (home, services, about/process, service area, FAQ, contact) with hero, experience highlight, service list, process, area, FAQ, contact, and shared header/footer. No project/photo gallery (removed).
 - Bilingual copy using `data-hi` / `data-en` attributes.
+- First-visit language popup (English default, Skip supported) with the choice persisted in `localStorage` and honoured from `?lang=`.
 - Contact-person cards for electrician and coordinator.
 - Client-side validation for the enquiry form.
 - WhatsApp deep link with a readable pre-filled message.
@@ -64,10 +65,9 @@ No conversion may depend on a feature that does not exist (booking, payment, aut
 - Fake reviews, ratings, badges, certifications, or "24/7 emergency" claims.
 - Customer tracking/analytics beyond what is explicitly approved.
 - Multiple service-area landing pages, blog, or multilingual routes.
-
 ## Future possibilities — `PROPOSED`, not approved
 
-- Replace placeholders with genuine project photos.
+- Replace placeholders with genuine project photos (the gallery was removed; needs an owner decision to return).
 - Add a logo file at `assets/logo.png` (already supported by the loader).
 - Add a custom domain and Cloudflare Pages deployment.
 - Add `LocalBusiness` structured data **only after** verified name, address, phone, hours, and area exist.

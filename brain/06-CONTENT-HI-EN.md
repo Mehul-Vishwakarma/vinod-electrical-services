@@ -1,6 +1,6 @@
 # 06 — Content: Hindi and English
 
-All visible copy is stored as paired `data-hi` / `data-en` attributes in `index.html`, plus strings in `script.js` for validation and notices. English is the default; the static HTML text is English so the first paint and no-JS view match.
+All visible copy is stored as paired `data-hi` / `data-en` attributes across the six pages (`index.html`, `services.html`, `about.html`, `area.html`, `faq.html`, `contact.html`), plus strings in `script.js` for validation and notices. English is the default; the static HTML text is English so the first paint and no-JS view match. A first-visit popup on the home page lets the visitor choose the language, and the choice persists across pages.
 
 **Approval status:** the copy below is `IMPLEMENTED` in code. It reflects the owner brief and reads as intentional, but there is no record of explicit line-by-line owner approval. Treat it as **current approved working copy**; mark any new draft clearly and get owner sign-off before publishing. Do not silently rewrite service scope.
 
@@ -8,11 +8,12 @@ All visible copy is stored as paired `data-hi` / `data-en` attributes in `index.
 
 | Element | Hindi | English (default) |
 |---|---|---|
+| Experience badge (top of hero) | 16 वर्षों का अनुभव | 16 Years of Experience |
 | Eyebrow | शाहडोल में इलेक्ट्रिकल सेवाएँ | Electrical services in Shahdol |
 | H1 | सही फिटिंग। भरोसेमंद काम। *हर प्रोजेक्ट में।* | Reliable electrical work. *Built around your project.* |
 | Intro | घर, दुकान और कमर्शियल प्रोजेक्ट्स के लिए इलेक्ट्रिकल फिटिंग, रिपेयर, वायरिंग और कॉन्ट्रैक्ट वर्क की जानकारी के लिए संपर्क करें। | Enquire about electrical fitting, repairs, wiring and contract work for homes, shops and commercial projects. |
 | Primary CTA | इलेक्ट्रिकल काम के लिए पूछें ↗ | Enquire About a Job ↗ |
-| Secondary CTA | काम देखें | View Work |
+| Secondary CTA | सेवाएँ देखें | See Services |
 | Direct-action label | सीधे बात करें | Talk directly |
 | Direct call | कॉल करें | Call now |
 | Area note | शाहडोल, मध्य प्रदेश और आसपास के क्षेत्र | Shahdol, Madhya Pradesh and nearby areas |
@@ -64,17 +65,47 @@ Disclaimer: सेवाएँ काम के प्रकार और उप
 
 The four cards now explicitly cover the confirmed catalogue, including **LED and sensor lighting**, **complete house/building electrical fitting**, **geyser installation and repair**, and **office/commercial spaces**. Cards remain grouped for scanning rather than listing 12 repetitive tiles. Do not add claims beyond the confirmed catalogue.
 
-## Projects section
+## Trust strip + CTA band (home page)
 
-- Eyebrow: काम का पोर्टफोलियो / Project Portfolio
-- Heading: काम को *खुद बोलने दें।* / Let the work *speak for itself.*
-- Intro: अभी वास्तविक काम की तस्वीरें उपलब्ध नहीं हैं। यह जगह केवल असली, अनुमति-प्राप्त फोटो के लिए रखी गई है। / Real work photos are not available yet. This space is reserved for genuine, permission-cleared photos.
-- Cards: स्विचबोर्ड / फिटिंग ("Switchboard / Fitting"), फैन / उपकरण रिपेयर ("Fan / Appliance Repair"), वायरिंग / कमर्शियल काम ("Wiring / Commercial Work").
-- Placeholder text: वास्तविक काम की फोटो / REAL WORK PHOTO — अभी उपलब्ध नहीं / Not available yet.
+Directly below the hero:
 
-The copy is customer-facing and honest. When real photos arrive, replace the panel content but keep the permission/authenticity rule.
+- Highlighted item (yellow on navy): **16 वर्षों का अनुभव / 16 Years of Experience** — शाहडोल में इलेक्ट्रिकल काम / Electrical work in Shahdol. This is the owner-confirmed experience claim (no "+").
+- Item 2: घर · दुकान · प्रोजेक्ट / Home · Shop · Project — छोटे-बड़े काम / Small and large jobs.
+- Item 3: सीधा संपर्क / Direct contact — कॉल या WhatsApp / Call or WhatsApp.
 
-## Process section (`#about`)
+CTA band below the services overview:
+
+- Heading: **अपने काम की जानकारी भेजें। / Tell us about your job.**
+- Line: कॉल, WhatsApp या enquiry फॉर्म से संपर्क करें। / Reach out by call, WhatsApp or the enquiry form.
+- Buttons: enquiry भेजें ↗ / Send Enquiry ↗ (→ `contact.html`); सेवाएँ देखें / See Services (→ `services.html`).
+
+The claim is exactly "16 Years of Experience". Do not extend it to "16+", "experienced team", guarantees, or brand diversification.
+
+## Page intros (subpages)
+
+Each section page opens with a dark `.page-hero` intro (eyebrow / H1 with yellow `<em>` / one-line note):
+
+| Page | Eyebrow | H1 | Note |
+|---|---|---|---|
+| `services.html` | हमारी सेवाएँ / What We Do | एक ही जगह पर *इलेक्ट्रिकल सेवाएँ।* / Electrical services, *all in one place.* | काम की जानकारी भेजें… / Send your job details… |
+| `about.html` | कैसे काम होता है / How It Works | स्पष्ट जानकारी। *सीधा समन्वय।* / Clear details. *Direct coordination.* | आपकी enquiry को सही व्यक्ति तक… / A simple process… |
+| `area.html` | सेवा क्षेत्र / Service Area | शाहडोल और आसपास, *आपकी जगह पर।* / Shahdol and nearby, *at your location.* | घर, दुकान, दफ्तर या बिल्डिंग… / Homes, shops, offices or buildings… |
+| `faq.html` | ज़रूरी जानकारी / Good to Know | आम सवाल, *सीधे जवाब।* / Common questions, *straight answers.* | काम शुरू करने से पहले… / Questions people often ask… |
+| `contact.html` | संपर्क और enquiry / Contact & Enquiries | अपने काम की *जानकारी भेजें।* / Tell us about *your project.* | नीचे दिए संपर्क विकल्पों से… / Call or WhatsApp directly… |
+
+## Language popup (home page, first visit)
+
+| Element | Hindi | English |
+|---|---|---|
+| Title | भाषा चुनें | Choose your language |
+| Line | आप अंग्रेज़ी या हिंदी में वेबसाइट देख सकते हैं। | You can view the website in English or Hindi. |
+| Primary button | — (button text is "English") | English |
+| Secondary button | — (button text is "हिंदी") | हिंदी |
+| Skip | छोड़ें (अंग्रेज़ी) | Skip (English) |
+
+English is the default. Escape or clicking the backdrop behaves like Skip. The choice is stored under `localStorage` key `vkv-lang` (also settable via `?lang=hi` / `?lang=en`) and the popup appears on `index.html` only.
+
+## Process section (`about.html`)
 
 - Eyebrow: कैसे काम होता है / How It Works
 - Heading: स्पष्ट जानकारी। *सीधा समन्वय।* / Clear details. *Direct coordination.*
@@ -83,7 +114,7 @@ The copy is customer-facing and honest. When real photos arrive, replace the pan
 - Step 2: जानकारी की पुष्टि / Details Are Reviewed — उपलब्धता और ज़रूरी विवरण चेक किए जाते हैं। / Availability and required details are checked.
 - Step 3: काम की पुष्टि / Confirm the Work — समय और अनुमानित लागत पर सहमति के बाद काम तय होता है। / The job is confirmed after timing and an estimate are agreed.
 
-## Service area section (`#area`)
+## Service area section (`area.html`)
 
 - Eyebrow: सेवा क्षेत्र / Service Area
 - Heading: शाहडोल और आसपास, *आपकी जगह पर।* / Shahdol and nearby, *at your location.*
@@ -98,7 +129,7 @@ The copy is customer-facing and honest. When real photos arrive, replace the pan
 
 The landmark is owner-supplied but **unverified**. Keep the directions-only caveat; do not promote it to a shop address or structured-data address.
 
-## FAQ section (`#faq`)
+## FAQ section (`faq.html`)
 
 - Eyebrow: ज़रूरी जानकारी / Good to Know
 - Heading: आम सवाल, *सीधे जवाब।* / Common questions, *straight answers.*
@@ -113,7 +144,7 @@ The landmark is owner-supplied but **unverified**. Keep the directions-only cave
 
 The answers avoid guarantees, response times, prices, certifications, and instant-booking claims. Keep the visible copy and JSON-LD byte-identical.
 
-## Contact section
+## Contact section (`contact.html`)
 
 - Eyebrow: संपर्क और enquiry / Contact & Enquiries
 - Heading: अपने काम की *जानकारी भेजें।* / Tell us about *your project.*
@@ -161,7 +192,7 @@ When editing, keep both languages in sync and keep the "you must press Send" mea
 
 - Brand: Vinod Electrical Services
 - Sub-line: SHAHDOL · MADHYA PRADESH
-- Footer nav: Services, Service Area, FAQ, Contact, Back to top
+- Footer nav: Services, About, Service Area, FAQ, Contact, Back to top
 - Footer category: Residential · Commercial · Electrical Projects
 - Copyright: © {current year} Vinod Electrical Services
 

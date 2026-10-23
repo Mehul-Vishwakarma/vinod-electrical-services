@@ -1,10 +1,12 @@
 # Vinod Electrical Services website (Shahdol, Madhya Pradesh)
 
-A static, mobile-first website for the electrical service of **Vinod Kumar Vishwakarma** in Shahdol, MP. Navy `#0B1C2C` / yellow `#F4BD32` styling, English-first with a Hindi toggle, two separate contact persons (electrician + enquiry coordinator), an enquiry form routed to the coordinator's WhatsApp, and honest photo placeholders.
+A static, mobile-first, six-page website for the electrical service of **Vinod Kumar Vishwakarma** in Shahdol, MP. Navy `#0B1C2C` / yellow `#F4BD32` styling, English-first with a Hindi toggle and a first-visit language popup, two separate contact persons (electrician + enquiry coordinator), and an enquiry form routed to the coordinator's WhatsApp.
+
+Pages: `index.html` (home), `services.html`, `about.html`, `area.html`, `faq.html`, `contact.html`. They share duplicated header, footer, and script markup; there is no build step.
 
 ## Important before launch
 
-No contact details are invented anywhere. Numbers are blank in `config.js`, and the gallery holds placeholders — not fake proof of completed work. Fill the real values, test, then publish.
+No contact details are invented anywhere. Numbers are blank in `config.js`. The projects/photos section has been removed, so there is no gallery and no project-photo placeholder to fill. Fill the real values, test, then publish.
 
 ## 1. Set the two contact persons in `config.js`
 
@@ -32,38 +34,18 @@ Number format: **digits only, country code 91**, e.g. `"91XXXXXXXXXX"` (12 digit
 
 ## 3. Logo
 
-Drop the circular logo file at `assets/logo.png` and the site automatically uses it in the header, footer and favicon. Until then a clearly-documented navy/yellow round badge stands in (see the comment in `index.html`).
+Drop the circular logo file at `assets/logo.png` and every page automatically uses it in the header, footer and favicon. Until then a clearly-documented navy/yellow round badge stands in.
 
-## 4. Add real work photos
+## 4. Project photos — removed
 
-Create/keep these image files:
-
-- `assets/projects/hero-project.jpg`
-- `assets/projects/project-01.jpg`
-- `assets/projects/project-02.jpg`
-- `assets/projects/project-03.jpg`
-
-Use genuine photos/stills of completed work with permission, compressed to WebP/JPG. The three portfolio cards are placeholders that honestly say "ADD REAL PHOTO" until then. To display each photo, replace the matching `project-placeholder` div in `index.html` with:
-
-```html
-<div class="project-image">
-  <img src="assets/projects/project-01.jpg" alt="Completed switchboard fitting in Shahdol" loading="lazy">
-</div>
-```
-
-and add:
-
-```css
-.project-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
-```
-
-The hero background uses `assets/projects/hero-project.jpg` automatically when the file exists.
+The "Our Work" / projects gallery was removed from the site, including all navigation and footer links. `assets/projects/project-01..03.jpg` are no longer referenced or requested. Do not re-add project photo slots or the `.project-*` markup without an owner decision. The `.project-grid`, `.project-placeholder`, and `.project-image` CSS remains as unused dead CSS.
 
 ## 5. Test locally
 
-Open `index.html` in a browser, or better use VS Code's Live Server / `python -m http.server`. Check:
+Open the site root with VS Code's Live Server or `python -m http.server`, then navigate the six pages. Check:
 
 - mobile and desktop layout, hamburger menu, fixed bottom Call/WhatsApp bar on mobile
+- first-visit language popup on the home page (English, हिंदी, Skip, Escape), and that the choice persists across pages
 - English/Hindi toggle (all text switches; English is the default)
 - form validation errors in the current language, and the WhatsApp message detail after filling the form
 - contact buttons after adding valid numbers in `config.js`
@@ -72,7 +54,7 @@ Open `index.html` in a browser, or better use VS Code's Live Server / `python -m
 ## 6. Deploy free on Cloudflare Pages (GitHub)
 
 1. Create a new GitHub repository, e.g. `vinod-electrical-services`.
-2. Upload the contents of this folder to the repository root; `index.html` must be at the root.
+2. Upload the contents of this folder to the repository root; all six HTML pages (including `index.html`) must be at the root.
 3. Sign in to Cloudflare → **Workers & Pages** → **Create application → Pages → Connect to Git**, authorize GitHub, choose the repository.
 4. For plain static HTML: build command `exit 0`, output directory `/` (or repository root, per the current dashboard).
 5. Deploy — you get a `*.pages.dev` URL.
@@ -87,7 +69,6 @@ Guide: https://developers.cloudflare.com/pages/get-started/git-integration/
 - [ ] Enquiry coordinator name, call + WhatsApp numbers set (form target)
 - [ ] Optional: business email, Instagram URL, service-area text
 - [ ] Logo file at `assets/logo.png`
-- [ ] Gallery placeholders replaced with real, permission-cleared photos
 - [ ] Every advertised service actually offered
 - [ ] Every contact link tested on a real phone
 - [ ] One test WhatsApp enquiry sent end-to-end
@@ -96,6 +77,8 @@ Guide: https://developers.cloudflare.com/pages/get-started/git-integration/
 ## Technical notes
 
 - Plain HTML/CSS/JS — no framework, no build step, no database, no backend.
+- Six static pages with duplicated header/footer markup. Edit shared markup in all six files.
+- English is the default; the first-visit popup stores the choice in `localStorage` (`vkv-lang`) and `?lang=hi` / `?lang=en` is also supported.
 - Nothing is sent or stored automatically; the visitor always presses Send in WhatsApp.
 - No fake testimonials, ratings, guarantees, certifications, working hours or emergency-service claims appear anywhere.
 - No invented contact details; unconfigured actions are hidden.

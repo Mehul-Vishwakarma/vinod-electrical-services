@@ -135,10 +135,14 @@
 
   const electricianRow = $("electricianRow");
   const coordinatorRow = $("coordinatorRow");
-  if (!electrician.call && !electrician.wa) electricianRow.hidden = true;
-  else electricianRow.hidden = false;
-  if (!coordinator.call && !coordinator.wa) coordinatorRow.hidden = true;
-  else coordinatorRow.hidden = false;
+  if (electricianRow) {
+    if (!electrician.call && !electrician.wa) electricianRow.hidden = true;
+    else electricianRow.hidden = false;
+  }
+  if (coordinatorRow) {
+    if (!coordinator.call && !coordinator.wa) coordinatorRow.hidden = true;
+    else coordinatorRow.hidden = false;
+  }
 
   const heroCall = setLink("heroCall", telHref(config.electricianPhone));
   const heroWhatsApp = setLink("heroWhatsApp", whatsappHref(config.electricianWhatsApp));
@@ -152,16 +156,23 @@
 
   const businessEmail = String(config.businessEmail || "").trim();
   if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(businessEmail)) {
-    $("methodEmail").hidden = false;
+    const methodEmail = $("methodEmail");
     const link = $("emailLink");
-    link.textContent = businessEmail;
-    link.href = `mailto:${businessEmail}`;
+    if (methodEmail && link) {
+      methodEmail.hidden = false;
+      link.textContent = businessEmail;
+      link.href = `mailto:${businessEmail}`;
+    }
   }
   const instagram = String(config.instagramUrl || "").trim();
   if (/^https:\/\/(www\.)?instagram\.com\//i.test(instagram)) {
-    $("methodInstagram").hidden = false;
-    $("instagramLink").textContent = "Instagram";
-    $("instagramLink").href = instagram;
+    const methodInstagram = $("methodInstagram");
+    const igLink = $("instagramLink");
+    if (methodInstagram && igLink) {
+      methodInstagram.hidden = false;
+      igLink.textContent = "Instagram";
+      igLink.href = instagram;
+    }
   }
 
   /* ── Service area ─────────────────────────────────────────── */
@@ -180,20 +191,22 @@
   const barCallHref = telHref(config.coordinatorPhone) || telHref(config.electricianPhone);
   const barWaHref = whatsappHref(config.coordinatorWhatsApp) || whatsappHref(config.electricianWhatsApp);
   const bar = $("contactBar");
-  if (barCallHref || barWaHref) {
+  const barCall = $("barCall");
+  const barWhatsApp = $("barWhatsApp");
+  if (bar && (barCallHref || barWaHref)) {
     bar.hidden = false;
     document.body.classList.add("has-bar");
-    if (barCallHref) {
-      $("barCall").href = barCallHref;
-      $("barCall").hidden = false;
-    } else {
-      $("barCall").hidden = true;
+    if (barCallHref && barCall) {
+      barCall.href = barCallHref;
+      barCall.hidden = false;
+    } else if (barCall) {
+      barCall.hidden = true;
     }
-    if (barWaHref) {
-      $("barWhatsApp").href = barWaHref;
-      $("barWhatsApp").hidden = false;
-    } else {
-      $("barWhatsApp").hidden = true;
+    if (barWaHref && barWhatsApp) {
+      barWhatsApp.href = barWaHref;
+      barWhatsApp.hidden = false;
+    } else if (barWhatsApp) {
+      barWhatsApp.hidden = true;
     }
   }
 
@@ -248,6 +261,8 @@
   const notice = $("formNotice");
   const waFallback = $("waFallback");
   const waFallbackLink = $("waFallbackLink");
+  const waFromForm = $("waFromForm");
+  const emailSubmit = $("emailSubmit");
 
   function getValues() {
     const e = form.elements;
@@ -319,6 +334,7 @@
   }
 
   function renderNotice() {
+    if (!notice) return;
     if (!noticeState) {
       notice.hidden = true;
       notice.textContent = "";
@@ -349,7 +365,7 @@
 
   /* ── Enquiry → coordinator WhatsApp ───────────────────────── */
 
-  $("waFromForm").addEventListener("click", () => {
+  if (waFromForm) waFromForm.addEventListener("click", () => {
     if (waFallback) {
       waFallback.hidden = true;
       if (waFallbackLink) waFallbackLink.removeAttribute("href");
@@ -378,10 +394,10 @@
 
   const emailEndpoint = String(config.emailFormEndpoint || "").trim();
   if (emailEndpoint.startsWith("https://formsubmit.app/f/")) {
-    $("emailSubmit").hidden = false;
+    if (emailSubmit) emailSubmit.hidden = false;
   }
 
-  form.addEventListener("submit", (event) => {
+  if (form) form.addEventListener("submit", (event) => {
     event.preventDefault();
     const v = getValues();
     const errs = collectErrors(v);
@@ -427,8 +443,10 @@
     setAria("contactBar", txt().barAria);
 
     // Person names + grouping labels
-    $("electricianName").textContent = electricianName;
-    $("coordinatorName").textContent = coordinatorNameFilled || txt().coordinatorFallback;
+    const electricianNameEl = $("electricianName");
+    if (electricianNameEl) electricianNameEl.textContent = electricianName;
+    const coordinatorNameEl = $("coordinatorName");
+    if (coordinatorNameEl) coordinatorNameEl.textContent = coordinatorNameFilled || txt().coordinatorFallback;
 
     // Accessible button labels with the person's name
     setAria("electricianCall", txt().callAria(electricianName || txt().electricianAriaFallback));
@@ -447,13 +465,61 @@
     if (el) el.setAttribute("aria-label", label);
   }
 
-  toggle.addEventListener("click", () => applyLanguage(language === "hi" ? "en" : "hi"));
+  const LANG_KEY = "vkv-lang";
+
+  function savedLanguage() {
+    try {
+      const fromUrl = new URLSearchParams(window.location.search).get("lang");
+      if (fromUrl === "hi" || fromUrl === "en") return fromUrl;
+      const stored = window.localStorage.getItem(LANG_KEY);
+      if (stored === "hi" || stored === "en") return stored;
+    } catch (error) { /* storage/URL unavailable */ }
+    return null;
+  }
+
+  function rememberLanguage(value) {
+    try { window.localStorage.setItem(LANG_KEY, value); } catch (error) { /* ignore */ }
+  }
+
+  toggle.addEventListener("click", () => {
+    applyLanguage(language === "hi" ? "en" : "hi");
+    rememberLanguage(language);
+  });
 
   /* ── Small misc: year ─────────────────────────────────────── */
 
-  $("year").textContent = new Date().getFullYear();
+  const yearEl = $("year");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  applyLanguage("en");
+  const initialLanguage = savedLanguage();
+  applyLanguage(initialLanguage || "en");
+
+  /* ── First-visit language popup (home only) ───────────────── */
+
+  const langModal = $("langModal");
+  if (langModal && !initialLanguage) {
+    langModal.hidden = false;
+    document.body.classList.add("modal-open");
+    const choose = (value) => {
+      rememberLanguage(value);
+      applyLanguage(value);
+      langModal.hidden = true;
+      document.body.classList.remove("modal-open");
+    };
+    const chooseEn = $("langChooseEn");
+    const chooseHi = $("langChooseHi");
+    const skip = $("langSkip");
+    if (chooseEn) chooseEn.addEventListener("click", () => choose("en"));
+    if (chooseHi) chooseHi.addEventListener("click", () => choose("hi"));
+    if (skip) skip.addEventListener("click", () => choose("en"));
+    langModal.addEventListener("click", (event) => {
+      if (event.target === langModal) choose("en");
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !langModal.hidden) choose("en");
+    });
+    if (chooseEn) chooseEn.focus();
+  }
 
   /* ── Progressive section reveals ─────────────────────────── */
 

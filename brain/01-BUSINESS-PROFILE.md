@@ -12,8 +12,9 @@ Sources: owner brief (2026-10-23), `index.html`, `config.js`. See [00-START-HERE
 | Location | Shahdol, Madhya Pradesh, India | `CONFIRMED` |
 | Service area | Shahdol and nearby areas (current default copy) | `CONFIRMED` as default; exact radius `PENDING` |
 | Audience | Residential and commercial customers | `CONFIRMED` |
-| Website language | English default, Hindi toggle | `CONFIRMED` |
+| Website language | English default (first-visit popup on home), Hindi toggle | `CONFIRMED` |
 | Business model | Lead generation, not e-commerce | `CONFIRMED` |
+| Experience claim | **Exactly “16 Years of Experience”** (“16 वर्षों का अनुभव”) | `CONFIRMED` owner-stated 2026-10-23; D-018. Never write “16+”, never extend the claim |
 | Hosting | Live on Vercel at `https://vinod-electrical-services.vercel.app/` | `VERIFIED` 2026-10-23; Cloudflare Pages remains a fallback option |
 
 ## Services offered
@@ -58,7 +59,7 @@ Marked `PENDING` until the owner supplies verified values:
 - Pin code and explicit service radius.
 - Operating hours, emergency availability, and holiday policy.
 - Pricing, call-out charges, or estimate policy.
-- Years of experience, number of jobs, team size.
+- Team size, number of jobs completed, or any experience claim beyond the confirmed 16 years.
 - Certifications, licences, GST number, or insurance.
 - Customer testimonials, ratings, or review links.
 - Whether invoices are provided.

@@ -6,16 +6,16 @@ Last reviewed: 2026-10-23
 
 ## What this project is
 
-A one-page, static, English-first lead-generation website for **Vinod Electrical Services**, the electrical business of **Vinod Kumar Vishwakarma** in **Shahdol, Madhya Pradesh, India**. Hindi is available through an in-page toggle. The site has no backend, database, or e-commerce. Its job is to help a visitor call, WhatsApp, or send an enquiry.
+A six-page, static, English-first lead-generation website for **Vinod Electrical Services**, the electrical business of **Vinod Kumar Vishwakarma** in **Shahdol, Madhya Pradesh, India**. The pages are `index.html` (home), `services.html`, `about.html`, `area.html`, `faq.html`, and `contact.html`. English is the default; Hindi is available through a toggle, and a first-visit popup on the home page stores the visitor's choice. The site has no backend, database, or e-commerce. Its job is to help a visitor call, WhatsApp, or send an enquiry.
 
-Current reality: the page is implemented in this repository, and a live Vercel deployment exists (`https://vinod-electrical-services.vercel.app/`, owner-confirmed 2026-10-23). The current local upgrade (service-area section, hero direct actions, six-link navigation, responsive/motion polish, updated metadata) is implemented and tested at code level but **uncommitted and not deployed**; the owner said “Do not deploy.” **Contact details remain empty** in `config.js`, the logo file and real project photos are still missing, and the published landmark is unverified. Do not describe the site as launch-complete or end-to-end verified.
+Current reality: all six pages are implemented in this repository, and a live Vercel deployment exists (`https://vinod-electrical-services.vercel.app/`, owner-confirmed 2026-10-23), but it serves an older single-page release. The current local upgrade (six pages, "16 Years of Experience" highlight, first-visit language popup, service-area section, hero direct actions, responsive/motion polish, page-specific metadata, six-URL sitemap) is implemented and tested at code level. The owner said “Do not deploy”; the changes are kept local and are **not pushed**. **Contact details remain empty** in `config.js`, the logo file is still missing, and the published landmark is unverified. Do not describe the site as launch-complete or end-to-end verified.
 
 ## Source-of-truth order
 
 When documents disagree, use this order for **intent**, and treat code as evidence of **current implementation**:
 
 1. **Owner-confirmed facts and decisions in this brain** — labelled `CONFIRMED`. This is what the site should be.
-2. **Verified code and live behaviour** — `index.html`, `styles.css`, `script.js`, `config.js`. This is what the site currently does. If it conflicts with a confirmed fact, treat the code as a bug or an open task, not as permission to rewrite the requirement.
+2. **Verified code and live behaviour** — the six HTML pages, `styles.css`, `script.js`, `config.js`. This is what the site currently does. If it conflicts with a confirmed fact, treat the code as a bug or an open task, not as permission to rewrite the requirement.
 3. **This brain's requirements and proposals** — labelled `PROPOSED` or `PENDING`.
 4. **`README-HI-EN.md`** — setup and deployment guide. Useful, but older than code changes; verify before relying on it.
 5. **`README.md`** — short project overview for humans.

@@ -23,6 +23,10 @@ Newest decisions at the bottom. Add an entry whenever a confirmed decision chang
 | D-015 | 2026-10-23 | Use one-time, below-fold section reveals, a 900px navigation breakpoint, and additive typography/contrast polish instead of a redesign. | Improves perceived quality and mobile usability while preserving the static stack and existing copy. | `CONFIRMED` |
 | D-016 | 2026-10-23 | Hold deployment of the current upgrade until the owner explicitly approves it. | Owner instruction: “Do not deploy.” Pushing to `main` may deploy via Vercel. | `CONFIRMED` |
 | D-017 | 2026-10-23 | Make English the default website language; Hindi remains available via the in-page toggle. Static HTML text is English so the first paint and no-JS view are English. | Owner instruction: “English should come first.” Supersedes D-002. | `CONFIRMED` |
+| D-018 | 2026-10-23 | Adopt **“16 Years of Experience”** as the owner-confirmed experience claim, highlighted at the top of the home page (hero badge + trust strip). No “+”, no other experience claims. | Owner stated “16 years of experience” and asked for it highlighted at the start. Fills open question 12 for this claim only. | `CONFIRMED` |
+| D-019 | 2026-10-23 | Split the single page into six static pages (`index`, `services`, `about`, `area`, `faq`, `contact`) with hand-duplicated shared markup (no build step). Remove the projects/photo gallery section entirely. | Owner asked for “different different pages of all instead of one index.html” and to remove “the photo wali cheez”. | `CONFIRMED` |
+| D-020 | 2026-10-23 | First-visit language popup on the home page only (English / हिंदी / Skip), English default; the choice persists in `localStorage` (`vkv-lang`) and is honoured from `?lang=hi|en`. | Owner asked for a language-selection popup with a Skip button and English as default. | `CONFIRMED` |
+| D-021 | 2026-10-23 | Enable CSS cross-document View Transitions for smoother multi-page navigation; keep the static stack otherwise unchanged. | Supports the owner's “make pages rendering smoother” request without new dependencies. | `CONFIRMED` |
 
 ## Recommendations — not yet approved
 
@@ -51,11 +55,11 @@ Newest decisions at the bottom. Add an entry whenever a confirmed decision chang
 9. Which real photos are available, and is permission cleared?
 10. Will the GitHub repo be public or private?
 11. Custom domain preference?
-12. Should the site claim any certifications, licences, or years of experience? (Only with evidence.)
+12. ~~Should the site claim any certifications, licences, or years of experience?~~ — **Resolved (2026-10-23, D-018):** the claim is exactly "16 Years of Experience"; nothing beyond it.
 13. Should the mobile bar prioritise the electrician?
 14. Should English get its own URL for search visibility?
 15. Is the published landmark (`Opposite Lagan Palace, Station Road, Transformer Wali Gali`) accurate and approved for public directions? Should the Google Maps link stay?
-16. Is the current upgrade approved to commit, push, and deploy?
+16. Is the current upgrade approved to be pushed and deployed?
 
 ## Conflicts and discrepancies — flagged, not silently resolved
 
@@ -69,7 +73,7 @@ Newest decisions at the bottom. Add an entry whenever a confirmed decision chang
 | C-006 | The optional email path reuses the WhatsApp setup notice on an invalid submit. | Documented in [05](./05-CONTACT-AND-LEADS.md); fix if the email path is enabled. |
 | C-007 | Docs (D-009, [11](./11-DEPLOYMENT.md)) assumed Cloudflare Pages as the hosting target, but the owner confirmed on 2026-10-23 that the site is live on **Vercel** (`https://vinod-electrical-services.vercel.app/`). Cloudflare instructions remain as an option; Vercel is the actual host until an owner-reversible change. | Resolved in favour of reality: [11](./11-DEPLOYMENT.md) now records the Vercel URL as live. D-009 downgraded to an alternative. Ask the owner how the deployment is produced. |
 
-| C-008 | `README-HI-EN.md` still describes the pre-upgrade structure (hero photo path, no `#area`) and the old deployment state. | **Flagged:** the brain docs are current; do not use `README-HI-EN.md` as the source of truth until it is revised. |
+| C-008 | `README-HI-EN.md` still describes the pre-upgrade structure (hero photo path, no `#area`) and the old deployment state. | **Resolved 2026-10-23:** `README-HI-EN.md` was revised for the multi-page, English-default site and the removed gallery; treat both READMEs as secondary to the brain docs. |
 
 - [00-START-HERE.md](./00-START-HERE.md)
 - [01-BUSINESS-PROFILE.md](./01-BUSINESS-PROFILE.md)

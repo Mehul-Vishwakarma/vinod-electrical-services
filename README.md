@@ -1,28 +1,44 @@
 # Vinod Electrical Services — website
 
-A static, mobile-first website for **Vinod Electrical Services**, the electrical business of **Vinod Kumar Vishwakarma** in **Shahdol, Madhya Pradesh, India**. English is the default language, with a Hindi toggle. The site is built for enquiries, not e-commerce.
+A static, mobile-first website for **Vinod Electrical Services**, the electrical business of **Vinod Kumar Vishwakarma** in **Shahdol, Madhya Pradesh, India**. English is the default language, with a Hindi toggle and a first-visit language popup on the home page. The site is built for enquiries, not e-commerce.
 
-**Stack:** plain HTML, CSS, and JavaScript. No framework, build step, backend, or database.
+**Stack:** plain HTML, CSS, and JavaScript. No framework, build step, backend, or database. The site has six pages that repeat the shared header, footer, and scripts by hand.
 
 ## Status
 
-The one-page site is implemented, but it is **not configured, end-to-end tested, or deployed**.
+The six-page site is implemented, but it is **not configured, end-to-end tested, or deployed**.
 
 - Contact numbers are empty in `config.js`; related buttons stay hidden by design.
-- `config.js` is currently untracked in Git.
-- The logo (`assets/logo.png`) and real project photos are missing; honest placeholders are shown.
-- No live URL, custom domain, or deployment configuration is recorded in the repository.
+- `config.js` is tracked in Git with all values empty.
+- The logo (`assets/logo.png`) is missing; the inline `V ⚡ K` badge is shown.
+- The projects/photos section has been removed, so no project photos are requested.
+- A live Vercel deployment exists at `https://vinod-electrical-services.vercel.app/`, but it serves an older release; the six-page upgrade is **not deployed**. The owner has placed a deployment hold, and no custom domain is recorded.
 
 Do not describe the site as live or launch-ready until the checks in `brain/10-TESTING-CHECKLIST.md` pass.
+
+## Pages
+
+| Page | File | Content |
+|---|---|---|
+| Home | `index.html` | Hero with the "16 Years of Experience" badge, trust strip, CTA band, services overview |
+| Services | `services.html` | Page intro and the four service cards |
+| About | `about.html` | Page intro and the "How It Works" process |
+| Service Area | `area.html` | Page intro and the Shahdol/directions section |
+| FAQ | `faq.html` | Page intro, six FAQs, and the `FAQPage` JSON-LD |
+| Contact | `contact.html` | Page intro, contact cards, and the enquiry form |
+
+## Language behaviour
+
+English is always the default. On a first visit to the home page, a popup offers **English**, **हिंदी**, or **Skip (English)**. The choice is stored in `localStorage` under `vkv-lang`, so it persists across all six pages. You can also force it with `?lang=hi` or `?lang=en`. Escape or clicking the backdrop skips to English. The header toggle shows `हि` while English is active and remembers the new choice.
 
 ## Run locally
 
 ```powershell
 python -m http.server 8000
-# open http://localhost:8000
+# open http://localhost:8000/ (the site root)
 ```
 
-You can also use VS Code Live Server. Opening `index.html` directly works for a quick look but is not representative.
+You can also use VS Code Live Server. Navigate between the six pages from the header or footer. Opening `index.html` directly works for a quick look but is not representative.
 
 ## Configure
 
@@ -53,19 +69,27 @@ The original bilingual setup guide is [`README-HI-EN.md`](README-HI-EN.md). It c
 ## Files
 
 ```text
-index.html        page markup and bilingual copy
-styles.css        all styling and responsive rules
-script.js         language toggle, navigation, form, contact wiring
+index.html        home page: hero, experience badge, trust strip, CTA band, services overview
+services.html     services page
+about.html        "How It Works" process page
+area.html         service-area page
+faq.html          FAQ page and FAQPage JSON-LD
+contact.html      contact/enquiry page
+styles.css        all styling, responsive rules, and view transitions
+script.js         language popup/toggle, navigation, form, contact wiring
 config.js         public contact configuration
-assets/           logo and project photos (currently missing)
+sitemap.xml       six page URLs
+assets/           social share image and logo (logo currently missing)
 brain/            persistent project knowledge base
 ```
 
+There is no templating: the header, contact bar, footer, and script tags are duplicated in all six HTML files. Apply shared-markup changes to every page.
+
 ## Honesty rules
 
-- No invented phone numbers, addresses, prices, reviews, hours, certifications, or completed-work claims.
+- No invented phone numbers, addresses, prices, reviews, hours, certifications, or completed-work claims. "16 Years of Experience" is the only experience claim, and it is owner-confirmed.
 - The form prepares a WhatsApp message; the visitor must press Send. The website does not store the enquiry or send email silently.
-- Placeholders are not proof of completed work. Replace them only with genuine, permission-cleared photos.
+- Placeholders are not proof of completed work. The projects/photos section was removed; do not present the inline logo badge or any stock image as real completed work.
 
 ## Ownership
 

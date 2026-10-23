@@ -1,31 +1,49 @@
 # 04 — Website structure
 
-The site is a single page (`index.html`) with anchor navigation. There are no secondary pages, routes, or build-time templates. See [08-TECH-ARCHITECTURE.md](./08-TECH-ARCHITECTURE.md) for file ownership.
+The site is six static pages sharing hand-duplicated header, contact-bar and footer markup (still no build step or templating): `index.html` (home), `services.html`, `about.html`, `area.html`, `faq.html`, and `contact.html`. Navigation between pages uses regular links, not anchors. See [08-TECH-ARCHITECTURE.md](./08-TECH-ARCHITECTURE.md) for file ownership.
 
-## Section order and anchors
+## Page map
 
-| Order | Section | Anchor | Purpose |
+| Page | Purpose | Main sections |
+|---|---|---|
+| `index.html` | Home and first conversion | Hero (with "16 Years of Experience" badge), trust strip, CTA band, services overview |
+| `services.html` | Full service listing | Page intro + four grouped service cards + availability disclaimer |
+| `about.html` | "How it works" process | Page intro + three-step process (not an owner biography) |
+| `area.html` | Service area and directions | Page intro + area layout with owner-supplied landmark + Maps link |
+| `faq.html` | Practical pre-enquiry answers | Page intro + six-question FAQ; carries the `FAQPage` JSON-LD |
+| `contact.html` | Contact and enquiry | Page intro + contact methods, checklist, contact-person cards, enquiry form |
+
+Every page repeats: header, language toggle, mobile nav, contact bar, footer, script tags, `<body id="top">` and `<main id="main" tabindex="-1">`. Shared-markup edits must be applied to all six files.
+
+The former `#projects` "Our Work" section and its photo placeholders were removed; the site has no project/photo gallery.
+
+## Per-page sections
+
+| Order | Section | Lives on | Purpose |
 |---|---|---|---|
-| 1 | Header | — | Brand, desktop nav, language toggle, request-service CTA, mobile menu |
-| 2 | Hero | `#home` | Positioning, primary CTA, secondary CTA, service strip |
-| 3 | Services | `#services` | Four grouped service cards + availability disclaimer |
-| 4 | Projects | `#projects` | Three honest placeholder panels for real work photos |
-| 5 | Process | `#about` | Three-step "how it works" explanation |
-| 6 | Service area | `#area` | Location context, owner-supplied directions landmark, Google Maps search link |
-| 7 | FAQ | `#faq` | Six honest questions about area, photos, cost, scope, booking and callbacks |
-| 8 | Contact | `#contact` | Contact methods, enquiry checklist, two contact-person cards, enquiry form |
-| 9 | Mobile contact bar | — | Fixed bottom Call / WhatsApp bar on small screens |
-| 10 | Footer | — | Brand, five-link footer nav, category line, copyright year |
+| 1 | Header | every page | Brand, desktop nav, language toggle, request-service CTA, mobile menu |
+| 2 | Language popup | `index.html` | First-visit English/Hindi choice with Skip (English) |
+| 3 | Hero | `index.html` | "16 Years of Experience" badge, positioning, CTAs, direct actions, service strip |
+| 4 | Trust strip | `index.html` | Highlighted experience item + coverage + direct contact |
+| 5 | CTA band | `index.html` | Enquiry/services links to `contact.html`, `services.html` |
+| 6 | Services | `index.html` (overview) + `services.html` | Four grouped service cards + disclaimer |
+| 7 | Process | `about.html` | Three-step "how it works" explanation |
+| 8 | Service area | `area.html` | Location context, directions landmark, Google Maps search link |
+| 9 | FAQ | `faq.html` | Six honest questions; `FAQPage` JSON-LD in this page's head |
+| 10 | Contact | `contact.html` | Contact methods, checklist, two contact-person cards, enquiry form |
+| 11 | Mobile contact bar | every page | Fixed bottom Call / WhatsApp bar on small screens (when configured) |
+| 12 | Footer | every page | Brand, nav (Services, About, Service Area, FAQ, Contact), back-to-top, category line, year |
 
 `#about` is a **process** section, not an owner biography. Do not add personal history unless the owner supplies it. The nav label is "About" in English and "हमारे बारे में" in Hindi.
 
 ## Navigation
 
-- Desktop nav: Services, Our Work, About, Service Area, FAQ, Contact.
-- Mobile nav: same six links in a slide-down panel, toggled by the hamburger. The desktop nav is hidden at ≤900px.
-- Language toggle: `#langToggle`, switches all `[data-hi][data-en]` content and updates `<html lang>`.
-- Header CTA: "Request Service" jumps to `#contact`.
-- Skip link: jumps to `#main` for keyboard users.
+- Desktop nav: Services, About, Service Area, FAQ, Contact; `aria-current="page"` marks the current page.
+- Mobile nav: same links in a slide-down panel, toggled by the hamburger. The desktop nav is hidden at ≤900px.
+- Language toggle: `#langToggle`, switches all `[data-hi][data-en]` content, updates `<html lang>`, and persists the choice in `localStorage` (`vkv-lang`).
+- First-visit popup: on `index.html` only, `#langModal` offers English / हिंदी / "Skip (English)"; Escape or the backdrop also skips to English; the choice is stored under `vkv-lang` and is also honoured from `?lang=hi` / `?lang=en`. Subpages apply the stored choice and show no popup.
+- Header CTA: "Request Service" links to `contact.html`.
+- Skip link: jumps to `#main` for keyboard users. The brand links to `index.html`; footer "Back to top" jumps to `#top`.
 - Mobile menu closes on link click, `Escape`, an outside click, or a resize above 900px; `aria-expanded` is maintained.
 - The fixed mobile contact bar is wired from `config.js` and hidden entirely when no valid number exists. It prefers the coordinator, then the electrician.
 
@@ -33,6 +51,7 @@ The site is a single page (`index.html`) with anchor navigation. There are no se
 
 - Sections marked `data-reveal` fade/rise once as they enter the viewport. Only sections below the fold are initially hidden, so the hero remains visible without JavaScript.
 - Reveals are skipped for `prefers-reduced-motion: reduce`, disabled before first paint if `IntersectionObserver` is missing, and force-completed after 5 seconds.
+- Cross-document View Transitions are enabled in CSS (`@view-transition{navigation:auto}`, 0.24s root animation) for smoother multi-page navigation in supporting browsers.
 - Main responsive breakpoints are 900px (nav), 700px (single-column layouts), 420px, and 380px (compact header/CTA adjustments).
 
 ## Component responsibilities
@@ -40,11 +59,13 @@ The site is a single page (`index.html`) with anchor navigation. There are no se
 | Area | Responsibility | Main elements |
 |---|---|---|
 | Brand | Header/footer identity and home link | `.brand`, `.brand-mark`, `.brand-copy` |
-| Language | Toggle Hindi/English text | `[data-hi]`, `[data-en]`, `#langToggle` |
+| Language | Popup + toggle Hindi/English text | `#langModal`, `[data-hi]`, `[data-en]`, `#langToggle` |
+| Experience highlight | Owner-confirmed 16-year claim at the top of the home page | `.hero-badge`, `.trust-strip`, `.trust-item.is-highlight` |
+| Page intro | Dark intro heading on section pages | `.page-hero` |
+| Home CTA band | Enquiry/services links | `.cta-band`, `.cta-band-actions` |
 | Hero | Value proposition, first action and branded electrical graphic | `.hero`, `.hero-actions`, `.hero-visual`, `.visual-bolt` |
 | Hero direct actions | Config-gated electrician Call/WhatsApp above the fold | `#heroDirect`, `#heroCall`, `#heroWhatsApp` |
 | Service grid | Scope at a glance | `.service-grid`, `.service-card` |
-| Project gallery | Proof only when real photos exist | `.project-grid`, `.project-placeholder` |
 | Process | Set expectations | `.process-grid` |
 | Service area | Local context and directions landmark | `#area`, `.area-layout`, `.area-card` |
 | FAQ | Answer practical pre-enquiry questions honestly | `.faq-list`, `#faq details` |
@@ -58,13 +79,13 @@ The site is a single page (`index.html`) with anchor navigation. There are no se
 
 ## Customer journey
 
-1. Visitor lands on the hero and sees Shahdol + electrical services + a clear enquiry CTA. If the electrician's number is configured, direct Call/WhatsApp actions also appear there.
-2. They scan the four service cards to confirm the job type.
-3. They may look at the project section. Until real photos exist, they see explicit "REAL WORK PHOTO — Not available yet" placeholders — not fake proof.
-4. The process section explains that work is confirmed only after details, availability, and an estimate.
-5. The service-area section explains that work happens at the customer's location and shows the owner-supplied landmark for directions. It explicitly says the landmark is not a shop, office, or public address.
-6. The FAQ answers common questions about area, photos, cost, scope, booking and callbacks.
-7. At contact, they see a short checklist, then choose:
+1. Visitor lands on the home hero and sees the "16 Years of Experience" highlight, Shahdol + electrical services + a clear enquiry CTA. If the electrician's number is configured, direct Call/WhatsApp actions also appear there.
+2. A first-visit popup may offer the language choice (English default, Skip supported); the choice then persists across all pages.
+3. They scan the trust strip and the four service cards on the home page, then can open `services.html` for the full listing.
+4. `about.html` explains that work is confirmed only after details, availability, and an estimate.
+5. `area.html` explains that work happens at the customer's location and shows the owner-supplied landmark for directions. It explicitly says the landmark is not a shop, office, or public address.
+6. `faq.html` answers common questions about area, photos, cost, scope, booking and callbacks.
+7. At `contact.html`, they see a short checklist, then choose:
    - call/WhatsApp the electrician directly;
    - call/WhatsApp the enquiry coordinator;
    - or fill the form, which prepares a WhatsApp message to the coordinator.
@@ -77,12 +98,12 @@ Fields: name, phone, area/locality, service, optional details, preferred contact
 
 ## Location block
 
-`#area` presents the owner-supplied landmark **Opposite Lagan Palace, Station Road, Transformer Wali Gali, Shahdol, Madhya Pradesh** and links to a Google Maps search query. The landmark is `PENDING` owner confirmation and must not be treated as verified NAP, a shop address, or structured-data `address`. See [07-SEO-AND-LOCAL.md](./07-SEO-AND-LOCAL.md).
+`area.html` presents the owner-supplied landmark **Opposite Lagan Palace, Station Road, Transformer Wali Gali, Shahdol, Madhya Pradesh** and links to a Google Maps search query. The landmark is `PENDING` owner confirmation and must not be treated as verified NAP, a shop address, or structured-data `address`. See [07-SEO-AND-LOCAL.md](./07-SEO-AND-LOCAL.md).
 
 ## Current visual placeholders
 
-- Hero visual: a deliberately designed navy/yellow electrical panel (grid, overlay and bolt SVG), not a missing photo. It no longer points at the absent `hero-project.jpg`.
-- Project cards: dashed panels labelled "वास्तविक काम की फोटो / REAL WORK PHOTO" with "Not available yet"; no filenames are shown to visitors.
+- Hero visual: a deliberately designed navy/yellow electrical panel (grid, overlay and bolt SVG), not a missing photo. It does not point at any absent image file.
+- Project/photo panels: none. The gallery was removed; no photo slots exist without an owner decision.
 - Logo: inline `V ⚡ K` monogram (horizontal, not stacked); replaced automatically if `assets/logo.png` exists.
 
 ## Related

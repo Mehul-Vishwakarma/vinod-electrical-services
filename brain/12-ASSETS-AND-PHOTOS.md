@@ -7,13 +7,11 @@
 | Asset | Expected path | Status |
 |---|---|---|
 | Logo | `assets/logo.png` | **Missing** — circular logo reportedly generated outside the repo, not present here |
-| Favicon | Inline SVG data URI in `index.html` | Present as a temporary navy/yellow bolt |
-| Hero visual | CSS/SVG electrical graphic | Present; `hero-project.jpg` is no longer referenced |
-| Project photo 1 | `assets/projects/project-01.jpg` | **Missing** — placeholder panel |
-| Project photo 2 | `assets/projects/project-02.jpg` | **Missing** — placeholder panel |
-| Project photo 3 | `assets/projects/project-03.jpg` | **Missing** — placeholder panel |
-| Asset instructions | `assets/projects/README.txt` | Present |
-| Social share image | `assets/og-image.png` via `og:image` | **Implemented** — 1200×630, served live |
+| Favicon | Inline SVG data URI in every page's `<head>` | Present as a temporary navy/yellow bolt |
+| Hero visual | CSS/SVG electrical graphic (home page) | Present; no photo slot |
+| Project photos | — | **REMOVED.** The projects/gallery section was deleted; no photo slots exist. Re-adding one requires an explicit owner decision |
+| Asset instructions | `assets/projects/README.txt` | Present (legacy folder, unreferenced by the site) |
+| Social share image | `assets/og-image.png` via `og:image` on every page | **Implemented** — 1200×630, served live |
 
 There are no real photographs in the repository. Never describe a placeholder or stock image as completed work.
 
@@ -26,37 +24,15 @@ There are no real photographs in the repository. Never describe a placeholder or
 - Do not rename the path unless you also update `script.js`.
 - If a true multi-size favicon is needed later, add the files and explicit `<link>` tags; the current loader only swaps to `logo.png`.
 
-## Photo slots
+## Photo slots (removed)
 
-| File | Where it appears | Suggested crop |
-|---|---|---|
-| `project-01.jpg` | First project card | Landscape or square, ~1200×900 |
-| `project-02.jpg` | Second project card | Same |
-| `project-03.jpg` | Third project card | Same |
+The former three project-photo slots (`project-01..03.jpg`) and their placeholder panels were removed with the gallery. There is currently **no** photo slot to fill. If the owner later wants real work photos on the site, that is a design decision first ([04-WEBSITE-STRUCTURE.md](./04-WEBSITE-STRUCTURE.md)) — then the naming, quality, and alt-text rules below apply.
 
-To display a project card image, replace the relevant placeholder block in `index.html`:
-
-```html
-<div class="project-image">
-  <img src="assets/projects/project-01.jpg" alt="Switchboard fitting in a Shahdol home" loading="lazy">
-</div>
-```
-
-The current CSS does not yet contain a rule for `.project-image img`; add:
-
-```css
-.project-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
-```
-
-The hero uses a deliberate navy/yellow graphic (grid, overlay, bolt SVG) rather than a missing photo, so there is no hero photo slot to fill. If the owner later supplies a real hero photo, that is a design change, not an asset drop.
-
-The README mentions WebP/JPG, but the code paths are `.jpg`. If you use `.webp`, update both the HTML/CSS paths and the documentation.
+The hero uses a deliberate navy/yellow graphic (grid, overlay, bolt SVG) rather than a photo, so there is no hero photo slot either. If the owner later supplies a real hero photo, that is a design change, not an asset drop.
 
 ## Naming conventions
 
 - Lowercase, hyphenated, descriptive: `switchboard-shahdol-01.jpg`.
-- Keep the three reserved project names exactly as above; they are wired into the code.
-- For future gallery items, use `project-04.jpg`, `project-05.jpg`, etc., and add matching HTML.
 - Do not use spaces, uppercase extensions, or customer names in filenames.
 - Keep originals outside the repo; commit only compressed web versions.
 
@@ -86,9 +62,9 @@ The README mentions WebP/JPG, but the code paths are `.jpg`. If you use `.webp`,
 
 ## Missing-asset behaviour
 
-- The site does not break when assets are missing; it shows the inline badge, designed hero graphic, and placeholder copy.
-- Browser DevTools will show 404s for the missing paths. That is expected until assets are added.
-- Do not "fix" the 404s by deleting the references; they are the hooks for the real assets.
+- The site does not break when `assets/logo.png` is missing; it shows the inline badge and designed hero graphic.
+- Browser DevTools will show a 404 for `assets/logo.png`. That is expected until the logo is added.
+- Do not "fix" the 404 by deleting the probing code; it is the hook for the real logo.
 
 ## Related
 
