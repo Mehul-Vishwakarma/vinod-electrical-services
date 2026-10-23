@@ -84,7 +84,7 @@ An IIFE with `"use strict"`, about 480 lines:
 10. **Form validation** — required fields, Indian mobile pattern, inline errors, focus management.
 11. **WhatsApp message** — builds a localized multi-line message and opens `wa.me` with encoded text.
 12. **Optional email** — native POST to FormSubmit when configured.
-13. **Language toggle** — swaps `[data-hi][data-en]` via `innerHTML`, updates `<html lang>`, ARIA labels, and notices.
+13. **Language toggle** — runs `applyLanguage("en")` on load (English default), swaps `[data-hi][data-en]` via `innerHTML`, and updates `<html lang>`, ARIA labels, and notices.
 14. **Progressive reveals** — `IntersectionObserver` on `[data-reveal]`; only below-fold sections are hidden first, reduced motion is skipped, and a 5-second fallback reveals everything.
 15. **Footer year** — current year at runtime.
 
@@ -119,7 +119,7 @@ Before changing contact behaviour, set test values in `config.js`, run the serve
 - **No cache busting/versioning.** Static hosts may cache `styles.css`/`script.js`; use a hard refresh or invalidate the deployment after changes. A stale CSS cache caused a false mobile-menu failure during headless testing; disabling cache confirmed the rule was correct.
 - **Security headers and CSP are in `vercel.json` and `_headers`** and were `VERIFIED` live on 2026-10-23; see [09-SECURITY-AND-PRIVACY.md](./09-SECURITY-AND-PRIVACY.md).
 - **No service worker/PWA, no offline support.**
-- **JavaScript is required for mobile navigation and contact actions.** Without JS the page still displays Hindi content and desktop anchors work, but the hamburger, language toggle, config-gated actions, and form do nothing. Reveals are not applied without JS, so content stays visible.
+- **JavaScript is required for mobile navigation and contact actions.** Without JS the page still displays English content and desktop anchors work, but the hamburger, Hindi toggle, config-gated actions, and form do nothing. Reveals are not applied without JS, so content stays visible.
 - **No dedicated tests or lint config.** `node --check script.js` and `node --check config.js` catch syntax errors; use the temporary static verifier for anchors/bilingual/local references.
 
 ## Change impact map

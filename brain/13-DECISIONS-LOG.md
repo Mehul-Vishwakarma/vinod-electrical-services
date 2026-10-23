@@ -7,7 +7,7 @@ Newest decisions at the bottom. Add an entry whenever a confirmed decision chang
 | ID | Date | Decision | Reason | Status |
 |---|---|---|---|---|
 | D-001 | 2026-10-23 (initial commit) | Build a single-page static site with plain HTML/CSS/JS; no framework or backend. | Lead generation needs speed and simplicity; free static hosting; no data storage. | `CONFIRMED` |
-| D-002 | 2026-10-23 | Hindi is the default language; English is available through an in-page toggle. | Local audience; English for wider comprehension. | `CONFIRMED` |
+| D-002 | 2026-10-23 | Hindi is the default language; English is available through an in-page toggle. | Local audience; English for wider comprehension. | `SUPERSEDED` by D-017 |
 | D-003 | 2026-10-23 | Use navy `#0B1C2C`, electric yellow `#F4BD32`, and white as the brand palette. | Owner-supplied visual identity. | `CONFIRMED` |
 | D-004 | 2026-10-23 | Show two contact persons: the electrician and an enquiry coordinator. | Direct access to the tradesperson plus a routed enquiry path. | `CONFIRMED` |
 | D-005 | 2026-10-23 | The enquiry form prepares a WhatsApp message for the coordinator; the visitor must press Send. | No backend; WhatsApp is the practical local channel; no silent sending. | `CONFIRMED` |
@@ -22,6 +22,7 @@ Newest decisions at the bottom. Add an entry whenever a confirmed decision chang
 | D-014 | 2026-10-23 | Show config-gated electrician Call/WhatsApp actions below the hero CTAs when a valid electrician number exists. | Reduces friction for the primary mobile conversion; hides honestly when unconfigured. | `CONFIRMED` |
 | D-015 | 2026-10-23 | Use one-time, below-fold section reveals, a 900px navigation breakpoint, and additive typography/contrast polish instead of a redesign. | Improves perceived quality and mobile usability while preserving the static stack and existing copy. | `CONFIRMED` |
 | D-016 | 2026-10-23 | Hold deployment of the current upgrade until the owner explicitly approves it. | Owner instruction: “Do not deploy.” Pushing to `main` may deploy via Vercel. | `CONFIRMED` |
+| D-017 | 2026-10-23 | Make English the default website language; Hindi remains available via the in-page toggle. Static HTML text is English so the first paint and no-JS view are English. | Owner instruction: “English should come first.” Supersedes D-002. | `CONFIRMED` |
 
 ## Recommendations — not yet approved
 

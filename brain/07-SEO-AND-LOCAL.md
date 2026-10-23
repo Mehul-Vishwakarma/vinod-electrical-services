@@ -6,7 +6,7 @@ The live deployment is the previous release (`c811bd9`): it serves the old title
 
 | Item | Value / status |
 |---|---|
-| `<html lang>` | `hi` by default; changes to `en` via the toggle |
+| `<html lang>` | `en` by default; changes to `hi` via the toggle |
 | Title | `Electrician in Shahdol | Vinod Electrical Services` (51 characters) |
 | Meta description | English service summary naming Shahdol and MP; OG/Twitter descriptions are shorter variants |
 | Viewport | Present, responsive |
@@ -53,7 +53,7 @@ Do these only when the prerequisite exists:
 5. **Performance:** fonts now load through preconnect hints plus a stylesheet `<link>` in `<head>` instead of a CSS `@import`. Self-hosting remains an option if Core Web Vitals become a problem; test before changing.
 6. **Images:** when real photos arrive, use descriptive filenames and specific alt text (see [12-ASSETS-AND-PHOTOS.md](./12-ASSETS-AND-PHOTOS.md)).
 7. **Content depth:** a six-question FAQ now answers area, photo-sharing, cost, scope, booking, and callback questions without inventing promises. Do not generate filler beyond this.
-8. **English discoverability:** the English copy lives in `data-en` attributes and is only rendered after a toggle. If English search visibility matters, a separate `/en/` page with its own URL is the reliable approach. Do not add `hreflang` for a JavaScript toggle on one URL; it is not a separate alternate URL.
+8. **Hindi discoverability:** English is the default and is present in the static HTML text, so crawlers see English. Hindi copy lives in `data-hi` attributes and is only rendered after a toggle. If Hindi search visibility matters, a separate `/hi/` page with its own URL is the reliable approach. Do not add `hreflang` for a JavaScript toggle on one URL; it is not a separate alternate URL.
 
 ## FAQ schema rule
 

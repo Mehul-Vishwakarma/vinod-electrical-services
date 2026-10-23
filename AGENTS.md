@@ -9,7 +9,7 @@ Then read the specific brain document for the task (business, contact/leads, con
 ## Project invariants
 
 - Public brand: **Vinod Electrical Services**; owner: **Vinod Kumar Vishwakarma**; location: **Shahdol, Madhya Pradesh**.
-- Hindi is the default language; English is an in-page toggle. Every new visible string needs both `data-hi` and `data-en` unless it is a proper noun.
+- English is the default language; Hindi is available through the in-page toggle. Every new visible string needs both `data-hi` and `data-en` unless it is a proper noun.
 - Contact values live only in `config.js`, which is public client-side code. **Never add secrets, tokens, passwords, or private customer data.**
 - The form prepares a WhatsApp message for the enquiry coordinator; the visitor must press Send. Do not claim the site saves, emails, or confirms enquiries.
 - Do not invent phone numbers, addresses, prices, hours, reviews, ratings, certifications, or completed-work claims.

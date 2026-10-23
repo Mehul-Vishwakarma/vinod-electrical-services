@@ -6,7 +6,7 @@ Last reviewed: 2026-10-23
 
 ## What this project is
 
-A one-page, static, Hindi-first lead-generation website for **Vinod Electrical Services**, the electrical business of **Vinod Kumar Vishwakarma** in **Shahdol, Madhya Pradesh, India**. English is available through an in-page toggle. The site has no backend, database, or e-commerce. Its job is to help a visitor call, WhatsApp, or send an enquiry.
+A one-page, static, English-first lead-generation website for **Vinod Electrical Services**, the electrical business of **Vinod Kumar Vishwakarma** in **Shahdol, Madhya Pradesh, India**. Hindi is available through an in-page toggle. The site has no backend, database, or e-commerce. Its job is to help a visitor call, WhatsApp, or send an enquiry.
 
 Current reality: the page is implemented in this repository, and a live Vercel deployment exists (`https://vinod-electrical-services.vercel.app/`, owner-confirmed 2026-10-23). The current local upgrade (service-area section, hero direct actions, six-link navigation, responsive/motion polish, updated metadata) is implemented and tested at code level but **uncommitted and not deployed**; the owner said “Do not deploy.” **Contact details remain empty** in `config.js`, the logo file and real project photos are still missing, and the published landmark is unverified. Do not describe the site as launch-complete or end-to-end verified.
 
@@ -78,7 +78,7 @@ Also read [`../README.md`](../README.md) for a human-facing overview and [`../RE
 
 ## Non-negotiable product rules
 
-- Hindi is the default language; English is the alternate view on the same page.
+- English is the default language; Hindi is the alternate view on the same page.
 - The enquiry form prepares a WhatsApp message for the **enquiry coordinator**; the visitor must press **Send** in WhatsApp.
 - The website does **not** save enquiries, send email silently, or confirm bookings. Never claim that it does.
 - Unconfigured contact actions stay hidden or show an honest setup message.

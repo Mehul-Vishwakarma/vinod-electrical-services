@@ -1,6 +1,6 @@
 # Vinod Electrical Services — website
 
-A static, mobile-first website for **Vinod Electrical Services**, the electrical business of **Vinod Kumar Vishwakarma** in **Shahdol, Madhya Pradesh, India**. Hindi is the default language, with an English toggle. The site is built for enquiries, not e-commerce.
+A static, mobile-first website for **Vinod Electrical Services**, the electrical business of **Vinod Kumar Vishwakarma** in **Shahdol, Madhya Pradesh, India**. English is the default language, with a Hindi toggle. The site is built for enquiries, not e-commerce.
 
 **Stack:** plain HTML, CSS, and JavaScript. No framework, build step, backend, or database.
 

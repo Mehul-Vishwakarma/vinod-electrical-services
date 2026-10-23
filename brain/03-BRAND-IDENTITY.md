@@ -44,7 +44,7 @@ Rules:
 
 `CONFIRMED` direction from the existing copy:
 
-- **Hindi-first, practical, respectful.** Use everyday electrical terms a Shahdol customer recognises.
+- **English-first, practical, respectful.** Write clear English; use everyday electrical terms a Shahdol customer recognises in the Hindi toggle.
 - **Honest, not salesy.** Explain what happens; do not promise outcomes.
 - **Calm confidence.** No hype, no "best in town", no invented urgency.
 - **Clear about the process.** "Send details; availability and estimate are confirmed separately."

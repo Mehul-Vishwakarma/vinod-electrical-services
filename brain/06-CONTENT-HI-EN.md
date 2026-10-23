@@ -1,12 +1,12 @@
 # 06 — Content: Hindi and English
 
-All visible copy is stored as paired `data-hi` / `data-en` attributes in `index.html`, plus strings in `script.js` for validation and notices. Hindi is the default.
+All visible copy is stored as paired `data-hi` / `data-en` attributes in `index.html`, plus strings in `script.js` for validation and notices. English is the default; the static HTML text is English so the first paint and no-JS view match.
 
 **Approval status:** the copy below is `IMPLEMENTED` in code. It reflects the owner brief and reads as intentional, but there is no record of explicit line-by-line owner approval. Treat it as **current approved working copy**; mark any new draft clearly and get owner sign-off before publishing. Do not silently rewrite service scope.
 
 ## Hero
 
-| Element | Hindi (default) | English |
+| Element | Hindi | English (default) |
 |---|---|---|
 | Eyebrow | शाहडोल में इलेक्ट्रिकल सेवाएँ | Electrical services in Shahdol |
 | H1 | सही फिटिंग। भरोसेमंद काम। *हर प्रोजेक्ट में।* | Reliable electrical work. *Built around your project.* |
@@ -138,7 +138,7 @@ Cards: इलेक्ट्रिशियन / Electrician and Enquiry सम�
 | WhatsApp CTA | WhatsApp पर enquiry भेजें ↗ | Send Enquiry via WhatsApp ↗ |
 | Email CTA (optional) | ईमेल से enquiry भेजें ↗ | Send Enquiry by Email ↗ |
 
-Service options are paired with `data-hi` / `data-en` (Hindi visible by default) and cover fan repair; geyser installation/repair; switchboard; LED/sensor/fitting; complete house/building fitting; wiring; MCB/fuse/distribution board; inverter/battery; water motor/pump; commercial/contract work; other. Preferred-contact values are stored as `Call` or `WhatsApp` and translated when the message is built.
+Service options are paired with `data-hi` / `data-en` (English visible by default) and cover fan repair; geyser installation/repair; switchboard; LED/sensor/fitting; complete house/building fitting; wiring; MCB/fuse/distribution board; inverter/battery; water motor/pump; commercial/contract work; other. Preferred-contact values are stored as `Call` or `WhatsApp` and translated when the message is built.
 
 Privacy notice (current): "आपकी जानकारी केवल इस enquiry के लिए इस्तेमाल होती है। वेबसाइट कुछ भी स्वयं नहीं भेजती या सेव नहीं करती — WhatsApp खुलने के बाद आपको वहाँ 'Send' दबाकर संदेश भेजना होता है।" / "Your details are used only for this enquiry. The site never sends or stores anything by itself — after WhatsApp opens, you press Send there to send the message."
 

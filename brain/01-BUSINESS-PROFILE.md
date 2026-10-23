@@ -12,7 +12,7 @@ Sources: owner brief (2026-10-23), `index.html`, `config.js`. See [00-START-HERE
 | Location | Shahdol, Madhya Pradesh, India | `CONFIRMED` |
 | Service area | Shahdol and nearby areas (current default copy) | `CONFIRMED` as default; exact radius `PENDING` |
 | Audience | Residential and commercial customers | `CONFIRMED` |
-| Website language | Hindi default, English toggle | `CONFIRMED` |
+| Website language | English default, Hindi toggle | `CONFIRMED` |
 | Business model | Lead generation, not e-commerce | `CONFIRMED` |
 | Hosting | Live on Vercel at `https://vinod-electrical-services.vercel.app/` | `VERIFIED` 2026-10-23; Cloudflare Pages remains a fallback option |
 

@@ -25,7 +25,7 @@ No conversion may depend on a feature that does not exist (booking, payment, aut
 ## Requirements
 
 - One static page, deployable on free static hosting, with Cloudflare Pages preferred.
-- Hindi by default; English toggle on the same page.
+- English by default; Hindi toggle on the same page.
 - Navy `#0B1C2C`, electric yellow `#F4BD32`, and white as the core palette.
 - Mobile-first layout, including a fixed mobile contact bar when numbers exist.
 - Central contact configuration in `config.js`; no numbers scattered through HTML.

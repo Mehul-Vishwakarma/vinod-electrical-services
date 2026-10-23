@@ -35,13 +35,13 @@ Known expected failures before configuration:
 
 ### Language toggle
 
-- [ ] Page loads in Hindi; `<html lang="hi">`.
-- [ ] Toggle switches all visible copy to English; `<html lang="en">`.
-- [ ] Toggle back restores Hindi.
+- [ ] Page loads in English; `<html lang="en">`; the static HTML text is English before JS runs.
+- [ ] Toggle switches all visible copy to Hindi; `<html lang="hi">`.
+- [ ] Toggle back restores English.
 - [ ] No untranslated visible strings (except proper nouns).
 - [ ] Validation errors and notices follow the current language.
 - [ ] `<em>` emphasis survives the switch (no raw HTML text).
-- [ ] Reload returns to Hindi (current expected behaviour).
+- [ ] Reload returns to English (current expected behaviour).
 
 ### Navigation
 

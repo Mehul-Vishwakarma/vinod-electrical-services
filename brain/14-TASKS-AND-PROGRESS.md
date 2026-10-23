@@ -18,7 +18,7 @@ Do not mark a task complete because code was written. "Complete" requires the ve
 |---|---|---|
 | Static single-page site with hero, services, projects, process, service area, FAQ, contact, footer | `index.html` | `IMPLEMENTED` |
 | Navy/yellow/white visual system and responsive layout | `styles.css` | `VERIFIED` at headless widths 320/360/390/430/768/1440; real-device test `PENDING` |
-| Hindi default + English toggle | `data-hi` / `data-en`; `script.js` `applyLanguage()` | `VERIFIED` in headless test (area, nav, ARIA, placeholders); screen-reader test `PENDING` |
+| English default + Hindi toggle | `data-hi` / `data-en`; `script.js` `applyLanguage("en")` | `VERIFIED` statically (only the toggle label remains Devanagari in text nodes); screen-reader test `PENDING` |
 | Contact configuration gating | `script.js` `setLink()`; all config values empty | `VERIFIED` in code and headless tests |
 | Enquiry form validation and WhatsApp message builder | `script.js` | `VERIFIED` at code level; real end-to-end send `PENDING` |
 | Hero direct electrician Call/WhatsApp | `#heroDirect`, `#heroCall`, `#heroWhatsApp` | `VERIFIED` hidden with empty config and visible with fake config |

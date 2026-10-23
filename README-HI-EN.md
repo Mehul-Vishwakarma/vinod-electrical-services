@@ -1,6 +1,6 @@
 # Vinod Electrical Services website (Shahdol, Madhya Pradesh)
 
-A static, mobile-first website for the electrical service of **Vinod Kumar Vishwakarma** in Shahdol, MP. Navy `#0B1C2C` / yellow `#F4BD32` styling, Hindi-first with an English toggle, two separate contact persons (electrician + enquiry coordinator), an enquiry form routed to the coordinator's WhatsApp, and honest photo placeholders.
+A static, mobile-first website for the electrical service of **Vinod Kumar Vishwakarma** in Shahdol, MP. Navy `#0B1C2C` / yellow `#F4BD32` styling, English-first with a Hindi toggle, two separate contact persons (electrician + enquiry coordinator), an enquiry form routed to the coordinator's WhatsApp, and honest photo placeholders.
 
 ## Important before launch
 
@@ -64,7 +64,7 @@ The hero background uses `assets/projects/hero-project.jpg` automatically when t
 Open `index.html` in a browser, or better use VS Code's Live Server / `python -m http.server`. Check:
 
 - mobile and desktop layout, hamburger menu, fixed bottom Call/WhatsApp bar on mobile
-- Hindi/English toggle (all text switches)
+- English/Hindi toggle (all text switches; English is the default)
 - form validation errors in the current language, and the WhatsApp message detail after filling the form
 - contact buttons after adding valid numbers in `config.js`
 - keyboard navigation (Tab through links/buttons; Escape closes the mobile menu)
