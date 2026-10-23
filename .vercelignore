@@ -1,0 +1,8 @@
+# Internal documentation and tooling — do not publish
+brain/
+AGENTS.md
+README.md
+README-HI-EN.md
+_headers
+.freebuff/
+assets/projects/

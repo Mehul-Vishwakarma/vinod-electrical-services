@@ -6,7 +6,7 @@ Status as of **2026-10-23**. Update at meaningful milestones, not every edit.
 
 **Current scope:** the site is **LIVE on all six pages** (`index.html` home with the "16 Years of Experience" highlight, trust strip, CTA band and services overview; `services.html`; `about.html`; `area.html`; `faq.html`; `contact.html`), deployed from `edeb34e` on 2026-10-23 with the owner's explicit approval. First-visit language popup (English default, Skip supported, `localStorage` + `?lang=` persistence), CSS View Transitions, owner-supplied contact number in `config.js` (D-023), no-rates pricing line on the contact page (D-022), and the real logo at `assets/logo.png` are all live. The projects/photo gallery was removed (D-019).
 
-**Working tree:** clean; all commits pushed (`origin/main = edeb34e`). Temporary generator/verifier scripts live outside the repo (`%TEMP%\opencode`).
+**Working tree:** uncommitted Phase 0/1 UI fixes (2026-10-23); not pushed. Last deployed commit is still `edeb34e`. Temporary generator/verifier scripts live outside the repo (`%TEMP%\opencode`).
 
 **Launch readiness:** the deployment is live and verified at HTTP level; the **real-phone pass** (contact links, popup behaviour on a phone, one complete WhatsApp enquiry) and landmark confirmation remain open. Do not call the launch final until those pass.
 
@@ -41,7 +41,8 @@ Do not mark a task complete because code was written. "Complete" requires the ve
 | `sitemap.xml` with six URLs for the Vercel URL + `robots.txt` | repo root files; live single-URL version | `VERIFIED` in repo (lastmod 2026-10-23) |
 | Security headers and CSP | `vercel.json`, `_headers`; live header check | `VERIFIED` 2026-10-23 |
 | Live deployment exists and serves the page | `https://vinod-electrical-services.vercel.app/` — HTTP 200 | `VERIFIED` 2026-10-23 (live build is the old single page) |
-| Live `config.js` presence | served HTTP 200, all values empty; contact actions hidden live | `VERIFIED` 2026-10-23 |
+| Live `config.js` presence | served HTTP 200 with the owner-supplied electrician/coordinator number; contact actions visible live | `VERIFIED` 2026-10-23 |
+| Phase 0 blockers + Phase 1 design-system pass | `script.js`, all six pages, `styles.css`, `.vercelignore`; headless harnesses; see "Phase 0/1 milestone" below | `VERIFIED` at code/headless level 2026-10-23; real-device pass `PENDING` |
 
 ## Pending tasks
 
@@ -68,6 +69,7 @@ Project photos are no longer a task: the gallery was removed (D-019). Re-adding 
 | 10 | Confirm whether the mobile bar should prefer the electrician | Owner | Current code prefers the coordinator. |
 | 11 | Fix the optional email notice if the email path is enabled | Decision | See C-006. |
 | 12 | Remove dead `.project-*` CSS from `styles.css` if the owner confirms the gallery stays gone | Decision D-019 | Cosmetic; harmless until then. |
+| 20 | Remove the duplicated page-hero/intro heading on every inner page | Design decision | Each inner page currently renders the same eyebrow + title twice: once in `.page-hero` (h1) and again in the following section heading (h2). On `contact.html` this also leaves a large empty band between the two. Confirmed visually at 390 px and 1440 px on 2026-10-23; fix belongs in the secondary-page pass (Phase 3/4). |
 
 ### P2 — SEO, privacy, polish
 
@@ -103,9 +105,34 @@ Project photos are no longer a task: the gallery was removed (D-019). Re-adding 
 
 `applyLanguage("hi")` was overwriting a custom `config.serviceArea` value on load, because the service-area elements carry `data-hi`/`data-en`. `script.js` now mirrors the custom value into both attributes before the language pass; re-tested in headless Chrome and the custom area survives toggling.
 
+### Phase 0/1 milestone (2026-10-23)
+
+Uncommitted fixes applied in the working tree:
+
+- `applyLanguage()` no longer replaces whole `innerHTML` for ordinary text. It uses `renderCopy()` with a narrow safe-copy whitelist, so the hero CTA `↗` arrow and other child spans survive EN→HI→EN toggling.
+- `setLink()` removes `target` for `tel:` links instead of writing `target="null"`; WhatsApp links still open in a new tab.
+- The coordinator card is hidden when its name, phone and WhatsApp match the electrician's; contact page now shows one person.
+- The optional email path now shows the honest `noticeEmailUnavailable` message when no endpoint is configured, and the dead form action/method restore code was removed.
+- The language toggle click listener is guarded.
+- `viewport-fit=cover` added to all six pages.
+- Skip link added as the first focusable element on all six pages.
+- Contact bar gets `role="navigation"`; mobile bar markup unchanged.
+- Design-system pass in `styles.css`: muted colors darkened to pass contrast, small text raised to 11–15 px, iOS inputs set to 16 px (no zoom), 44 px tap targets for buttons/toggles/footer links, mobile brand subtitle hidden at ≤480 px, touch-device hover transforms disabled, hide-on-focus skip link.
+- `.vercelignore` excludes `brain/`, agent/README files, `_headers`, `.freebuff/` and `assets/projects/` from the Vercel upload.
+
+Evidence (headless Edge, local `python -m http.server`):
+
+- `node --check script.js` and `node --check config.js` pass.
+- Link/anchor check passes on all six pages: one `h1` each, balanced `data-hi`/`data-en` tags, no dead anchors, all internal page targets exist, balanced CSS braces.
+- 390 px iframe scan: no horizontal overflow on any of the six pages; brand subtitle `display:none`; form input `16px`; language toggle `44px`; mobile bar `role="navigation"`.
+- Functional harness: hero arrow present in EN and HI; `#heroCall` target `null`; `#heroWhatsApp` target `_blank`; coordinator hidden, electrician visible; empty form shows 5 field errors; valid form builds `https://wa.me/919752399005?text=...`; email submit shows the "not set up" notice.
+- Before/after screenshots for home and contact at 390 px and 1440 px in `%TEMP%\opencode\vkv-shots`.
+
+Not verified yet: real-phone dial/WhatsApp send, screen-reader pass, and visual review on physical devices.
+
 ## Next action
 
-**Exact next step:** the real-phone pass. On the live URL (`https://vinod-electrical-services.vercel.app/`) open every page, check the language popup first visit + persistence, tap every contact link (note the 10-digit `tel:` caveat in [05](./05-CONTACT-AND-LEADS.md)), the logo in header/footer, and send one complete WhatsApp enquiry from the form.
+**Exact next step:** owner review of the uncommitted Phase 0/1 diff, then the Phase 2 home-page UI pass. Do not push until the owner approves; a push to `main` auto-deploys. The real-phone pass (live URL, language popup, every contact link, one complete WhatsApp enquiry) remains the launch gate and is still `PENDING`.
 
 Remaining owner inputs: landmark confirmation, optional email/Instagram (contact number and logo done 2026-10-23).
 
