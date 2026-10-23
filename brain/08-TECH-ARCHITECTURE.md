@@ -117,7 +117,7 @@ Before changing contact behaviour, set test values in `config.js`, run the serve
 
 ## Implementation notes and known technical issues
 
-- **`config.js` is tracked and served live** (HTTP `200`, all values empty). Keep it tracked so contact configuration ships.
+- **`config.js` is tracked and served live** (HTTP `200`). It currently holds the owner-supplied electrician/enquiry number (D-023); email, Instagram, and the form endpoint stay empty. Keep it tracked so contact configuration ships.
 - **Missing assets cause 404s:** `assets/logo.png` is absent. The UI degrades gracefully (inline monogram), but the network panel will show one failed request. No project photos are referenced.
 - **The optional email path is untested** and shares the WhatsApp setup notice on an invalid submit; see [05-CONTACT-AND-LEADS.md](./05-CONTACT-AND-LEADS.md).
 - **`innerHTML` is used for language switching.** Safe today because only static `data-*` copy is injected. Never put user input or remote content into those attributes.

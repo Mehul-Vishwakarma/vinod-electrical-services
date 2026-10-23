@@ -152,7 +152,9 @@ The answers avoid guarantees, response times, prices, certifications, and instan
 
 Checklist heading: अपनी enquiry में यह ज़रूर बताएँ / Include these details in your enquiry. Items: work type; area/location; a clear photo or short video if safe; a convenient call/visit time.
 
-Cards: इलेक्ट्रिशियन / Electrician and Enquiry समन्वयक / Enquiry coordinator. Buttons: कॉल करें / Call now; WhatsApp करें / WhatsApp.
+Contact-methods list: सेवा क्षेत्र / Service area (default copy or `config.serviceArea`); शुल्क / Pricing → दर काम पर बात करने के बाद तय होती है / The rate is decided after we discuss your work (D-022); optional ईमेल / Email and Instagram rows, config-gated.
+
+Cards: इलेक्ट्रिशियन / Electrician and Enquiry समन्वयक / Enquiry coordinator — currently both show the owner (D-023). Buttons: कॉल करें / Call now; WhatsApp करें / WhatsApp.
 
 ## Form copy
 

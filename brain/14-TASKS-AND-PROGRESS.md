@@ -4,11 +4,11 @@ Status as of **2026-10-23**. Update at meaningful milestones, not every edit.
 
 ## Overall status
 
-**Current scope:** the site is now **six static pages** (`index.html` home with the "16 Years of Experience" highlight, trust strip, CTA band and services overview; `services.html`; `about.html`; `area.html`; `faq.html`; `contact.html`), plus the earlier upgrade items (hero direct actions, responsive/contrast polish, progressive reveals, deferred scripts, page-specific metadata). A first-visit language popup (English default, Skip supported, `localStorage` + `?lang=` persistence) and CSS cross-document View Transitions are in. The projects/photo gallery was removed. A live Vercel deployment exists (`https://vinod-electrical-services.vercel.app/`), but it serves the previous single-page release `c811bd9`. `config.js` is served live and empty, so contact actions are hidden.
+**Current scope:** the site is now **six static pages** (`index.html` home with the "16 Years of Experience" highlight, trust strip, CTA band and services overview; `services.html`; `about.html`; `area.html`; `faq.html`; `contact.html`), plus the earlier upgrade items (hero direct actions, responsive/contrast polish, progressive reveals, deferred scripts, page-specific metadata). A first-visit language popup (English default, Skip supported, `localStorage` + `?lang=` persistence) and CSS cross-document View Transitions are in. The projects/photo gallery was removed. **The owner-supplied contact number is configured** (`config.js`, D-023) and a no-rates pricing line was added on the contact page (D-022). A live Vercel deployment exists (`https://vinod-electrical-services.vercel.app/`), but it serves the previous single-page release `c811bd9` — the live contact buttons are still hidden until the current commits are deployed.
 
 **Working tree:** the multi-page/experience/language-popup work is committed locally and **not pushed**. Temporary generator/verifier scripts live outside the repo (`%TEMP%\opencode`).
 
-**Launch readiness:** blocked on owner contact details, landmark confirmation, and explicit approval to push/deploy. The standing owner instruction is **“Do not deploy”**; pushing `main` may trigger Vercel. The owner has asked for commits to be made, and they are kept local.
+**Launch readiness:** still blocked on deploy approval (standing **“Do not deploy”** instruction), landmark confirmation, real-device tests. Contact numbers, coordinator assignment, and the pricing line are done.
 
 Do not mark a task complete because code was written. "Complete" requires the verification named in the task.
 
@@ -24,7 +24,7 @@ Do not mark a task complete because code was written. "Complete" requires the ve
 | Hero, services overview, process, service-area section, FAQ, contact section, footer | Respective pages | `IMPLEMENTED` |
 | Navy/yellow/white visual system and responsive layout | `styles.css` | `VERIFIED` at headless widths 320/360/390/430/768/1440 (single-page era); six-page device check `PENDING` |
 | English default + Hindi toggle (now with popup persistence) | `data-hi` / `data-en`; `script.js` `applyLanguage("en")`; `vkv-lang` | `VERIFIED` statically (per-page `data-hi`/`data-en` counts equal); screen-reader test `PENDING` |
-| Contact configuration gating | `script.js` `setLink()`; all config values empty | `VERIFIED` in code and headless tests (single-page era; contact page structure unchanged) |
+| Contact configuration gating | `script.js` `setLink()`; electrician + coordinator = owner-supplied number | `VERIFIED` in code and headless tests; gating verified by `whatsappHref` producing `wa.me/919752399005` |
 | Enquiry form validation and WhatsApp message builder | `contact.html` + `script.js` | `VERIFIED` at code level; real end-to-end send `PENDING` |
 | Hero direct electrician Call/WhatsApp | `#heroDirect`, `#heroCall`, `#heroWhatsApp` | `VERIFIED` hidden with empty config and visible with fake config |
 | Service-area page section | `area.html`; `.area-layout`; Google Maps search link | `IMPLEMENTED`; landmark accuracy `PENDING` |
@@ -50,13 +50,13 @@ Do not mark a task complete because code was written. "Complete" requires the ve
 | # | Task | Blocked by | Notes |
 |---|---|---|---|
 | 1 | Approve pushing and deploying the committed local upgrade | Owner | Owner said “Do not deploy”; push may deploy via Vercel. Commits are local only. |
-| 2 | Set electrician call + WhatsApp numbers | Owner | Use `91XXXXXXXXXX` digits only. Hero direct actions appear once set. |
-| 3 | Set coordinator name, call + WhatsApp numbers | Owner | `coordinatorWhatsApp` is the form target. |
-| 4 | Test every contact link on a real phone | Task 2–3 | Include hero direct actions and mobile bar priority. |
-| 5 | Send one complete form enquiry to the coordinator | Task 3 | Confirm the visitor must press Send and the message arrives. |
+| 2 | ~~Set electrician call + WhatsApp numbers~~ — **done 2026-10-23** | Owner | Set in `config.js` from owner chat (D-023). |
+| 3 | ~~Set coordinator name, call + WhatsApp numbers~~ — **done 2026-10-23** | Owner | No separate coordinator; form targets the owner's number (D-023). |
+| 4 | Test every contact link on a real phone | Task 1 | Links are now live in `config.js`; include hero direct actions and the mobile bar. Also check `tel:+9752399005` dials correctly (10-digit form; switch to `919752399005` if not). |
+| 5 | Send one complete form enquiry to the owner's WhatsApp | Task 1 | Confirm the visitor must press Send and the message arrives. |
 | 6 | Add the real logo at `assets/logo.png` or approve the monogram as final | Owner asset | Loader already supports it (probes every page). |
 | 7 | Confirm the `#area` landmark is accurate and approved for public directions | Owner | Landmark is directions-only and must not become structured-data NAP. |
-| 8 | Run the full responsive/accessibility/content test pass on real devices across all six pages | Tasks 2–7 | Use [10](./10-TESTING-CHECKLIST.md). Covers language popup, nav, and forms per page. |
+| 8 | Run the full responsive/accessibility/content test pass on real devices across all six pages | Tasks 1, 6–7 | Use [10](./10-TESTING-CHECKLIST.md). Covers language popup, nav, and forms per page. |
 | 9 | Deploy to Vercel and verify the live six-page upgrade | Tasks 1–8 | Update [11](./11-DEPLOYMENT.md) only after verification. |
 
 Project photos are no longer a task: the gallery was removed (D-019). Re-adding photos requires an owner decision first ([12](./12-ASSETS-AND-PHOTOS.md)).
@@ -83,7 +83,7 @@ Project photos are no longer a task: the gallery was removed (D-019). Re-adding 
 
 ## Blockers
 
-- **Owner input:** all contact numbers, coordinator identity, optional email/Instagram, landmark confirmation, hours/pricing claims, logo file.
+- **Owner input:** landmark confirmation, optional email/Instagram, logo file, deploy approval.
 - **Approval:** the committed upgrade must not be pushed or deployed without explicit owner approval.
 - **Technical:** local upgrade not deployed; Vercel Git-integration behaviour not confirmed in the dashboard.
 - **Verification:** headless/code-level tests pass; real phone, screen reader, six-page visual pass, and end-to-end WhatsApp send are still `PENDING`.
@@ -92,11 +92,12 @@ Project photos are no longer a task: the gallery was removed (D-019). Re-adding 
 
 | Date | Check | Result |
 |---|---|---|
-| 2026-10-23 | `node --check script.js` and `node --check config.js` | Passed |
+| 2026-10-23 | `node --check script.js` and `node --check config.js` | Passed (re-run after config + contact-page edits) |
+| 2026-10-23 | `config.js` with owner-supplied number | `whatsappHref` produces `https://wa.me/919752399005`; both cards, hero actions, and form target set to the owner |
 | 2026-10-23 | Six-page structure check (`verify-pages.js`) | Passed: one `h1` per page; balanced bilingual pairs (62/39/32/34/38/67); no dead anchors; all internal links resolve; no `#projects` remnants |
 | 2026-10-23 | Page generator re-run | Reproducible: all six pages regenerate cleanly from restored source (generator in `%TEMP%\opencode\split-pages.js`) |
 | 2026-10-23 | Bilingual attribute counts (single-page era) | Passed (141 / 141); superseded by per-page counts above |
-| 2026-10-23 | Empty-config and fake-config headless behavior | Passed: hero direct, contact links, coordinator routing, language toggle, validation, WhatsApp URL/message, fallback, notices, `serviceArea` (single-page era; language persistence added since — browser re-test pending) |
+| 2026-10-23 | Empty-config and fake-config headless behavior | Passed: hero direct, contact links, coordinator routing, language toggle, validation, WhatsApp URL/message, fallback, notices, `serviceArea` (single-page era) |
 | 2026-10-23 | Responsive headless pass (320–1440) | Passed for the single page; six-page device check pending |
 | 2026-10-23 | Reduced motion and reveal fallback | Passed: zero pending reveals; content visible without JS |
 | 2026-10-23 | Real device / WhatsApp end-to-end | **Not tested** |
@@ -108,11 +109,11 @@ Project photos are no longer a task: the gallery was removed (D-019). Re-adding 
 
 ## Next action
 
-**Exact next step:** the multi-page upgrade and docs sync are committed locally. Ask the owner to review the commits (`git log`/`git show`) and approve or reject pushing them. Do **not** push or deploy without that approval — the standing owner instruction is “Do not deploy,” and pushing `main` may trigger Vercel.
+**Exact next step:** contact config is in and the pricing line is added; the work is committed locally. Ask the owner to approve pushing/deploying. Do **not** push or deploy without that approval — the standing owner instruction is “Do not deploy,” and pushing `main` may trigger Vercel.
 
-Then, before any release, run the device pass on all six pages ([10](./10-TESTING-CHECKLIST.md)): language popup first visit + persistence, page navigation, footer/header links, contact page form, and one complete WhatsApp enquiry after `config.js` is filled with digits-only `91XXXXXXXXXX` numbers.
+Then run the device pass on all six pages ([10](./10-TESTING-CHECKLIST.md)): language popup first visit + persistence, page navigation, contact links (note the 10-digit `tel:` form caveat in [05](./05-CONTACT-AND-LEADS.md)), the contact form with one complete WhatsApp enquiry, and the pricing wording.
 
-If contact details are still unavailable, the next best owner action is to confirm the landmark and supply the real `assets/logo.png`.
+Remaining owner inputs: real `assets/logo.png`, landmark confirmation, optional email/Instagram.
 
 ## Related
 

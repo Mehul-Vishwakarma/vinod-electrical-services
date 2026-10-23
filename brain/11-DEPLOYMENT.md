@@ -5,7 +5,7 @@
 **A live deployment exists** (owner-confirmed 2026-10-23):
 
 - **URL:** `https://vinod-electrical-services.vercel.app/` (Vercel free subdomain).
-- **Live check `VERIFIED` 2026-10-23:** the page, `config.js`, `robots.txt`, `sitemap.xml`, and `assets/og-image.png` all return HTTP `200`. `config.js` is served with all contact values empty, so contact actions are hidden live (honest state, D-006).
+- **Live check `VERIFIED` 2026-10-23:** the page, `config.js`, `robots.txt`, `sitemap.xml`, and `assets/og-image.png` all return HTTP `200`. The **live** `config.js` still has empty values, so contact actions are hidden on the live site (honest state, D-006); the local committed config now carries the owner-supplied number.
 - **Live release:** the previous release (`c811bd9`). The live site is still the old single page. The newer working-tree upgrade (six pages, experience highlight, language popup) is **not deployed**.
 
 Git state (`VERIFIED` 2026-10-23):
@@ -22,7 +22,7 @@ Git state (`VERIFIED` 2026-10-23):
 
 ## Prerequisites before the next deploy (still open)
 
-1. Configure real contact values in `config.js` ([05-CONTACT-AND-LEADS.md](./05-CONTACT-AND-LEADS.md)).
+1. ~~Configure real contact values in `config.js`~~ — **done 2026-10-23** (owner-supplied number; D-023). Real-phone test still pending.
 2. Add the real logo, or intentionally keep the inline monogram ([12-ASSETS-AND-PHOTOS.md](./12-ASSETS-AND-PHOTOS.md)).
 3. Confirm the landmark may be published, or adjust the copy before release ([07](./07-SEO-AND-LOCAL.md)).
 4. Test the multi-page navigation and language popup on a real phone ([10](./10-TESTING-CHECKLIST.md)).
@@ -68,7 +68,7 @@ If the dashboard requires a different output setting for a root-level static sit
 `CONFIRMED` for first release:
 
 - The canonical URL is `https://vinod-electrical-services.vercel.app/` (owner-confirmed 2026-10-23). Canonical, `og:url`, `og:image`, Twitter image, `robots.txt`, and `sitemap.xml` all point there ([07](./07-SEO-AND-LOCAL.md)).
-- The site is live and `config.js` is served, but it is still empty; contact actions stay hidden until numbers are supplied. Do not actively submit to search engines until the live contact flow is tested.
+- The site is live and serves the old release with empty config, so live contact actions stay hidden. The committed config has the owner-supplied number; release it only after the real-phone tests in [10](./10-TESTING-CHECKLIST.md).
 - A custom domain is optional and `PENDING`; if added, update all URL references together and keep exactly one canonical host.
 
 ## Updates

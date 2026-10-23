@@ -17,7 +17,7 @@ Then read the specific brain document for the task (business, contact/leads, con
 - Do not invent phone numbers, addresses, prices, hours, reviews, ratings, certifications, or completed-work claims. The only experience claim is the owner-confirmed 16 years.
 - Unconfigured contact actions must stay hidden or show an honest setup message.
 - Placeholders and stock images must never be described as real completed work. The projects/photos section has been removed; do not re-add project photo slots without an owner decision.
-- `config.js` is tracked in Git with all contact values currently empty. Do not deploy without the owner's explicit approval.
+- `config.js` is tracked in Git with the owner-supplied electrician/enquiry number set (2026-10-23); email, Instagram, and the optional form endpoint stay empty. Do not deploy without the owner's explicit approval.
 
 ## Working rules
 

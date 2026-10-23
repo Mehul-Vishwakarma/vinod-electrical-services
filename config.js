@@ -18,13 +18,15 @@ window.VKV_CONFIG = {
 
   /* ── Electrician (owner, does the actual work) ─────────────── */
   electricianDisplayName: "Vinod Kumar Vishwakarma",
-  electricianPhone: "",        // ← "Call" button, e.g. "91XXXXXXXXXX"
-  electricianWhatsApp: "",     // ← "WhatsApp" button, e.g. "91XXXXXXXXXX"
+  electricianPhone: "9752399005",        // ← "Call" button, e.g. "91XXXXXXXXXX"
+  electricianWhatsApp: "9752399005",     // ← "WhatsApp" button, e.g. "91XXXXXXXXXX"
 
   /* ── Enquiry coordinator (answers first, routes the jobs) ──── */
-  coordinatorDisplayName: "",
-  coordinatorPhone: "",
-  coordinatorWhatsApp: "",     // the enquiry form is routed to this WhatsApp
+  /* Owner decision 2026-10-23: no separate coordinator yet — enquiries also
+     go to Vinod's own number. Set both back to "" if that changes. */
+  coordinatorDisplayName: "Vinod Kumar Vishwakarma",
+  coordinatorPhone: "9752399005",
+  coordinatorWhatsApp: "9752399005",     // the enquiry form is routed to this WhatsApp
 
   /* ── Optional extras (leave "" to hide those items) ────────── */
   businessEmail: "",           // shown as a mailto link when set

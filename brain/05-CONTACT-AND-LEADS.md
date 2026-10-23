@@ -4,22 +4,24 @@ Implementation: `config.js` (values) and `script.js` (behaviour). Do not hard-co
 
 ## Current configuration status
 
-`VERIFIED` by repository inspection and a live check on 2026-10-23: all contact values in `config.js` are empty strings. `config.js` is tracked in Git, and the live URL now returns it with HTTP `200`, so deployments include the safe empty configuration. Contact actions remain hidden because the values are still blank.
+`VERIFIED` by repository inspection on 2026-10-23: `config.js` is tracked in Git. The owner supplied the electrician's mobile number on 2026-10-23 and confirmed WhatsApp runs on it, with **no separate coordinator** — form enquiries also route to the owner's own number (`CONFIRMED` in chat).
 
 | Key | Purpose | Current value |
 |---|---|---|
 | `electricianDisplayName` | Name shown on the electrician card | `"Vinod Kumar Vishwakarma"` (`CONFIRMED`) |
-| `electricianPhone` | Electrician "Call" button | `""` — `PENDING` |
-| `electricianWhatsApp` | Electrician WhatsApp button | `""` — `PENDING` |
-| `coordinatorDisplayName` | Name shown on the coordinator card | `""` — `PENDING` |
-| `coordinatorPhone` | Coordinator "Call" button | `""` — `PENDING` |
-| `coordinatorWhatsApp` | **Target of the enquiry form** | `""` — `PENDING` |
+| `electricianPhone` | Electrician "Call" button | Owner-supplied mobile, 10-digit form (`CONFIRMED` 2026-10-23) |
+| `electricianWhatsApp` | Electrician WhatsApp button | Same number (`CONFIRMED` 2026-10-23) |
+| `coordinatorDisplayName` | Name shown on the coordinator card | `"Vinod Kumar Vishwakarma"` — no separate coordinator; enquiries go to the owner |
+| `coordinatorPhone` | Coordinator "Call" button | Same owner-supplied number |
+| `coordinatorWhatsApp` | **Target of the enquiry form** | Same owner-supplied number |
 | `businessEmail` | Optional mailto link | `""` — `PENDING` |
 | `instagramUrl` | Optional Instagram link | `""` — `PENDING` |
 | `serviceArea` | Overrides the default area text | `""` — default copy used |
 | `emailFormEndpoint` | Optional FormSubmit email path | `""` — email button hidden |
 
-Consequence: in the current state the electrician and coordinator cards are hidden, the mobile contact bar is hidden, and the form shows the "coordinator WhatsApp not set" message instead of opening WhatsApp. This is intentional graceful degradation.
+Consequence: the electrician and coordinator cards now show (both under the owner's name/number), the hero direct Call/WhatsApp actions and the mobile contact bar are active, and the form opens WhatsApp at the owner's number. The live deployed site still serves the old empty config until the current commits are approved and deployed.
+
+Number-format note: the stored value is a bare 10-digit mobile. `whatsappHref()` adds `91` automatically, so WhatsApp links are correct. `telHref()` renders `tel:+9752399005` — a 10-digit string without the country code — which browsers generally dial with default region assumptions. If call-dial misbehaves on a real phone, change both fields to the 12-digit `919752399005` form ([10](./10-TESTING-CHECKLIST.md) real-phone check).
 
 ## Number formats
 
@@ -86,7 +88,7 @@ Known minor issue: if a visitor submits the form via Enter while the email butto
 - No automatic reply, email confirmation, or delivery receipt.
 - A browser pop-up blocker may block `window.open`; the prepared-message fallback link remains visible so the visitor can retry. Headless tests confirm the fallback appears; real-phone testing is still `PENDING`.
 - The form targets only the coordinator's WhatsApp. If the owner wants electrician-routing options, that is a new product decision.
-- `config.js` is tracked and live with all values empty. Contact actions stay honestly hidden until the owner supplies verified numbers.
+- `config.js` is tracked and holds the owner-supplied numbers; email/Instagram/service-area remain unconfigured and hidden.
 - No analytics or lead tracking exists; do not report conversion numbers.
 
 ## Privacy
@@ -95,13 +97,17 @@ The form collects name, phone, locality, service, optional job details, and cont
 
 ## Configuration checklist
 
-- [ ] Decide who the enquiry coordinator is and whether their number may be published.
-- [ ] Add electrician call and WhatsApp numbers.
-- [ ] Add coordinator call and WhatsApp numbers.
+- [x] Decide who the enquiry coordinator is — owner decision 2026-10-23: none separate; the owner's own number receives enquiries.
+- [x] Add electrician call and WhatsApp numbers (owner-supplied 2026-10-23).
+- [x] Add coordinator call and WhatsApp numbers (same owner number, per owner decision).
 - [ ] Optionally add email, Instagram, and a custom service-area sentence.
 - [ ] Test every link on a real phone.
-- [ ] Send one complete test enquiry and confirm it arrives at the coordinator.
+- [ ] Send one complete test enquiry and confirm it arrives at the owner's WhatsApp.
 - [ ] Update [14-TASKS-AND-PROGRESS.md](./14-TASKS-AND-PROGRESS.md) with the verified result.
+
+## Pricing copy
+
+Owner instruction 2026-10-23: no pricing is published. The contact page carries the line **"The rate is decided after we discuss your work"** / **"दर काम पर बात करने के बाद तय होती है"** in the contact-methods list. Do not add tariffs, per-service prices, or a call-out charge anywhere.
 
 ## Related
 

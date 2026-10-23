@@ -9,7 +9,7 @@ Newest decisions at the bottom. Add an entry whenever a confirmed decision chang
 | D-001 | 2026-10-23 (initial commit) | Build a single-page static site with plain HTML/CSS/JS; no framework or backend. | Lead generation needs speed and simplicity; free static hosting; no data storage. | `CONFIRMED` |
 | D-002 | 2026-10-23 | Hindi is the default language; English is available through an in-page toggle. | Local audience; English for wider comprehension. | `SUPERSEDED` by D-017 |
 | D-003 | 2026-10-23 | Use navy `#0B1C2C`, electric yellow `#F4BD32`, and white as the brand palette. | Owner-supplied visual identity. | `CONFIRMED` |
-| D-004 | 2026-10-23 | Show two contact persons: the electrician and an enquiry coordinator. | Direct access to the tradesperson plus a routed enquiry path. | `CONFIRMED` |
+| D-004 | 2026-10-23 | Show two contact persons: the electrician and an enquiry coordinator. | Direct access to the tradesperson plus a routed enquiry path. | `CONFIRMED` — amended by D-023: both roles now show the owner |
 | D-005 | 2026-10-23 | The enquiry form prepares a WhatsApp message for the coordinator; the visitor must press Send. | No backend; WhatsApp is the practical local channel; no silent sending. | `CONFIRMED` |
 | D-006 | 2026-10-23 | Hide unconfigured contact buttons and show an honest setup message instead of broken links. | Avoid fake or dead contact paths. | `CONFIRMED` |
 | D-007 | 2026-10-23 | Do not invent contact details, reviews, prices, hours, certifications, or completed-work proof. Use honest placeholders. | Trust and accuracy. | `CONFIRMED` |
@@ -27,6 +27,8 @@ Newest decisions at the bottom. Add an entry whenever a confirmed decision chang
 | D-019 | 2026-10-23 | Split the single page into six static pages (`index`, `services`, `about`, `area`, `faq`, `contact`) with hand-duplicated shared markup (no build step). Remove the projects/photo gallery section entirely. | Owner asked for “different different pages of all instead of one index.html” and to remove “the photo wali cheez”. | `CONFIRMED` |
 | D-020 | 2026-10-23 | First-visit language popup on the home page only (English / हिंदी / Skip), English default; the choice persists in `localStorage` (`vkv-lang`) and is honoured from `?lang=hi|en`. | Owner asked for a language-selection popup with a Skip button and English as default. | `CONFIRMED` |
 | D-021 | 2026-10-23 | Enable CSS cross-document View Transitions for smoother multi-page navigation; keep the static stack otherwise unchanged. | Supports the owner's “make pages rendering smoother” request without new dependencies. | `CONFIRMED` |
+| D-022 | 2026-10-23 | Publish no prices. The contact page states “The rate is decided after we discuss your work” / “दर काम पर बात करने के बाद तय होती है” and nothing more. | Owner: “pricing wala toh decide baat karne me hoga — aisa likh dena.” | `CONFIRMED` |
+| D-023 | 2026-10-23 | No separate enquiry coordinator. The owner's own mobile number receives calls, WhatsApp, and all form enquiries; the coordinator card shows Vinod Kumar Vishwakarma. | Owner supplied the number and confirmed “Nahi, abhi Vinod ka hi number rakh do.” Fills open questions 1–4 (electrician side) except email/Instagram. | `CONFIRMED` |
 
 ## Recommendations — not yet approved
 
@@ -40,23 +42,23 @@ Newest decisions at the bottom. Add an entry whenever a confirmed decision chang
 | R-006 | 2026-10-23 | Add a short privacy page before enabling analytics, email forms, or a CRM. | The current inline notice covers the WhatsApp path only. | `PROPOSED` |
 | R-007 | 2026-10-23 | Fix the optional email path so an invalid email submit does not show the WhatsApp setup notice. | Low impact while the email button is hidden, but misleading if enabled. | `PROPOSED` |
 | R-008 | 2026-10-23 | Add `_headers` security headers on static hosting after testing. | Cheap hardening for a static site. | `VERIFIED` — `vercel.json` + `_headers` live with CSP/HSTS |
-| R-009 | 2026-10-23 | Confirm whether the mobile bar should prioritise the electrician instead of the coordinator. | Current code prefers the coordinator. | `PENDING` |
+| R-009 | 2026-10-23 | Confirm whether the mobile bar should prioritise the electrician instead of the coordinator. | Current code prefers the coordinator. | `Moot` — D-023 set both to the same number |
 
 ## Open questions — owner input needed
 
-1. Electrician phone and WhatsApp numbers?
-2. Who is the enquiry coordinator, and may their name/number be published?
-3. Coordinator phone and WhatsApp numbers?
+1. ~~Electrician phone and WhatsApp numbers?~~ — **Resolved (2026-10-23, D-023):** owner-supplied mobile, WhatsApp on the same number.
+2. ~~Who is the enquiry coordinator?~~ — **Resolved (2026-10-23, D-023):** none separate; the owner receives all enquiries.
+3. ~~Coordinator phone and WhatsApp numbers?~~ — **Resolved (2026-10-23, D-023):** the owner's number.
 4. Business email and Instagram URL, if any?
 5. Exact service area/radius and any localities to name?
 6. Operating hours, emergency availability, and response expectations?
-7. Pricing policy or call-out charge wording?
+7. ~~Pricing policy or call-out charge wording?~~ — **Resolved (2026-10-23, D-022):** no rates published; "decided after we discuss your work".
 8. Is the generated logo available as a file? Where is it?
-9. Which real photos are available, and is permission cleared?
+9. Which real photos are available, and is permission cleared? (Gallery removed; only if photos ever return.)
 10. Will the GitHub repo be public or private?
 11. Custom domain preference?
 12. ~~Should the site claim any certifications, licences, or years of experience?~~ — **Resolved (2026-10-23, D-018):** the claim is exactly "16 Years of Experience"; nothing beyond it.
-13. Should the mobile bar prioritise the electrician?
+13. ~~Should the mobile bar prioritise the electrician?~~ — **Moot (2026-10-23, D-023):** coordinator = electrician, same number either way.
 14. Should English get its own URL for search visibility?
 15. Is the published landmark (`Opposite Lagan Palace, Station Road, Transformer Wali Gali`) accurate and approved for public directions? Should the Google Maps link stay?
 16. Is the current upgrade approved to be pushed and deployed?

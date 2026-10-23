@@ -1,6 +1,6 @@
 # Vinod Electrical Services website (Shahdol, Madhya Pradesh)
 
-A static, mobile-first, six-page website for the electrical service of **Vinod Kumar Vishwakarma** in Shahdol, MP. Navy `#0B1C2C` / yellow `#F4BD32` styling, English-first with a Hindi toggle and a first-visit language popup, two separate contact persons (electrician + enquiry coordinator), and an enquiry form routed to the coordinator's WhatsApp.
+A static, mobile-first, six-page website for the electrical service of **Vinod Kumar Vishwakarma** in Shahdol, MP. Navy `#0B1C2C` / yellow `#F4BD32` styling, English-first with a Hindi toggle and a first-visit language popup, contact cards for the electrician and the enquiry role (currently both the owner — no separate coordinator), and an enquiry form routed by WhatsApp.
 
 Pages: `index.html` (home), `services.html`, `about.html`, `area.html`, `faq.html`, `contact.html`. They share duplicated header, footer, and script markup; there is no build step.
 
@@ -65,8 +65,8 @@ Guide: https://developers.cloudflare.com/pages/get-started/git-integration/
 
 ## 7. First-release checklist
 
-- [ ] Electrician call + WhatsApp numbers set in `config.js`
-- [ ] Enquiry coordinator name, call + WhatsApp numbers set (form target)
+- [x] Electrician call + WhatsApp numbers set in `config.js` (owner-supplied, 2026-10-23)
+- [x] Enquiry coordinator name, call + WhatsApp numbers set (no separate coordinator — the owner's number receives the form enquiries)
 - [ ] Optional: business email, Instagram URL, service-area text
 - [ ] Logo file at `assets/logo.png`
 - [ ] Every advertised service actually offered

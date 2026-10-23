@@ -6,10 +6,11 @@ A static, mobile-first website for **Vinod Electrical Services**, the electrical
 
 ## Status
 
-The six-page site is implemented, but it is **not configured, end-to-end tested, or deployed**.
+The six-page site is implemented with the owner-supplied contact number configured, but it is **not end-to-end tested or deployed**.
 
-- Contact numbers are empty in `config.js`; related buttons stay hidden by design.
-- `config.js` is tracked in Git with all values empty.
+- The owner-supplied electrician/enquiry number is set in `config.js` (no separate coordinator; the owner receives all enquiries); email and Instagram stay empty and their buttons stay hidden.
+- `config.js` is tracked in Git.
+- Contact links and the form still need one real-phone test with a complete WhatsApp enquiry.
 - The logo (`assets/logo.png`) is missing; the inline `V ⚡ K` badge is shown.
 - The projects/photos section has been removed, so no project photos are requested.
 - A live Vercel deployment exists at `https://vinod-electrical-services.vercel.app/`, but it serves an older release; the six-page upgrade is **not deployed**. The owner has placed a deployment hold, and no custom domain is recorded.

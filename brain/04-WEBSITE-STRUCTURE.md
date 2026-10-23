@@ -69,7 +69,7 @@ The former `#projects` "Our Work" section and its photo placeholders were remove
 | Process | Set expectations | `.process-grid` |
 | Service area | Local context and directions landmark | `#area`, `.area-layout`, `.area-card` |
 | FAQ | Answer practical pre-enquiry questions honestly | `.faq-list`, `#faq details` |
-| Contact methods | Area, email, Instagram | `.contact-methods`, `#methodEmail`, `#methodInstagram` |
+| Contact methods | Area, pricing line, email, Instagram | `.contact-methods`, `#methodEmail`, `#methodInstagram` |
 | Contact checklist | Tell visitors which details help | `.contact-prep` |
 | Contact persons | Electrician and coordinator actions | `#electricianRow`, `#coordinatorRow` |
 | Enquiry form | Collect details and prepare WhatsApp | `#enquiryForm`, `#waFromForm`, `#emailSubmit` |

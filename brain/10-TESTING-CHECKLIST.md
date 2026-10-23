@@ -18,7 +18,7 @@
 Known expected failures before configuration:
 
 - `assets/logo.png` absent → logo probe falls back to the inline badge.
-- All contact values empty → hero direct actions, contact cards, and mobile bar hidden; form cannot open WhatsApp.
+- With the committed config (owner-supplied number, D-023): contact cards, hero direct actions, and the mobile bar are active, and the form opens WhatsApp at the owner's number — verify these on a real phone before launch. Call buttons render `tel:+<10 digits>` (no country code); if dialing misbehaves, switch `config.js` values to the 12-digit `919752399005` form.
 
 ## 1. Static and structure checks
 

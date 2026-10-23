@@ -43,16 +43,14 @@ Sources: owner brief (2026-10-23), `index.html`, `config.js`. See [00-START-HERE
 ## What the business wants from the website
 
 - A credible local presence that works well on a phone.
-- Direct phone/WhatsApp contact with the electrician.
-- A separate enquiry coordinator who receives form enquiries on WhatsApp.
+- Direct phone/WhatsApp contact with the electrician (owner-supplied number is live in `config.js`; [05-CONTACT-AND-LEADS.md](./05-CONTACT-AND-LEADS.md)).
+- Form enquiries reach the owner on WhatsApp. There is currently **no separate enquiry coordinator** — the owner receives everything himself.
 - Clear, honest information without inflated claims.
 
 ## Unknown — do not invent
 
 Marked `PENDING` until the owner supplies verified values:
 
-- Electrician phone number and WhatsApp number.
-- Enquiry coordinator's name, phone number, and WhatsApp number.
 - Business email address.
 - Instagram URL.
 - Exact street address / landmark: an owner-supplied landmark is displayed for directions only (`Opposite Lagan Palace, Station Road, Transformer Wali Gali`) and is `PENDING` confirmation as accurate; no verified shop/office address exists.
