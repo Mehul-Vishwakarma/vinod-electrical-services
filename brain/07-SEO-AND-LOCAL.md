@@ -1,8 +1,6 @@
 # 07 — SEO and local discovery
 
-Deployment URL (owner-confirmed, 2026-10-23): **https://vinod-electrical-services.vercel.app/** — live check returned `200`. All absolute URLs in metadata use exactly this host; if the site ever moves to a custom domain, update canonical, `og:url`, `og:image`, Twitter image, `robots.txt`, and `sitemap.xml` together.
-
-The live deployment is the previous release (`c811bd9`): it serves the old single page, old title, and non-deferred scripts. The newer multi-page metadata below is `VERIFIED` in the working tree but **not deployed**; deploy only with owner approval.
+Deployment URL (owner-confirmed, 2026-10-23): **https://vinod-electrical-services.vercel.app/** — live. The six-page release `edeb34e` is deployed (2026-10-23) with per-page titles, descriptions, canonicals, and the six-URL sitemap; post-push live checks passed. All absolute URLs use exactly this host; if the site ever moves to a custom domain, update canonical, `og:url`, `og:image`, Twitter image, `robots.txt`, and `sitemap.xml` together.
 
 | Item | Value / status |
 |---|---|

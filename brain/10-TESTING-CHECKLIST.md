@@ -12,7 +12,7 @@
 | 2026-10-23 | Responsive headless pass at 320/360/390/430/768/1440 | `VERIFIED`: no horizontal overflow; header fits; six-link menu opens at ≤900px; mobile links ~53px high; contact layout stacks at ≤700px. Screenshots captured at 320, 390, 768, and 1440. |
 | 2026-10-23 | Empty-config and fake-config behavior | `VERIFIED` at code level: contact UI hidden with empty config; hero direct, coordinator bar priority, call/WhatsApp URLs, form target, fallback, language ARIA, and setup/validation notices work with fake numbers. |
 | 2026-10-23 | Motion and no-JS safety | `VERIFIED`: reduced motion leaves zero pending reveals; reveal fallback completes; no reveal classes are applied without JS, so content stays visible. |
-| 2026-10-23 | Live deployment check | `VERIFIED`: page/config/robots/sitemap/og-image return `200`; CSP and security headers active; live page is the previous release and does **not** yet include the local upgrade. |
+| 2026-10-23 | Live deployment check (post-push) | `VERIFIED`: the six-page release `edeb34e` is deployed — all pages HTTP `200` with correct titles/H1s; `config.js` serves the owner number; logo/og-image return `200`; sitemap lists six URLs; HSTS and CSP headers active. **Real-phone pass still `PENDING`.** |
 | 2026-10-23 | Multi-page split verification | `VERIFIED` statically: all six pages pass — one `h1` each; `data-hi`/`data-en` counts equal per page (home 62, services 39, about 32, area 34, faq 38, contact 67); no dead in-page anchors; every internal `*.html` link target exists; no page references the removed `#projects`. `node --check` passes for `script.js` and `config.js`. **Browser/device testing of the six pages is still `PENDING`.** |
 
 Known expected failures before configuration:

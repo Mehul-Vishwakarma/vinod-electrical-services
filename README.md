@@ -6,16 +6,15 @@ A static, mobile-first website for **Vinod Electrical Services**, the electrical
 
 ## Status
 
-The six-page site is implemented with the owner-supplied contact number configured, but it is **not end-to-end tested or deployed**.
+The six-page site is **LIVE** at `https://vinod-electrical-services.vercel.app/` (release `edeb34e`, deployed 2026-10-23 with owner approval). Live HTTP checks passed. The real-phone pass is still pending.
 
-- The owner-supplied electrician/enquiry number is set in `config.js` (no separate coordinator; the owner receives all enquiries); email and Instagram stay empty and their buttons stay hidden.
+- The owner-supplied electrician/enquiry number is live in `config.js` (no separate coordinator; the owner receives all enquiries); email and Instagram stay empty and their buttons stay hidden.
 - `config.js` is tracked in Git.
 - Contact links and the form still need one real-phone test with a complete WhatsApp enquiry.
-- The owner's circular logo is in place at `assets/logo.png` (320×320 PNG, auto-loads in the header/footer/favicon).
+- The owner's circular logo is live at `assets/logo.png` (320×320 PNG, auto-loads in the header/footer/favicon).
 - The projects/photos section has been removed, so no project photos are requested.
-- A live Vercel deployment exists at `https://vinod-electrical-services.vercel.app/`, but it serves an older release; the six-page upgrade is **not deployed**. The owner has placed a deployment hold, and no custom domain is recorded.
 
-Do not describe the site as live or launch-ready until the checks in `brain/10-TESTING-CHECKLIST.md` pass.
+Do not describe the site as launch-complete until the checks in `brain/10-TESTING-CHECKLIST.md` pass (real-phone/contact flow).
 
 ## Pages
 

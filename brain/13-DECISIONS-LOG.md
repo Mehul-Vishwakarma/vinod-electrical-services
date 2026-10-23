@@ -21,7 +21,7 @@ Newest decisions at the bottom. Add an entry whenever a confirmed decision chang
 | D-013 | 2026-10-23 | Add a `#area` service-area section with the owner-supplied landmark shown **for directions only**, labelled as not a shop/office/public address, with a Google Maps search link. Do not use the landmark in structured data or as verified NAP. | Gives local context without inventing or over-claiming a business address. | `CONFIRMED`; landmark accuracy `PENDING` |
 | D-014 | 2026-10-23 | Show config-gated electrician Call/WhatsApp actions below the hero CTAs when a valid electrician number exists. | Reduces friction for the primary mobile conversion; hides honestly when unconfigured. | `CONFIRMED` |
 | D-015 | 2026-10-23 | Use one-time, below-fold section reveals, a 900px navigation breakpoint, and additive typography/contrast polish instead of a redesign. | Improves perceived quality and mobile usability while preserving the static stack and existing copy. | `CONFIRMED` |
-| D-016 | 2026-10-23 | Hold deployment of the current upgrade until the owner explicitly approves it. | Owner instruction: “Do not deploy.” Pushing to `main` may deploy via Vercel. | `CONFIRMED` |
+| D-016 | 2026-10-23 | Hold deployment of the current upgrade until the owner explicitly approves it. | Owner instruction: “Do not deploy.” Pushing to `main` may deploy via Vercel. | `Lifted 2026-10-23` — owner approved (“kro”); the six-page release was pushed and live-verified |
 | D-017 | 2026-10-23 | Make English the default website language; Hindi remains available via the in-page toggle. Static HTML text is English so the first paint and no-JS view are English. | Owner instruction: “English should come first.” Supersedes D-002. | `CONFIRMED` |
 | D-018 | 2026-10-23 | Adopt **“16 Years of Experience”** as the owner-confirmed experience claim, highlighted at the top of the home page (hero badge + trust strip). No “+”, no other experience claims. | Owner stated “16 years of experience” and asked for it highlighted at the start. Fills open question 12 for this claim only. | `CONFIRMED` |
 | D-019 | 2026-10-23 | Split the single page into six static pages (`index`, `services`, `about`, `area`, `faq`, `contact`) with hand-duplicated shared markup (no build step). Remove the projects/photo gallery section entirely. | Owner asked for “different different pages of all instead of one index.html” and to remove “the photo wali cheez”. | `CONFIRMED` |
@@ -61,7 +61,7 @@ Newest decisions at the bottom. Add an entry whenever a confirmed decision chang
 13. ~~Should the mobile bar prioritise the electrician?~~ — **Moot (2026-10-23, D-023):** coordinator = electrician, same number either way.
 14. Should English get its own URL for search visibility?
 15. Is the published landmark (`Opposite Lagan Palace, Station Road, Transformer Wali Gali`) accurate and approved for public directions? Should the Google Maps link stay?
-16. Is the current upgrade approved to be pushed and deployed?
+16. ~~Is the current upgrade approved to be pushed and deployed?~~ — **Resolved (2026-10-23):** owner approved (“kro”); deployed and live-verified.
 
 ## Conflicts and discrepancies — flagged, not silently resolved
 

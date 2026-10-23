@@ -2,32 +2,26 @@
 
 ## Current status
 
-**A live deployment exists** (owner-confirmed 2026-10-23):
+**The current six-page release is LIVE** (owner-approved and deployed 2026-10-23):
 
 - **URL:** `https://vinod-electrical-services.vercel.app/` (Vercel free subdomain).
-- **Live check `VERIFIED` 2026-10-23:** the page, `config.js`, `robots.txt`, `sitemap.xml`, and `assets/og-image.png` all return HTTP `200`. The **live** `config.js` still has empty values, so contact actions are hidden on the live site (honest state, D-006); the local committed config now carries the owner-supplied number.
-- **Live release:** the previous release (`c811bd9`). The live site is still the old single page. The newer working-tree upgrade (six pages, experience highlight, language popup) is **not deployed**.
+- **Deployed release:** `edeb34e` — six pages, "16 Years of Experience" highlight, first-visit language popup, owner-supplied contact number in `config.js`, pricing line on the contact page, `assets/logo.png`, six-URL sitemap.
+- **Live checks `VERIFIED` 2026-10-23:** all six pages return HTTP `200` with their own titles/H1s; `config.js` serves the owner number (`9752399005`); `assets/logo.png` and `assets/og-image.png` return `200`; `sitemap.xml` lists all six URLs; `robots.txt` present. Security headers confirmed live: HSTS `max-age=63072000; includeSubDomains; preload` and CSP active.
+- The real-phone pass (contact links, popup, one complete WhatsApp enquiry) is still `PENDING` — do not claim end-to-end launch readiness.
 
 Git state (`VERIFIED` 2026-10-23):
 
 - Local branch: `main`; remote `origin` = `https://github.com/Mehul-Vishwakarma/vkv-electrical-services.git`.
-- Commits: `e807608` (initial), `c811bd9` (previous live release), then local commits `1395045` (site upgrade), `62c8da2` (brain sync), `c0bfcab` (English default), `8e5e09d` (docs), followed by the current multi-page/experience/language work.
-- All changes are **committed locally but not pushed**. Pushing to `main` may deploy.
-- **Security headers `VERIFIED` live:** `vercel.json` headers are active, including CSP and HSTS ([09](./09-SECURITY-AND-PRIVACY.md)).
-- **Deployment trigger is not fully documented:** pushes have previously produced a Vercel deployment, but the Vercel project's Git integration has not been inspected in the dashboard. Confirm before relying on push-to-deploy.
+- Commits `1395045`…`edeb34e` pushed; pushes auto-deploy to Vercel (`c811bd9..edeb34e` deploy confirmed by the live checks above — Git-integration trigger now `CONFIRMED` in practice).
 
-`HOLD`: the standing owner instruction is **“Do not deploy.”** Treat the local upgrade as review-ready, not released.
+`HOLD` lifted: the owner approved the deploy on 2026-10-23 ("kro"). Future pushes to `main` will deploy again — still confirm before pushing anything new.
 
-`HOLD`: the latest owner instruction was **“Do not deploy.”** Treat the local upgrade as review-ready, not released.
+## Prerequisites still open after this release
 
-## Prerequisites before the next deploy (still open)
-
-1. ~~Configure real contact values in `config.js`~~ — **done 2026-10-23** (owner-supplied number; D-023). Real-phone test still pending.
-2. ~~Add the real logo~~ — **done 2026-10-23** (`assets/logo.png`, compressed from the owner's 1254×1254 original; [12](./12-ASSETS-AND-PHOTOS.md)).
-3. Confirm the landmark may be published, or adjust the copy before release ([07](./07-SEO-AND-LOCAL.md)).
-4. Test the multi-page navigation and language popup on a real phone ([10](./10-TESTING-CHECKLIST.md)).
-5. Get explicit owner approval to push/deploy the current upgrade.
-6. Run a real-phone and one complete WhatsApp enquiry test after configuration ([10](./10-TESTING-CHECKLIST.md)).
+1. ~~Configure real contact values in `config.js`~~ — **done 2026-10-23** (owner-supplied number; D-023).
+2. ~~Add the real logo~~ — **done 2026-10-23** (`assets/logo.png`, [12-ASSETS-AND-PHOTOS.md](./12-ASSETS-AND-PHOTOS.md)).
+3. Confirm the landmark may be published, or adjust the copy before the next release ([07](./07-SEO-AND-LOCAL.md)).
+4. Run the real-phone pass: contact links, language popup, and one complete WhatsApp enquiry ([10](./10-TESTING-CHECKLIST.md)).
 
 ## GitHub repository — `DONE`
 
@@ -77,7 +71,7 @@ If the dashboard requires a different output setting for a root-level static sit
 - Static assets may be cached; hard-refresh or check the new deployment if a change does not appear. A stale CSS cache caused a false mobile-menu failure during testing.
 - Update `brain/14-TASKS-AND-PROGRESS.md` when a meaningful release is verified.
 - If changing contact details, re-test the live contact actions, not just local files.
-- Deploy only with explicit owner approval; the current instruction is a deployment hold.
+- Every push to `main` deploys — get the owner's nod before pushing anything new.
 
 ## Rollback
 
