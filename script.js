@@ -47,8 +47,6 @@
       msgHeader: "नई enquiry — Vinod Electrical Services",
       noticeSetupNoWhatsApp:
         "Enquiry coordinator का WhatsApp नंबर अभी config.js में सेट नहीं है, इसलिए फॉर्म से enquiry नहीं भेजी जा सकती। सेटअप पूरा होने पर यह बटन काम करेगा — तब तक ऊपर दिए किसी संपर्क विकल्प से बात करें।",
-      noticeEmailUnavailable:
-        "ईमेल से enquiry भेजने की सुविधा अभी सेट नहीं है। कृपया 'WhatsApp पर enquiry भेजें' बटन का उपयोग करें।",
       noticeSentWhatsApp:
         "आपकी enquiry WhatsApp में तैयार है। WhatsApp खुलेगा — वहाँ 'Send' दबाएँ, तभी संदेश enquiry संपर्क तक जाएगा। यह वेबसाइट कुछ भी अपने-आप नहीं भेजती; enquiry न सेव होती है, न ईमेल।"
     },
@@ -82,24 +80,12 @@
       msgHeader: "New enquiry — Vinod Electrical Services",
       noticeSetupNoWhatsApp:
         "The enquiry coordinator's WhatsApp number is not set in config.js yet, so the form enquiry cannot be prepared. This button will work once the setup is complete — meanwhile use any of the direct contact options above.",
-      noticeEmailUnavailable:
-        "Email enquiries are not set up yet. Please use the WhatsApp button to send your enquiry.",
       noticeSentWhatsApp:
         "Your enquiry is ready in WhatsApp. It opens now — press Send there so the enquiry coordinator actually receives it. The website never sends anything by itself; nothing is stored or emailed."
     }
   };
 
   const txt = () => T[language];
-  const SAFE_COPY = /^(?:[^<>]|<em>[^<>]*<\/em>)*$/;
-
-  function renderCopy(el, value) {
-    if (value === null) return;
-    if (value.includes("<em>") && SAFE_COPY.test(value)) {
-      el.innerHTML = value;
-    } else {
-      el.textContent = value;
-    }
-  }
 
   /* ── Number validation ─────────────────────────────────────── */
 
@@ -129,12 +115,8 @@
       el.hidden = false;
       el.href = href;
       const isWa = id.toLowerCase().includes("whatsapp");
-      if (isWa) {
-        el.target = "_blank";
-        el.rel = "noopener noreferrer";
-      } else {
-        el.removeAttribute("target");
-      }
+      el.target = isWa ? "_blank" : null;
+      if (isWa) el.rel = "noopener noreferrer";
       return el;
     }
     el.hidden = true;
@@ -151,9 +133,6 @@
     wa: setLink("coordinatorWhatsApp", whatsappHref(config.coordinatorWhatsApp))
   };
 
-  const electricianName = String(config.electricianDisplayName || "").trim() || "Vinod Kumar Vishwakarma";
-  const coordinatorNameFilled = String(config.coordinatorDisplayName || "").trim();
-
   const electricianRow = $("electricianRow");
   const coordinatorRow = $("coordinatorRow");
   if (electricianRow) {
@@ -161,18 +140,17 @@
     else electricianRow.hidden = false;
   }
   if (coordinatorRow) {
-    const sameAsElectrician =
-      Boolean(coordinatorNameFilled) &&
-      coordinatorNameFilled === electricianName &&
-      digitsOnly(config.coordinatorPhone) === digitsOnly(config.electricianPhone) &&
-      digitsOnly(config.coordinatorWhatsApp) === digitsOnly(config.electricianWhatsApp);
-    coordinatorRow.hidden = sameAsElectrician || (!coordinator.call && !coordinator.wa);
+    if (!coordinator.call && !coordinator.wa) coordinatorRow.hidden = true;
+    else coordinatorRow.hidden = false;
   }
 
   const heroCall = setLink("heroCall", telHref(config.electricianPhone));
   const heroWhatsApp = setLink("heroWhatsApp", whatsappHref(config.electricianWhatsApp));
   const heroDirect = $("heroDirect");
   if (heroDirect) heroDirect.hidden = !(heroCall || heroWhatsApp);
+
+  const electricianName = String(config.electricianDisplayName || "").trim() || "Vinod Kumar Vishwakarma";
+  const coordinatorNameFilled = String(config.coordinatorDisplayName || "").trim();
 
   /* ── Email + Instagram methods (shown only when valid) ────── */
 
@@ -385,11 +363,23 @@
     return lines.join("\n");
   }
 
-  function prepareWhatsApp(v) {
+  /* ── Enquiry → coordinator WhatsApp ───────────────────────── */
+
+  if (waFromForm) waFromForm.addEventListener("click", () => {
+    if (waFallback) {
+      waFallback.hidden = true;
+      if (waFallbackLink) waFallbackLink.removeAttribute("href");
+    }
+    const v = getValues();
+    const errs = collectErrors(v);
+    if (Object.values(errs).some(Boolean)) {
+      showErrors(errs);
+      return;
+    }
     const target = whatsappHref(config.coordinatorWhatsApp);
     if (!target) {
       notify("noticeSetupNoWhatsApp");
-      return false;
+      return;
     }
     const url = `https://wa.me/${target.replace("https://wa.me/", "")}?text=${encodeURIComponent(waMessage(v))}`;
     if (waFallback && waFallbackLink) {
@@ -398,22 +388,9 @@
     }
     window.open(url, "_blank", "noopener,noreferrer");
     notify("noticeSentWhatsApp");
-    return true;
-  }
-
-  /* ── Enquiry → coordinator WhatsApp ───────────────────────── */
-
-  if (waFromForm) waFromForm.addEventListener("click", () => {
-    const v = getValues();
-    const errs = collectErrors(v);
-    if (Object.values(errs).some(Boolean)) {
-      showErrors(errs);
-      return;
-    }
-    prepareWhatsApp(v);
   });
 
-  /* ── Optional email path (FormSubmit) ── */
+  /* ── Optional email path (FormSubmit) — unchanged behaviour ─ */
 
   const emailEndpoint = String(config.emailFormEndpoint || "").trim();
   if (emailEndpoint.startsWith("https://formsubmit.app/f/")) {
@@ -429,7 +406,7 @@
       return;
     }
     if (!emailEndpoint.startsWith("https://formsubmit.app/f/")) {
-      prepareWhatsApp(v);
+      notify("noticeSetupNoWhatsApp"); // kept simple: same guidance slot
       return;
     }
     const subjectInput = document.createElement("input");
@@ -437,9 +414,13 @@
     subjectInput.name = "_subject";
     subjectInput.value = `Vinod Electrical Services enquiry: ${v.service}`;
     form.appendChild(subjectInput);
+    const oldAction = form.action;
+    const oldMethod = form.method;
     form.action = emailEndpoint;
     form.method = "POST";
-    form.submit();
+    form.submit(); // native submission → provider shows its success/error page
+    form.action = oldAction;
+    form.method = oldMethod;
   });
 
   /* ── Hindi / English toggle ───────────────────────────────── */
@@ -450,12 +431,11 @@
     language = next;
     document.documentElement.lang = language;
     document.querySelectorAll("[data-hi][data-en]").forEach((el) => {
-      renderCopy(el, el.getAttribute(`data-${language}`));
+      const value = el.getAttribute(`data-${language}`);
+      if (value !== null) el.innerHTML = value;
     });
-    if (toggle) {
-      toggle.textContent = language === "hi" ? "EN" : "हि";
-      toggle.setAttribute("aria-label", txt().toggleAria);
-    }
+    toggle.textContent = language === "hi" ? "EN" : "हि";
+    toggle.setAttribute("aria-label", txt().toggleAria);
     if (navToggle) navToggle.setAttribute("aria-label", language === "hi" ? "मेनू खोलें या बंद करें" : "Open or close the menu");
     if (mobileNav) mobileNav.setAttribute("aria-label", txt().navAria);
     setAria("desktopNav", txt().desktopNavAria);
@@ -501,7 +481,7 @@
     try { window.localStorage.setItem(LANG_KEY, value); } catch (error) { /* ignore */ }
   }
 
-  if (toggle) toggle.addEventListener("click", () => {
+  toggle.addEventListener("click", () => {
     applyLanguage(language === "hi" ? "en" : "hi");
     rememberLanguage(language);
   });
@@ -566,89 +546,5 @@
     }, 5000);
   }
 
-  
-
-  // Back to top button
-  const backToTop = ;
-  if (backToTop) {
-    // Show/hide button on scroll
-    window.addEventListener("scroll", () => {
-      if (window.pageYOffset > 300) {
-        backToTop.style.opacity = "1";
-        backToTop.style.visibility = "visible";
-        backToTop.style.transform = "translateY(0)";
-      } else {
-        backToTop.style.opacity = "0";
-        backToTop.style.visibility = "hidden";
-        backToTop.style.transform = "translateY(10px)";
-      }
-    });
-    // Scroll to top on click
-    backToTop.addEventListener("click", (e) => {
-      e.preventDefault();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-  }
-setupReveals();
-
-  // Back to top button
-  const backToTop = $("back-to-top");
-  if (backToTop) {
-    window.addEventListener("scroll", () => {
-      if (window.pageYOffset > 300) {
-        backToTop.style.opacity = "1";
-        backToTop.style.visibility = "visible";
-        backToTop.style.transform = "translateY(0)";
-      } else {
-        backToTop.style.opacity = "0";
-        backToTop.style.visibility = "hidden";
-        backToTop.style.transform = "translateY(10px)";
-      }
-    });
-    backToTop.addEventListener("click", (e) => {
-      e.preventDefault();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-  }
-
-  // Back to top button
-  const backToTop = ;
-  if (backToTop) {
-    window.addEventListener("scroll", () => {
-      if (window.pageYOffset > 300) {
-        backToTop.style.opacity = "1";
-        backToTop.style.visibility = "visible";
-        backToTop.style.transform = "translateY(0)";
-      } else {
-        backToTop.style.opacity = "0";
-        backToTop.style.visibility = "hidden";
-        backToTop.style.transform = "translateY(10px)";
-      }
-    });
-    backToTop.addEventListener("click", (e) => {
-      e.preventDefault();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-  }
+  setupReveals();
 })();
-
-  // Back to top button
-  const backToTop = ;
-  if (backToTop) {
-    window.addEventListener("scroll", () => {
-      if (window.pageYOffset > 300) {
-        backToTop.style.opacity = "1";
-        backToTop.style.visibility = "visible";
-        backToTop.style.transform = "translateY(0)";
-      } else {
-        backToTop.style.opacity = "0";
-        backToTop.style.visibility = "hidden";
-        backToTop.style.transform = "translateY(10px)";
-      }
-    });
-    backToTop.addEventListener("click", (e) => {
-      e.preventDefault();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-  }
-}
