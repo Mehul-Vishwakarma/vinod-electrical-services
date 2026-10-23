@@ -394,3 +394,23 @@ body.modal-open{overflow:hidden}
 @media(max-width:480px){
   .brand-copy small{display:none}
 }
+
+.service-card{display:flex;flex-direction:column}
+.service-card>a{margin-top:auto;align-self:flex-start;padding-top:12px}
+.cta-band{margin-top:clamp(18px,3vw,28px)}
+
+@media(max-width:700px){
+  .hero-visual{display:none}
+  .cta-band{margin-top:24px}
+  .trust-strip{grid-template-columns:repeat(3,1fr)}
+  .trust-item{padding:16px 12px;gap:4px}
+  .trust-item:first-child{padding-left:12px}
+  .trust-item strong{font-size:13px;line-height:1.35}
+  .trust-item.is-highlight strong{font-size:14px}
+  .trust-item span{font-size:11px;line-height:1.5}
+}
+@media(max-width:340px){
+  .trust-strip{grid-template-columns:1fr}
+  .trust-item{padding:14px 18px}
+  .trust-item:first-child{padding-left:18px}
+}

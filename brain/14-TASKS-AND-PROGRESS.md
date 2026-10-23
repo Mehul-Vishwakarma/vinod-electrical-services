@@ -6,7 +6,7 @@ Status as of **2026-10-23**. Update at meaningful milestones, not every edit.
 
 **Current scope:** the site is **LIVE on all six pages** (`index.html` home with the "16 Years of Experience" highlight, trust strip, CTA band and services overview; `services.html`; `about.html`; `area.html`; `faq.html`; `contact.html`), deployed from `edeb34e` on 2026-10-23 with the owner's explicit approval. First-visit language popup (English default, Skip supported, `localStorage` + `?lang=` persistence), CSS View Transitions, owner-supplied contact number in `config.js` (D-023), no-rates pricing line on the contact page (D-022), and the real logo at `assets/logo.png` are all live. The projects/photo gallery was removed (D-019).
 
-**Working tree:** uncommitted Phase 0/1 UI fixes (2026-10-23); not pushed. Last deployed commit is still `edeb34e`. Temporary generator/verifier scripts live outside the repo (`%TEMP%\opencode`).
+**Working tree:** Phase 0/1 UI fixes committed and pushed as `5a7b2d6` (2026-10-23). The Phase 2 home-page pass is uncommitted on top of it and not pushed. Temporary generator/verifier scripts live outside the repo (`%TEMP%\opencode`).
 
 **Launch readiness:** the deployment is live and verified at HTTP level; the **real-phone pass** (contact links, popup behaviour on a phone, one complete WhatsApp enquiry) and landmark confirmation remain open. Do not call the launch final until those pass.
 
@@ -43,6 +43,7 @@ Do not mark a task complete because code was written. "Complete" requires the ve
 | Live deployment exists and serves the page | `https://vinod-electrical-services.vercel.app/` — HTTP 200 | `VERIFIED` 2026-10-23 (live build is the old single page) |
 | Live `config.js` presence | served HTTP 200 with the owner-supplied electrician/coordinator number; contact actions visible live | `VERIFIED` 2026-10-23 |
 | Phase 0 blockers + Phase 1 design-system pass | `script.js`, all six pages, `styles.css`, `.vercelignore`; headless harnesses; see "Phase 0/1 milestone" below | `VERIFIED` at code/headless level 2026-10-23; real-device pass `PENDING` |
+| Phase 2 home-page pass | `index.html` hero label; `styles.css` mobile hero/trust/CTA/service-card rules; see "Phase 2 milestone" below | `IMPLEMENTED` 2026-10-23; owner visual review `PENDING` |
 
 ## Pending tasks
 
@@ -130,9 +131,28 @@ Evidence (headless Edge, local `python -m http.server`):
 
 Not verified yet: real-phone dial/WhatsApp send, screen-reader pass, and visual review on physical devices.
 
+### Phase 2 milestone (2026-10-23)
+
+Uncommitted home-page pass on top of `5a7b2d6`:
+
+- The decorative hero panel is hidden at ≤700 px. It duplicated the service strip and pushed the services below the fold; the mobile hero is now ~745 px instead of ~1037 px.
+- The mobile trust strip is a compact 3-column bar at 341–700 px (1 column at ≤340 px), reducing it from 265 px to 109 px at 390 px. Typography and padding were reduced for the narrower cells.
+- The CTA band now has 24–28 px of separation from the trust strip instead of sitting flush against it.
+- Service cards are flex columns with the action link pushed to the bottom, so desktop card links align; the link keeps its 44 px tap target.
+- The fake-looking `VES / 01` hero label is now the honest location `SHAHDOL · MP`.
+
+Evidence (headless Edge, local server):
+
+- 320/360/390/1440 px: one `h1`, no horizontal overflow, no dead links; home body height 3525 → 3101 px at 390 px.
+- `hero-visual` computes `display:none` at 320/360/390 and `block` at 1440.
+- Trust strip computes 3 columns at 360/390 and 1 column at 320; CTA top margin 24 px mobile / 28 px desktop.
+- Full-page screenshots in `%TEMP%\opencode\vkv-shots` (`home-p2-390.png`, `home-p2-1440.png`).
+
+Not verified yet: owner visual review and real-device check.
+
 ## Next action
 
-**Exact next step:** owner review of the uncommitted Phase 0/1 diff, then the Phase 2 home-page UI pass. Do not push until the owner approves; a push to `main` auto-deploys. The real-phone pass (live URL, language popup, every contact link, one complete WhatsApp enquiry) remains the launch gate and is still `PENDING`.
+**Exact next step:** owner review of the uncommitted Phase 2 home-page pass. If approved, commit and push it, then start Phase 3 (contact page and form UX, including the duplicated heading task 20). Do not push Phase 2 until the owner approves; a push to `main` auto-deploys. The real-phone pass (live URL, language popup, every contact link, one complete WhatsApp enquiry) remains the launch gate and is still `PENDING`.
 
 Remaining owner inputs: landmark confirmation, optional email/Instagram (contact number and logo done 2026-10-23).
 

@@ -385,23 +385,11 @@
     return lines.join("\n");
   }
 
-  /* ── Enquiry → coordinator WhatsApp ───────────────────────── */
-
-  if (waFromForm) waFromForm.addEventListener("click", () => {
-    if (waFallback) {
-      waFallback.hidden = true;
-      if (waFallbackLink) waFallbackLink.removeAttribute("href");
-    }
-    const v = getValues();
-    const errs = collectErrors(v);
-    if (Object.values(errs).some(Boolean)) {
-      showErrors(errs);
-      return;
-    }
+  function prepareWhatsApp(v) {
     const target = whatsappHref(config.coordinatorWhatsApp);
     if (!target) {
       notify("noticeSetupNoWhatsApp");
-      return;
+      return false;
     }
     const url = `https://wa.me/${target.replace("https://wa.me/", "")}?text=${encodeURIComponent(waMessage(v))}`;
     if (waFallback && waFallbackLink) {
@@ -410,9 +398,22 @@
     }
     window.open(url, "_blank", "noopener,noreferrer");
     notify("noticeSentWhatsApp");
+    return true;
+  }
+
+  /* ── Enquiry → coordinator WhatsApp ───────────────────────── */
+
+  if (waFromForm) waFromForm.addEventListener("click", () => {
+    const v = getValues();
+    const errs = collectErrors(v);
+    if (Object.values(errs).some(Boolean)) {
+      showErrors(errs);
+      return;
+    }
+    prepareWhatsApp(v);
   });
 
-  /* ── Optional email path (FormSubmit) — unchanged behaviour ─ */
+  /* ── Optional email path (FormSubmit) ── */
 
   const emailEndpoint = String(config.emailFormEndpoint || "").trim();
   if (emailEndpoint.startsWith("https://formsubmit.app/f/")) {
@@ -428,7 +429,7 @@
       return;
     }
     if (!emailEndpoint.startsWith("https://formsubmit.app/f/")) {
-      notify("noticeEmailUnavailable");
+      prepareWhatsApp(v);
       return;
     }
     const subjectInput = document.createElement("input");
