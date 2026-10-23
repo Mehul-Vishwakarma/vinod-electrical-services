@@ -20,6 +20,9 @@
     hi: {
       toggleAria: "English में बदलें",
       navAria: "मोबाइल नेविगेशन",
+      desktopNavAria: "मुख्य नेविगेशन",
+      footerNavAria: "फुटर नेविगेशन",
+      barAria: "त्वरित संपर्क",
       coordinatorFallback: "Enquiry समन्वयक",
       electricianAriaFallback: "विनोद जी (इलेक्ट्रिशियन)",
       coordinatorAriaFallback: "Enquiry समन्वयक",
@@ -50,6 +53,9 @@
     en: {
       toggleAria: "Switch to Hindi",
       navAria: "Mobile navigation",
+      desktopNavAria: "Primary navigation",
+      footerNavAria: "Footer navigation",
+      barAria: "Quick contact",
       coordinatorFallback: "Enquiry coordinator",
       electricianAriaFallback: "Vinod ji (electrician)",
       coordinatorAriaFallback: "the enquiry coordinator",
@@ -110,7 +116,7 @@
       el.href = href;
       const isWa = id.toLowerCase().includes("whatsapp");
       el.target = isWa ? "_blank" : null;
-      if (isWa) el.rel = "noopener";
+      if (isWa) el.rel = "noopener noreferrer";
       return el;
     }
     el.hidden = true;
@@ -133,6 +139,11 @@
   else electricianRow.hidden = false;
   if (!coordinator.call && !coordinator.wa) coordinatorRow.hidden = true;
   else coordinatorRow.hidden = false;
+
+  const heroCall = setLink("heroCall", telHref(config.electricianPhone));
+  const heroWhatsApp = setLink("heroWhatsApp", whatsappHref(config.electricianWhatsApp));
+  const heroDirect = $("heroDirect");
+  if (heroDirect) heroDirect.hidden = !(heroCall || heroWhatsApp);
 
   const electricianName = String(config.electricianDisplayName || "").trim() || "Vinod Kumar Vishwakarma";
   const coordinatorNameFilled = String(config.coordinatorDisplayName || "").trim();
@@ -210,7 +221,7 @@
       closeNav();
     });
     window.addEventListener("resize", () => {
-      if (window.innerWidth > 700 && !mobileNav.hidden) closeNav();
+      if (window.innerWidth > 900 && !mobileNav.hidden) closeNav();
     });
   }
 
@@ -411,6 +422,9 @@
     toggle.setAttribute("aria-label", txt().toggleAria);
     if (navToggle) navToggle.setAttribute("aria-label", language === "hi" ? "मेनू खोलें या बंद करें" : "Open or close the menu");
     if (mobileNav) mobileNav.setAttribute("aria-label", txt().navAria);
+    setAria("desktopNav", txt().desktopNavAria);
+    document.querySelectorAll(".footer-nav").forEach((el) => el.setAttribute("aria-label", txt().footerNavAria));
+    setAria("contactBar", txt().barAria);
 
     // Person names + grouping labels
     $("electricianName").textContent = electricianName;
@@ -419,6 +433,8 @@
     // Accessible button labels with the person's name
     setAria("electricianCall", txt().callAria(electricianName || txt().electricianAriaFallback));
     setAria("electricianWhatsApp", txt().waAria(electricianName || txt().electricianAriaFallback));
+    setAria("heroCall", txt().callAria(electricianName || txt().electricianAriaFallback));
+    setAria("heroWhatsApp", txt().waAria(electricianName || txt().electricianAriaFallback));
     const coordAriaName = coordinatorNameFilled || txt().coordinatorAriaFallback;
     setAria("coordinatorCall", txt().callAria(coordAriaName));
     setAria("coordinatorWhatsApp", txt().waAria(coordAriaName));
@@ -438,4 +454,31 @@
   $("year").textContent = new Date().getFullYear();
 
   applyLanguage("hi");
+
+  /* ── Progressive section reveals ─────────────────────────── */
+
+  function setupReveals() {
+    if (!("IntersectionObserver" in window)) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const sections = Array.from(document.querySelectorAll("[data-reveal]"));
+    const pending = sections.filter((el) => el.getBoundingClientRect().top > window.innerHeight * 0.92);
+    if (!pending.length) return;
+    pending.forEach((el) => el.classList.add("reveal-pending"));
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
+    pending.forEach((el) => observer.observe(el));
+    window.setTimeout(() => {
+      pending.forEach((el) => {
+        el.classList.add("is-visible");
+        observer.unobserve(el);
+      });
+    }, 5000);
+  }
+
+  setupReveals();
 })();
