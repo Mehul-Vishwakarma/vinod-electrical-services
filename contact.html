@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -32,10 +32,13 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body id="top">
+
 <a class="skip-link" href="#main" data-hi="मुख्य सामग्री पर जाएँ" data-en="Skip to content">Skip to content</a>
+
 <header class="site-header">
+  <div class="container header-inner">
     <a class="brand" href="index.html" aria-label="Vinod Electrical Services home">
-      <img src="assets/logo.png" alt="" style="height:44px;width:44px;display:block">
+      <img class="brand-logo" src="assets/logo.png" alt="" width="46" height="46">
       <span class="brand-copy"><strong>Vinod Electrical Services</strong><small>SHAHDOL · MADHYA PRADESH</small></span>
     </a>
     <nav class="desktop-nav" id="desktopNav" aria-label="Main navigation">
@@ -47,108 +50,179 @@
     </nav>
     <div class="header-actions">
       <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch website language">हि</button>
-      <a class="button button-small button-yellow" href="contact.html" aria-current="page" data-hi="काम की जानकारी दें" data-en="Request Service">Request Service</a>
-      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mobileNav">☰ <span data-hi="मेनू" data-en="Menu">Menu</span></button>
+      <a class="button button-small button-yellow" href="contact.html" data-hi="सेवा के लिए पूछें" data-en="Request Service">Request Service</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mobileNav"><span class="nav-toggle-bars" aria-hidden="true">☰</span><span data-hi="मेनू" data-en="Menu">Menu</span></button>
     </div>
-    <nav class="mobile-nav" id="mobileNav" hidden aria-label="Mobile navigation">
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" hidden>
       <a href="services.html" data-hi="सेवाएँ" data-en="Services">Services</a>
       <a href="about.html" data-hi="हमारे बारे में" data-en="About">About</a>
       <a href="area.html" data-hi="सेवा क्षेत्र" data-en="Service Area">Service Area</a>
       <a href="faq.html" data-hi="सवाल-जवाब" data-en="FAQ">FAQ</a>
       <a href="contact.html" aria-current="page" data-hi="संपर्क" data-en="Contact">Contact</a>
     </nav>
-  </header>
-<div class="contact-bar" id="contactBar" hidden role="navigation" aria-label="Quick contact">
-    <a class="bar-call" id="barCall" href="#"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1.03-.24 11.4 11.4 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.57 1 1 0 0 1-.24 1.03z"/></svg><span data-hi="कॉल करें" data-en="Call">Call</span></a>
-    <a class="bar-wa" id="barWhatsApp" href="#" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4v-4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1m2 4v1.5h12V8zm0 3.5V13h8v-1.5z"/></svg><span>WhatsApp</span></a>
   </div>
+</header>
 
-  <main id="main" tabindex="-1">
-    <section class="contact-section" id="contact" data-reveal>
-      <div class="section contact-layout">
-        <div class="contact-copy">
-          <p class="eyebrow" data-hi="संपर्क और enquiry" data-en="Contact & Enquiries">Contact & Enquiries</p>
-          <h1 data-hi="अपने काम की <em>जानकारी भेजें।</em>" data-en="Tell us about <em>your project.</em>">Tell us about <em>your project.</em></h1>
-          <p data-hi="नीचे दिए संपर्क विकल्पों से सीधे कॉल या WhatsApp करें, या साइड में दिए फॉर्म से enquiry भेजें। काम की पुष्टि उपलब्धता और विवरण के आधार पर होगी।" data-en="Call or WhatsApp directly using the options below, or send the inquiry form. Work is confirmed based on details and availability.">Call or WhatsApp directly using the options below, or send the inquiry form. Work is confirmed based on details and availability.</p>
+<nav class="contact-bar" id="contactBar" hidden aria-label="Quick contact">
+  <a class="bar-call" id="barCall" href="#"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1.03-.24 11.4 11.4 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.57 1 1 0 0 1-.24 1.03z"/></svg><span data-hi="कॉल करें" data-en="Call">Call</span></a>
+  <a class="bar-wa" id="barWhatsApp" href="#" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4v-4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1m2 4v1.5h12V8zm0 3.5V13h8v-1.5z"/></svg><span>WhatsApp</span></a>
+</nav>
 
-          <div class="contact-methods">
-            <div><span class="contact-symbol" aria-hidden="true">⌖</span><span><small data-hi="सेवा क्षेत्र" data-en="Service area">Service area</small><strong data-service-area data-hi="शाहडोल, मध्य प्रदेश और आसपास के क्षेत्र" data-en="Shahdol, Madhya Pradesh and nearby areas">Shahdol, Madhya Pradesh and nearby areas</strong></span></div>
-            <div><span class="contact-symbol" aria-hidden="true">₹</span><span><small data-hi="शुल्क" data-en="Pricing">Pricing</small><strong data-hi="दर काम पर बात करने के बाद तय होती है" data-en="The rate is decided after we discuss your work">The rate is decided after we discuss your work</strong></span></div>
-            <div id="methodEmail" hidden><span class="contact-symbol" aria-hidden="true">✉</span><span><small data-hi="ईमेल" data-en="Email">Email</small><strong><a id="emailLink" class="text-linkish" href="#"></a></strong></span></div>
-            <div id="methodInstagram" hidden><span class="contact-symbol" aria-hidden="true">◎</span><span><small>Instagram</small><strong><a id="instagramLink" class="text-linkish" href="#" target="_blank" rel="noopener noreferrer">Instagram</a></strong></span></div>
+<main id="main" tabindex="-1">
+<section class="page-hero">
+    <div class="container page-hero-inner">
+      <p class="eyebrow" data-hi="संपर्क और enquiry" data-en="Contact &amp; enquiries">Contact &amp; enquiries</p>
+      <h1 data-hi="अपने काम के बारे में <em>बताएँ।</em>" data-en="Tell us about <em>your work.</em>">Tell us about <em>your work.</em></h1>
+      <p data-hi="कॉल या WhatsApp पर सीधे बात करें, या नीचे enquiry फॉर्म भरें। काम की पुष्टि जानकारी और उपलब्धता के आधार पर होती है।" data-en="Call or WhatsApp directly, or use the enquiry form below. Work is confirmed based on details and availability.">Call or WhatsApp directly, or use the enquiry form below. Work is confirmed based on details and availability.</p>
+    </div>
+  </section>
+
+  <section class="contact-section" id="contact">
+    <div class="container contact-layout">
+      <div class="contact-copy">
+        <h2 data-hi="संपर्क और enquiry" data-en="Contact &amp; enquiries">Contact &amp; enquiries</h2>
+        <p data-hi="कॉल या WhatsApp पर सीधे बात करें, या enquiry फॉर्म से जानकारी भेजें। काम जानकारी और उपलब्धता के आधार पर तय होता है।" data-en="Call or WhatsApp directly, or send the details through the enquiry form. Work is confirmed based on details and availability.">Call or WhatsApp directly, or send the details through the enquiry form. Work is confirmed based on details and availability.</p>
+
+        <div class="contact-methods">
+          <div>
+            <span class="contact-symbol" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <span><small data-hi="सेवा क्षेत्र" data-en="Service area">Service area</small><strong data-service-area data-hi="शाहडोल, मध्य प्रदेश और आसपास के क्षेत्र" data-en="Shahdol, Madhya Pradesh and nearby areas">Shahdol, Madhya Pradesh and nearby areas</strong></span>
           </div>
-
-          <div class="contact-prep">
-            <h3 data-hi="अपनी enquiry में यह ज़रूर बताएँ" data-en="Include these details in your enquiry">Include these details in your enquiry</h3>
-            <ul>
-              <li data-hi="काम का प्रकार — जैसे फैन, वायरिंग, गीजर या प्रोजेक्ट" data-en="Type of work — such as a fan, wiring, geyser or project">Type of work — such as a fan, wiring, geyser or project</li>
-              <li data-hi="इलाका या लोकेशन, ताकि उपलब्धता बताई जा सके" data-en="Your area or location so availability can be checked">Your area or location so availability can be checked</li>
-              <li data-hi="समस्या की साफ फोटो या छोटा वीडियो, अगर सुरक्षित हो" data-en="A clear photo or short video of the issue, if safe to take">A clear photo or short video of the issue, if safe to take</li>
-              <li data-hi="कॉल या मुलाकात का सुविधाजनक समय" data-en="A convenient time for a call or visit">A convenient time for a call or visit</li>
-            </ul>
+          <div>
+            <span class="contact-symbol" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+            <span><small data-hi="लागत" data-en="Pricing">Pricing</small><strong data-hi="काम पर बात करने के बाद दर तय होती है" data-en="The rate is decided after we discuss your work">The rate is decided after we discuss your work</strong></span>
           </div>
-
-          <div class="contact-persons">
-            <div class="contact-person" id="electricianRow" hidden>
-              <div class="person-label"><small data-hi="इलेक्ट्रिशियन" data-en="Electrician">Electrician</small><strong id="electricianName">Vinod Kumar Vishwakarma</strong></div>
-              <div class="person-actions">
-                <a class="button button-small button-outline" id="electricianCall" href="#" hidden data-hi="कॉल करें" data-en="Call now">Call now</a>
-                <a class="button button-small button-outline" id="electricianWhatsApp" href="#" target="_blank" rel="noopener" hidden data-hi="WhatsApp करें" data-en="WhatsApp">WhatsApp</a>
-              </div>
-            </div>
-            <div class="contact-person" id="coordinatorRow" hidden>
-              <div class="person-label"><small data-hi="Enquiry समन्वयक" data-en="Enquiry coordinator">Enquiry coordinator</small><strong id="coordinatorName"></strong></div>
-              <div class="person-actions">
-                <a class="button button-small button-outline" id="coordinatorCall" href="#" hidden data-hi="कॉल करें" data-en="Call now">Call now</a>
-                <a class="button button-small button-outline" id="coordinatorWhatsApp" href="#" target="_blank" rel="noopener" hidden data-hi="WhatsApp करें" data-en="WhatsApp">WhatsApp</a>
-              </div>
-            </div>
+          <div id="methodEmail" hidden>
+            <span class="contact-symbol" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4zM4 6l8 6 8-6"/></svg></span>
+            <span><small data-hi="ईमेल" data-en="Email">Email</small><strong><a id="emailLink" class="text-linkish" href="#"></a></strong></span>
+          </div>
+          <div id="methodInstagram" hidden>
+            <span class="contact-symbol" aria-hidden="true">IG</span>
+            <span><small>Instagram</small><strong><a id="instagramLink" class="text-linkish" href="#" target="_blank" rel="noopener noreferrer">Instagram</a></strong></span>
           </div>
         </div>
 
+        <div class="contact-prep">
+          <h3 data-hi="enquiry में ये जानकारी शामिल करें" data-en="Include these details in your enquiry">Include these details in your enquiry</h3>
+          <ul>
+            <li data-hi="काम का प्रकार (फैन, स्विचबोर्ड, वायरिंग आदि)" data-en="The type of work (fan, switchboard, wiring, etc.)">The type of work (fan, switchboard, wiring, etc.)</li>
+            <li data-hi="आपका इलाका या लोकेशन" data-en="Your area or locality">Your area or locality</li>
+            <li data-hi="फोटो या छोटा वीडियो, अगर उपलब्ध हो" data-en="A photo or short video, if available">A photo or short video, if available</li>
+            <li data-hi="संपर्क का पसंदीदा तरीका — कॉल या WhatsApp" data-en="Preferred contact method — call or WhatsApp">Preferred contact method — call or WhatsApp</li>
+          </ul>
+        </div>
+
+        <div class="contact-persons">
+          <div class="contact-person" id="electricianRow" hidden>
+            <div class="person-label"><small data-hi="इलेक्ट्रिशियन" data-en="Electrician">Electrician</small><strong id="electricianName">Vinod Kumar Vishwakarma</strong></div>
+            <div class="person-actions">
+              <a class="button button-small button-yellow" id="electricianCall" href="#" hidden><span data-hi="कॉल" data-en="Call">Call</span></a>
+              <a class="button button-small button-outline" id="electricianWhatsApp" href="#" target="_blank" rel="noopener noreferrer" hidden>WhatsApp</a>
+            </div>
+          </div>
+          <div class="contact-person" id="coordinatorRow" hidden>
+            <div class="person-label"><small data-hi="Enquiry समन्वयक" data-en="Enquiry coordinator">Enquiry coordinator</small><strong id="coordinatorName"></strong></div>
+            <div class="person-actions">
+              <a class="button button-small button-yellow" id="coordinatorCall" href="#" hidden><span data-hi="कॉल" data-en="Call">Call</span></a>
+              <a class="button button-small button-outline" id="coordinatorWhatsApp" href="#" target="_blank" rel="noopener noreferrer" hidden>WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-side">
         <form class="enquiry-form" id="enquiryForm" novalidate>
-          <div class="form-title"><span data-hi="काम की जानकारी" data-en="Enquiry Details">Enquiry Details</span><small data-hi="* ज़रूरी जानकारी" data-en="* Required fields">* Required fields</small></div>
-          <label><span data-hi="आपका नाम *" data-en="Your name *">Your name *</span><input id="f_customer_name" name="customer_name" autocomplete="name" autocapitalize="words" maxlength="60" aria-describedby="err_customer_name" placeholder="Name / नाम" required><small class="field-error" id="err_customer_name" aria-live="polite"></small></label>
+          <div class="form-title"><span data-hi="काम की जानकारी" data-en="Enquiry details">Enquiry details</span><small data-hi="* ज़रूरी जानकारी" data-en="* Required fields">* Required fields</small></div>
+
+          <label><span data-hi="आपका नाम *" data-en="Your name *">Your name *</span><input id="f_customer_name" name="customer_name" type="text" autocomplete="name" autocapitalize="words" maxlength="60" aria-describedby="err_customer_name" placeholder="Name / नाम" required><small class="field-error" id="err_customer_name" aria-live="polite"></small></label>
+
           <div class="form-row">
             <label><span data-hi="मोबाइल नंबर *" data-en="Phone number *">Phone number *</span><input id="f_phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" aria-describedby="err_phone" placeholder="Mobile number" required><small class="field-error" id="err_phone" aria-live="polite"></small></label>
-            <label><span data-hi="इलाका / लोकेशन *" data-en="Area / locality *">Area / locality *</span><input id="f_locality" name="locality" autocomplete="address-level3" autocapitalize="words" maxlength="100" aria-describedby="err_locality" placeholder="Shahdol locality" required><small class="field-error" id="err_locality" aria-live="polite"></small></label>
+            <label><span data-hi="इलाका / लोकेशन *" data-en="Area / locality *">Area / locality *</span><input id="f_locality" name="locality" type="text" autocomplete="address-level3" autocapitalize="words" maxlength="100" aria-describedby="err_locality" placeholder="Shahdol locality" required><small class="field-error" id="err_locality" aria-live="polite"></small></label>
           </div>
+
+          <fieldset class="property-fieldset">
+            <legend data-hi="प्रॉपर्टी का प्रकार" data-en="Property type">Property type</legend>
+            <div class="property-options">
+              <label class="property-option"><input type="radio" name="property_type" value="home" checked><span data-hi="घर" data-en="Home">Home</span></label>
+              <label class="property-option"><input type="radio" name="property_type" value="shop"><span data-hi="दुकान" data-en="Shop">Shop</span></label>
+              <label class="property-option"><input type="radio" name="property_type" value="project"><span data-hi="प्रोजेक्ट" data-en="Project">Project</span></label>
+            </div>
+          </fieldset>
+
           <label><span data-hi="किस काम की ज़रूरत है? *" data-en="Service required *">Service required *</span><select id="f_service" name="service" aria-describedby="err_service" required><option value="" data-hi="सेवा चुनें" data-en="Select a service">Select a service</option><option data-hi="पंखा रिपेयर" data-en="Fan repair">Fan repair</option><option data-hi="गीजर की फिटिंग या रिपेयर" data-en="Geyser installation or repair">Geyser installation or repair</option><option data-hi="स्विचबोर्ड" data-en="Switchboard">Switchboard</option><option data-hi="LED, सेंसर लाइट या फिटिंग" data-en="LED, sensor light or fitting">LED, sensor light or fitting</option><option data-hi="घर या बिल्डिंग की पूरी फिटिंग" data-en="Complete house or building fitting">Complete house or building fitting</option><option data-hi="वायरिंग" data-en="Wiring">Wiring</option><option data-hi="MCB, फ्यूज या डिस्ट्रीब्यूशन बोर्ड" data-en="MCB, fuse or distribution board">MCB, fuse or distribution board</option><option data-hi="इन्वर्टर या बैटरी" data-en="Inverter or battery">Inverter or battery</option><option data-hi="पानी की मोटर या पंप" data-en="Water motor or pump">Water motor or pump</option><option data-hi="कमर्शियल प्रोजेक्ट या कॉन्ट्रैक्ट वर्क" data-en="Commercial project or contract work">Commercial project or contract work</option><option data-hi="अन्य काम" data-en="Other work">Other work</option></select><small class="field-error" id="err_service" aria-live="polite"></small></label>
+
           <label><span data-hi="समस्या / प्रोजेक्ट का विवरण (वैकल्पिक)" data-en="Problem / project description (optional)">Problem / project description (optional)</span><textarea id="f_job_details" name="job_details" rows="4" maxlength="600" placeholder="Describe the work / समस्या, काम का प्रकार, समय आदि"></textarea></label>
+
           <label><span data-hi="संपर्क का माध्यम *" data-en="Preferred contact method *">Preferred contact method *</span><select id="f_preferred_contact" name="preferred_contact" aria-describedby="err_preferred_contact" required><option value="" data-hi="चुनें" data-en="Select">Select</option><option value="Call" data-hi="कॉल पर संपर्क करें" data-en="Contact me by call">Contact me by call</option><option value="WhatsApp" data-hi="WhatsApp पर संपर्क करें" data-en="Contact me on WhatsApp">Contact me on WhatsApp</option></select><small class="field-error" id="err_preferred_contact" aria-live="polite"></small></label>
 
-          <button class="button button-yellow form-submit" id="waFromForm" type="button" data-hi="WhatsApp पर enquiry भेजें ↗" data-en="Send Enquiry via WhatsApp ↗">Send Enquiry via WhatsApp ↗</button>
-          <button class="button button-dark form-submit" id="emailSubmit" type="submit" hidden data-hi="ईमेल से enquiry भेजें ↗" data-en="Send Enquiry by Email ↗">Send Enquiry by Email ↗</button>
+          <button class="button button-yellow form-submit" id="waFromForm" type="button" data-hi="WhatsApp पर enquiry भेजें ↗" data-en="Send enquiry via WhatsApp ↗">Send enquiry via WhatsApp ↗</button>
+          <button class="button button-dark form-submit" id="emailSubmit" type="submit" hidden data-hi="ईमेल से enquiry भेजें ↗" data-en="Send enquiry by email ↗">Send enquiry by email ↗</button>
 
           <p class="form-notice" id="formNotice" role="status" aria-live="polite" aria-atomic="true" hidden></p>
           <p class="form-fallback" id="waFallback" hidden><a id="waFallbackLink" href="#" target="_blank" rel="noopener noreferrer" data-hi="WhatsApp नहीं खुला? सीधे यहाँ दबाएँ →" data-en="WhatsApp didn't open? Tap here directly →">WhatsApp didn't open? Tap here directly →</a></p>
           <p class="form-notice privacy-note" data-hi="आपकी जानकारी केवल इस enquiry के लिए इस्तेमाल होती है। वेबसाइट कुछ भी स्वयं नहीं भेजती या सेव नहीं करती — WhatsApp खुलने के बाद आपको वहाँ 'Send' दबाकर संदेश भेजना होता है।" data-en="Your details are used only for this enquiry. The site never sends or stores anything by itself — after WhatsApp opens, you press Send there to send the message.">Your details are used only for this enquiry. The site never sends or stores anything by itself — after WhatsApp opens, you press Send there to send the message.</p>
         </form>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
+
+<section class="section-cta">
+    <div class="container cta-wrap">
+      <div class="cta-inner">
+        <div>
+          <p class="eyebrow" data-hi="अगला कदम" data-en="Next step">Next step</p>
+          <h2 data-hi="अपने काम के बारे में बताएँ।" data-en="Tell us about your job.">Tell us about your job.</h2>
+          <p data-hi="कॉल, WhatsApp या enquiry फॉर्म से संपर्क करें। काम उपलब्धता और जानकारी की पुष्टि के बाद तय होगा।" data-en="Reach out by call, WhatsApp or the enquiry form. Work is confirmed after availability and details are checked.">Reach out by call, WhatsApp or the enquiry form. Work is confirmed after availability and details are checked.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="button button-dark" href="contact.html"><span data-hi="enquiry भेजें" data-en="Send an enquiry">Send an enquiry</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          <a class="button button-outline" href="faq.html"><span data-hi="सवाल देखें" data-en="See FAQs">See FAQs</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
 
 <footer class="site-footer">
-    <div 
-  <a class="back-to-top" href="#top" aria-label="Back to top" title="Back to top">↑</a>
-class="footer-main">
-      <a class="brand footer-brand" href="index.html" aria-label="Vinod Electrical Services home"><img src="assets/logo.png" alt="" style="height:44px;width:44px;display:block"><span class="brand-copy"><strong>Vinod Electrical Services</strong><small>SHAHDOL · MADHYA PRADESH</small></span></a>
+  <div class="container footer-main">
+    <div class="footer-brand-col">
+      <a class="brand footer-brand" href="index.html" aria-label="Vinod Electrical Services home">
+        <img class="brand-logo" src="assets/logo.png" alt="" width="48" height="48">
+        <span class="brand-copy"><strong>Vinod Electrical Services</strong><small>SHAHDOL · MADHYA PRADESH</small></span>
+      </a>
+      <p class="footer-about" data-hi="शाहडोल, मध्य प्रदेश में घर, दुकान और कमर्शियल प्रोजेक्ट्स के लिए इलेक्ट्रिकल फिटिंग, रिपेयर और वायरिंग।" data-en="Electrical fitting, repairs and wiring for homes, shops and commercial projects in Shahdol, Madhya Pradesh.">Electrical fitting, repairs and wiring for homes, shops and commercial projects in Shahdol, Madhya Pradesh.</p>
+    </div>
+    <div class="footer-col">
+      <h3 data-hi="पेज" data-en="Pages">Pages</h3>
       <nav class="footer-nav" aria-label="Footer navigation">
         <a href="services.html" data-hi="सेवाएँ" data-en="Services">Services</a>
         <a href="about.html" data-hi="हमारे बारे में" data-en="About">About</a>
         <a href="area.html" data-hi="सेवा क्षेत्र" data-en="Service Area">Service Area</a>
         <a href="faq.html" data-hi="सवाल-जवाब" data-en="FAQ">FAQ</a>
-        <a href="contact.html" aria-current="page" data-hi="संपर्क" data-en="Contact">Contact</a>
-        <a href="#top" data-hi="ऊपर जाएँ" data-en="Back to top">Back to top</a>
+        <a href="contact.html" data-hi="संपर्क" data-en="Contact">Contact</a>
       </nav>
     </div>
-    <div class="footer-meta">
-      <p data-hi="Residential · Commercial · Electrical Projects" data-en="Residential · Commercial · Electrical Projects">Residential · Commercial · Electrical Projects</p>
-      <span>© <span id="year"></span> Vinod Electrical Services</span>
+    <div class="footer-col">
+      <h3 data-hi="संपर्क" data-en="Contact">Contact</h3>
+      <div class="footer-contact">
+        <a id="footerCall" href="#" hidden><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1.03-.24 11.4 11.4 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.57 1 1 0 0 1-.24 1.03z"/></svg><span data-hi="कॉल करें" data-en="Call">Call</span></a>
+        <a id="footerWhatsApp" href="#" target="_blank" rel="noopener noreferrer" hidden><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4v-4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1m2 4v1.5h12V8zm0 3.5V13h8v-1.5z"/></svg><span>WhatsApp</span></a>
+        <span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-service-area data-hi="शाहडोल, मध्य प्रदेश और आसपास" data-en="Shahdol, Madhya Pradesh and nearby">Shahdol, Madhya Pradesh and nearby</span></span>
+        <a href="contact.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4h16v16H4zM4 6l8 6 8-6"/></svg><span data-hi="enquiry फॉर्म" data-en="Enquiry form">Enquiry form</span></a>
+      </div>
     </div>
-  </footer>
+  </div>
+  <div class="container footer-meta">
+    <span>© <span id="year"></span> Vinod Electrical Services</span>
+    <div class="footer-utility">
+      <span data-hi="घर · दुकान · प्रोजेक्ट" data-en="Residential · Commercial · Projects">Residential · Commercial · Projects</span>
+      <a class="back-to-top" href="#top" aria-label="Back to top" title="Back to top">↑</a>
+    </div>
+  </div>
+</footer>
 
-  <script src="config.js" defer></script>
+<script src="config.js" defer></script>
   <script src="script.js" defer></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -32,10 +32,13 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body id="top">
+
 <a class="skip-link" href="#main" data-hi="मुख्य सामग्री पर जाएँ" data-en="Skip to content">Skip to content</a>
+
 <header class="site-header">
+  <div class="container header-inner">
     <a class="brand" href="index.html" aria-label="Vinod Electrical Services home">
-      <img src="assets/logo.png" alt="" style="height:44px;width:44px;display:block">
+      <img class="brand-logo" src="assets/logo.png" alt="" width="46" height="46">
       <span class="brand-copy"><strong>Vinod Electrical Services</strong><small>SHAHDOL · MADHYA PRADESH</small></span>
     </a>
     <nav class="desktop-nav" id="desktopNav" aria-label="Main navigation">
@@ -47,69 +50,161 @@
     </nav>
     <div class="header-actions">
       <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch website language">हि</button>
-      <a class="button button-small button-yellow" href="contact.html" data-hi="काम की जानकारी दें" data-en="Request Service">Request Service</a>
-      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mobileNav">☰ <span data-hi="मेनू" data-en="Menu">Menu</span></button>
+      <a class="button button-small button-yellow" href="contact.html" data-hi="सेवा के लिए पूछें" data-en="Request Service">Request Service</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mobileNav"><span class="nav-toggle-bars" aria-hidden="true">☰</span><span data-hi="मेनू" data-en="Menu">Menu</span></button>
     </div>
-    <nav class="mobile-nav" id="mobileNav" hidden aria-label="Mobile navigation">
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" hidden>
       <a href="services.html" data-hi="सेवाएँ" data-en="Services">Services</a>
       <a href="about.html" data-hi="हमारे बारे में" data-en="About">About</a>
       <a href="area.html" aria-current="page" data-hi="सेवा क्षेत्र" data-en="Service Area">Service Area</a>
       <a href="faq.html" data-hi="सवाल-जवाब" data-en="FAQ">FAQ</a>
       <a href="contact.html" data-hi="संपर्क" data-en="Contact">Contact</a>
     </nav>
-  </header>
-<div class="contact-bar" id="contactBar" hidden role="navigation" aria-label="Quick contact">
-    <a class="bar-call" id="barCall" href="#"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1.03-.24 11.4 11.4 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.57 1 1 0 0 1-.24 1.03z"/></svg><span data-hi="कॉल करें" data-en="Call">Call</span></a>
-    <a class="bar-wa" id="barWhatsApp" href="#" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4v-4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1m2 4v1.5h12V8zm0 3.5V13h8v-1.5z"/></svg><span>WhatsApp</span></a>
   </div>
+</header>
 
-  <main id="main" tabindex="-1"><section class="page-hero">
-      </section>
+<nav class="contact-bar" id="contactBar" hidden aria-label="Quick contact">
+  <a class="bar-call" id="barCall" href="#"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1.03-.24 11.4 11.4 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.57 1 1 0 0 1-.24 1.03z"/></svg><span data-hi="कॉल करें" data-en="Call">Call</span></a>
+  <a class="bar-wa" id="barWhatsApp" href="#" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4v-4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1m2 4v1.5h12V8zm0 3.5V13h8v-1.5z"/></svg><span>WhatsApp</span></a>
+</nav>
 
-  <h1 data-hi="सेवा क्षेत्र" data-en="Service Area">Service Area</h1>
-
-<section class="section area-section" id="area" data-reveal>
-      <div class="area-layout">
-        <div class="area-copy">
-          <p class="eyebrow" data-hi="सेवा क्षेत्र" data-en="Service Area">Service Area</p>
-          <p class="area-intro" data-hi="घर, दुकान, दफ्तर या बिल्डिंग — काम की जगह पर जाकर ज़रूरत समझी जाती है और अनुमानित लागत पर बात की जाती है।" data-en="Homes, shops, offices or buildings — the work is discussed at your location after understanding the requirement and giving an estimate.">Homes, shops, offices or buildings — the work is discussed at your location after understanding the requirement and giving an estimate.</p>
-          <p class="area-note" data-hi="काम ग्राहक की जगह पर होता है। पहले कॉल या WhatsApp पर उपलब्धता की पुष्टि करें।" data-en="Work is carried out at the customer's location. Confirm availability first by call or WhatsApp.">Work is carried out at the customer's location. Confirm availability first by call or WhatsApp.</p>
-        </div>
-        <aside class="area-card" aria-labelledby="areaLandmarkTitle">
-          <div class="area-card-top">
-            <span class="area-kicker" data-hi="दिशा पहचानने के लिए" data-en="Landmark for directions">Landmark for directions</span>
-            <span class="area-badge" data-hi="शाहडोल" data-en="Shahdol">Shahdol</span>
-          </div>
-          <h3 id="areaLandmarkTitle" data-hi="लगन पैलेस के सामने" data-en="Opposite Lagan Palace">Opposite Lagan Palace</h3>
-          <p class="area-address"><span data-hi="स्टेशन रोड, ट्रांसफार्मर वाली गली" data-en="Station Road, Transformer Wali Gali">Station Road, Transformer Wali Gali</span><br><span data-hi="शाहडोल, मध्य प्रदेश" data-en="Shahdol, Madhya Pradesh">Shahdol, Madhya Pradesh</span></p>
-          <p class="area-caveat" data-hi="यह लैंडमार्क केवल रास्ता पहचानने के लिए है। यह कोई दुकान, ऑफिस या सार्वजनिक पता नहीं है।" data-en="This landmark is for directions only. It is not a shop, office or public address.">This landmark is for directions only. It is not a shop, office or public address.</p>
-          <a class="area-map" href="https://www.google.com/maps/search/?api=1&amp;query=Opposite%20Lagan%20Palace%2C%20Station%20Road%2C%20Transformer%20Wali%20Gali%2C%20Shahdol%2C%20Madhya%20Pradesh" target="_blank" rel="noopener noreferrer"><span data-hi="Google Maps में दिशा देखें" data-en="Open directions in Google Maps">Open directions in Google Maps</span><span aria-hidden="true">↗</span></a>
-        </aside>
+<main id="main" tabindex="-1">
+<section class="page-hero">
+    <div class="container page-hero-inner">
+      <p class="eyebrow" data-hi="सेवा क्षेत्र" data-en="Service area">Service area</p>
+      <h1 data-hi="शाहडोल और <em>आसपास के क्षेत्र।</em>" data-en="Shahdol and <em>nearby areas.</em>">Shahdol and <em>nearby areas.</em></h1>
+      <p data-hi="शाहडोल, मध्य प्रदेश और आसपास के क्षेत्रों में काम किया जाता है। अपनी लोकेशन पहले भेजें ताकि उपलब्धता की पुष्टि हो सके।" data-en="Work is taken in Shahdol, Madhya Pradesh and nearby areas. Share your location first so availability can be confirmed.">Work is taken in Shahdol, Madhya Pradesh and nearby areas. Share your location first so availability can be confirmed.</p>
+      <div class="hero-actions">
+        <a class="button button-yellow" href="contact.html"><span data-hi="अपनी लोकेशन भेजें" data-en="Share your location">Share your location</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+        <a class="button button-outline-light" href="services.html"><span data-hi="सेवाएँ देखें" data-en="See services">See services</span></a>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="container split-layout">
+      <div class="prose">
+        <h2 data-hi="काम कहाँ किया जाता है" data-en="Where work is taken">Where work is taken</h2>
+        <p data-hi="शाहडोल, मध्य प्रदेश और आसपास के क्षेत्रों में काम किया जाता है। सेवा का दायरा काम के प्रकार और उपलब्धता पर निर्भर करता है।" data-en="Work is taken in Shahdol, Madhya Pradesh and nearby areas. The service range depends on the type of work and availability.">Work is taken in Shahdol, Madhya Pradesh and nearby areas. The service range depends on the type of work and availability.</p>
+
+        <h2 data-hi="लोकेशन भेजने से पहले" data-en="Before you send your location">Before you send your location</h2>
+        <p data-hi="इलाके का नाम, नज़दीकी लैंडमार्क और काम का प्रकार लिखें। इससे उपलब्धता और विज़िट के बारे में साफ़ बात हो सकेगी।" data-en="Share the locality, a nearby landmark and the type of work. This makes it easier to discuss availability and a visit.">Share the locality, a nearby landmark and the type of work. This makes it easier to discuss availability and a visit.</p>
+
+        <h2 data-hi="शाहडोल से बाहर" data-en="Outside Shahdol">Outside Shahdol</h2>
+        <p data-hi="बाहर के काम के लिए पहले कॉल या WhatsApp करें। उपलब्धता की पुष्टि के बाद ही काम तय होगा।" data-en="For work outside Shahdol, call or WhatsApp first. Work is confirmed only after availability is checked.">For work outside Shahdol, call or WhatsApp first. Work is confirmed only after availability is checked.</p>
+
+        <div class="inline-cta">
+          <strong data-hi="अपनी लोकेशन भेजें" data-en="Share your location">Share your location</strong>
+          <p data-hi="इलाका, लैंडमार्क और काम की जानकारी भेजें।" data-en="Send the area, a landmark and the job details.">Send the area, a landmark and the job details.</p>
+          <div class="button-wrap">
+            <a class="button button-yellow" href="contact.html"><span data-hi="जानकारी भेजें" data-en="Send the details">Send the details</span></a>
+            <a class="button button-outline" href="faq.html"><span data-hi="सवाल देखें" data-en="See FAQs">See FAQs</span></a>
+          </div>
+        </div>
+      </div>
+      <aside class="side-panel">
+        <div class="area-card">
+          <div class="area-card-head">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <div><strong data-hi="शाहडोल · मध्य प्रदेश" data-en="Shahdol · Madhya Pradesh">Shahdol · Madhya Pradesh</strong><span data-hi="सेवा का आधार" data-en="Service base">Service base</span></div>
+          </div>
+          <ul class="area-list">
+            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span data-hi="घर और दुकान के काम" data-en="Home and shop work">Home and shop work</span></li>
+            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span data-hi="कमर्शियल और प्रोजेक्ट वर्क" data-en="Commercial and project work">Commercial and project work</span></li>
+            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span data-hi="स्थान पहले बताएँ" data-en="Share your location first">Share your location first</span></li>
+            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span data-hi="उपलब्धता फोन पर तय करें" data-en="Availability confirmed by phone">Availability confirmed by phone</span></li>
+          </ul>
+          <p class="area-foot" data-hi="शाहडोल से बाहर के काम के लिए पहले कॉल या WhatsApp करें।" data-en="For work outside Shahdol, call or WhatsApp first.">For work outside Shahdol, call or WhatsApp first.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="container">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-hi="काम के स्थान" data-en="Where we work">Where we work</p>
+          <h2 data-hi="घर, दुकान और <em>प्रोजेक्ट साइट।</em>" data-en="Homes, shops and <em>project sites.</em>">Homes, shops and <em>project sites.</em></h2>
+        </div>
+        <p data-hi="काम का स्थान और दायरा पहले बताएँ, ताकि उपलब्धता और विज़िट पर साफ़ बात हो सके।" data-en="Share the work location and scope first so availability and a visit can be discussed clearly.">Share the work location and scope first so availability and a visit can be discussed clearly.</p>
+      </div>
+      <div class="value-grid">
+        <div class="value-card">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5 9.5V21h14V9.5M9 21v-6h6v6"/></svg>
+          <h3 data-hi="घर के काम" data-en="Work at homes">Work at homes</h3>
+          <p data-hi="फिटिंग, रिपेयर और वायरिंग के लिए अपने इलाके की जानकारी भेजें।" data-en="Send your area details for fitting, repair and wiring work.">Send your area details for fitting, repair and wiring work.</p>
+        </div>
+        <div class="value-card">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 21h18M5 21V5h9v16M14 9h5v12M8 9h3M8 13h3M8 17h3"/></svg>
+          <h3 data-hi="दुकान और दफ्तर" data-en="Shops and offices">Shops and offices</h3>
+          <p data-hi="दुकान, दफ्तर या बिल्डिंग के इलेक्ट्रिकल काम के लिए संपर्क करें।" data-en="Get in touch for electrical work at a shop, office or building.">Get in touch for electrical work at a shop, office or building.</p>
+        </div>
+        <div class="value-card">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20h16M6 20V9l6-4 6 4v11M10 20v-4h4v4"/></svg>
+          <h3 data-hi="प्रोजेक्ट वर्क" data-en="Project work">Project work</h3>
+          <p data-hi="कमर्शियल प्रोजेक्ट और मेंटेनेंस कॉन्ट्रैक्ट के लिए जानकारी भेजें।" data-en="Send details for commercial projects and maintenance contracts.">Send details for commercial projects and maintenance contracts.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<section class="section-cta">
+    <div class="container cta-wrap">
+      <div class="cta-inner">
+        <div>
+          <p class="eyebrow" data-hi="अगला कदम" data-en="Next step">Next step</p>
+          <h2 data-hi="अपने काम के बारे में बताएँ।" data-en="Tell us about your job.">Tell us about your job.</h2>
+          <p data-hi="कॉल, WhatsApp या enquiry फॉर्म से संपर्क करें। काम उपलब्धता और जानकारी की पुष्टि के बाद तय होगा।" data-en="Reach out by call, WhatsApp or the enquiry form. Work is confirmed after availability and details are checked.">Reach out by call, WhatsApp or the enquiry form. Work is confirmed after availability and details are checked.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="button button-dark" href="contact.html"><span data-hi="enquiry भेजें" data-en="Send an enquiry">Send an enquiry</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          <a class="button button-outline" href="faq.html"><span data-hi="सवाल देखें" data-en="See FAQs">See FAQs</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
 
 <footer class="site-footer">
-    <div 
-  <a class="back-to-top" href="#top" aria-label="Back to top" title="Back to top">↑</a>
-class="footer-main">
-      <a class="brand footer-brand" href="index.html" aria-label="Vinod Electrical Services home"><img src="assets/logo.png" alt="" style="height:44px;width:44px;display:block"><span class="brand-copy"><strong>Vinod Electrical Services</strong><small>SHAHDOL · MADHYA PRADESH</small></span></a>
+  <div class="container footer-main">
+    <div class="footer-brand-col">
+      <a class="brand footer-brand" href="index.html" aria-label="Vinod Electrical Services home">
+        <img class="brand-logo" src="assets/logo.png" alt="" width="48" height="48">
+        <span class="brand-copy"><strong>Vinod Electrical Services</strong><small>SHAHDOL · MADHYA PRADESH</small></span>
+      </a>
+      <p class="footer-about" data-hi="शाहडोल, मध्य प्रदेश में घर, दुकान और कमर्शियल प्रोजेक्ट्स के लिए इलेक्ट्रिकल फिटिंग, रिपेयर और वायरिंग।" data-en="Electrical fitting, repairs and wiring for homes, shops and commercial projects in Shahdol, Madhya Pradesh.">Electrical fitting, repairs and wiring for homes, shops and commercial projects in Shahdol, Madhya Pradesh.</p>
+    </div>
+    <div class="footer-col">
+      <h3 data-hi="पेज" data-en="Pages">Pages</h3>
       <nav class="footer-nav" aria-label="Footer navigation">
         <a href="services.html" data-hi="सेवाएँ" data-en="Services">Services</a>
         <a href="about.html" data-hi="हमारे बारे में" data-en="About">About</a>
-        <a href="area.html" aria-current="page" data-hi="सेवा क्षेत्र" data-en="Service Area">Service Area</a>
+        <a href="area.html" data-hi="सेवा क्षेत्र" data-en="Service Area">Service Area</a>
         <a href="faq.html" data-hi="सवाल-जवाब" data-en="FAQ">FAQ</a>
         <a href="contact.html" data-hi="संपर्क" data-en="Contact">Contact</a>
-        <a href="#top" data-hi="ऊपर जाएँ" data-en="Back to top">Back to top</a>
       </nav>
     </div>
-    <div class="footer-meta">
-      <p data-hi="Residential · Commercial · Electrical Projects" data-en="Residential · Commercial · Electrical Projects">Residential · Commercial · Electrical Projects</p>
-      <span>© <span id="year"></span> Vinod Electrical Services</span>
+    <div class="footer-col">
+      <h3 data-hi="संपर्क" data-en="Contact">Contact</h3>
+      <div class="footer-contact">
+        <a id="footerCall" href="#" hidden><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1.03-.24 11.4 11.4 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.57 1 1 0 0 1-.24 1.03z"/></svg><span data-hi="कॉल करें" data-en="Call">Call</span></a>
+        <a id="footerWhatsApp" href="#" target="_blank" rel="noopener noreferrer" hidden><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4v-4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1m2 4v1.5h12V8zm0 3.5V13h8v-1.5z"/></svg><span>WhatsApp</span></a>
+        <span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-service-area data-hi="शाहडोल, मध्य प्रदेश और आसपास" data-en="Shahdol, Madhya Pradesh and nearby">Shahdol, Madhya Pradesh and nearby</span></span>
+        <a href="contact.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4h16v16H4zM4 6l8 6 8-6"/></svg><span data-hi="enquiry फॉर्म" data-en="Enquiry form">Enquiry form</span></a>
+      </div>
     </div>
-  </footer>
+  </div>
+  <div class="container footer-meta">
+    <span>© <span id="year"></span> Vinod Electrical Services</span>
+    <div class="footer-utility">
+      <span data-hi="घर · दुकान · प्रोजेक्ट" data-en="Residential · Commercial · Projects">Residential · Commercial · Projects</span>
+      <a class="back-to-top" href="#top" aria-label="Back to top" title="Back to top">↑</a>
+    </div>
+  </div>
+</footer>
 
-  <script src="config.js" defer></script>
+<script src="config.js" defer></script>
   <script src="script.js" defer></script>
 </body>
 </html>

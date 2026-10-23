@@ -39,10 +39,12 @@
         name: "नाम",
         phone: "मोबाइल नंबर",
         locality: "इलाका / लोकेशन",
+        property: "प्रॉपर्टी का प्रकार",
         service: "काम का प्रकार",
         details: "विवरण",
         contact: "संपर्क का माध्यम"
       },
+      propertyValues: { home: "घर", shop: "दुकान", project: "प्रोजेक्ट" },
       contactCall: "कॉल",
       msgHeader: "नई enquiry — Vinod Electrical Services",
       noticeSetupNoWhatsApp:
@@ -72,10 +74,12 @@
         name: "Name",
         phone: "Phone number",
         locality: "Area / locality",
+        property: "Property type",
         service: "Service required",
         details: "Details",
         contact: "Preferred contact method"
       },
+      propertyValues: { home: "Home", shop: "Shop", project: "Project" },
       contactCall: "Call",
       msgHeader: "New enquiry — Vinod Electrical Services",
       noticeSetupNoWhatsApp:
@@ -133,6 +137,15 @@
     wa: setLink("coordinatorWhatsApp", whatsappHref(config.coordinatorWhatsApp))
   };
 
+  const electricianName = String(config.electricianDisplayName || "").trim() || "Vinod Kumar Vishwakarma";
+  const coordinatorNameFilled = String(config.coordinatorDisplayName || "").trim();
+  const coordinatorDuplicates =
+    (coordinatorNameFilled !== "" && coordinatorNameFilled === electricianName) ||
+    (digitsOnly(config.electricianPhone) !== "" &&
+      digitsOnly(config.electricianPhone) === digitsOnly(config.coordinatorPhone) &&
+      digitsOnly(config.electricianWhatsApp) !== "" &&
+      digitsOnly(config.electricianWhatsApp) === digitsOnly(config.coordinatorWhatsApp));
+
   const electricianRow = $("electricianRow");
   const coordinatorRow = $("coordinatorRow");
   if (electricianRow) {
@@ -141,16 +154,21 @@
   }
   if (coordinatorRow) {
     if (!coordinator.call && !coordinator.wa) coordinatorRow.hidden = true;
-    else coordinatorRow.hidden = false;
+    else coordinatorRow.hidden = coordinatorDuplicates;
   }
 
-  const heroCall = setLink("heroCall", telHref(config.electricianPhone));
+  const heroCallHref = telHref(config.electricianPhone);
+  const heroCall = $("heroCall");
+  if (heroCall) {
+    heroCall.hidden = false;
+    heroCall.href = heroCallHref || "contact.html";
+  }
   const heroWhatsApp = setLink("heroWhatsApp", whatsappHref(config.electricianWhatsApp));
   const heroDirect = $("heroDirect");
-  if (heroDirect) heroDirect.hidden = !(heroCall || heroWhatsApp);
+  if (heroDirect) heroDirect.hidden = !heroWhatsApp;
 
-  const electricianName = String(config.electricianDisplayName || "").trim() || "Vinod Kumar Vishwakarma";
-  const coordinatorNameFilled = String(config.coordinatorDisplayName || "").trim();
+  setLink("footerCall", telHref(config.electricianPhone));
+  setLink("footerWhatsApp", whatsappHref(config.electricianWhatsApp));
 
   /* ── Email + Instagram methods (shown only when valid) ────── */
 
@@ -270,6 +288,7 @@
       name: String(e.customer_name.value || "").trim(),
       phone: String(e.phone.value || "").trim(),
       locality: String(e.locality.value || "").trim(),
+      property: String(e.property_type ? e.property_type.value : "").trim(),
       service: String(e.service.value || "").trim(),
       details: String(e.job_details.value || "").trim(),
       contact: String(e.preferred_contact.value || "").trim()
@@ -355,9 +374,13 @@
       txt().msgHeader,
       `${txt().labels.name}: ${v.name}`,
       `${txt().labels.phone}: ${v.phone}`,
-      `${txt().labels.locality}: ${v.locality}`,
-      `${txt().labels.service}: ${v.service}`
+      `${txt().labels.locality}: ${v.locality}`
     ];
+    if (v.property) {
+      const propertyLabel = txt().propertyValues[v.property] || v.property;
+      lines.push(`${txt().labels.property}: ${propertyLabel}`);
+    }
+    lines.push(`${txt().labels.service}: ${v.service}`);
     if (v.details) lines.push(`${txt().labels.details}: ${v.details}`);
     lines.push(`${txt().labels.contact}: ${contactLabel}`);
     return lines.join("\n");
@@ -451,8 +474,11 @@
     // Accessible button labels with the person's name
     setAria("electricianCall", txt().callAria(electricianName || txt().electricianAriaFallback));
     setAria("electricianWhatsApp", txt().waAria(electricianName || txt().electricianAriaFallback));
-    setAria("heroCall", txt().callAria(electricianName || txt().electricianAriaFallback));
+    if (heroCallHref) setAria("heroCall", txt().callAria(electricianName || txt().electricianAriaFallback));
+    else setAria("heroCall", language === "hi" ? "संपर्क पेज खोलें" : "Open the contact page");
     setAria("heroWhatsApp", txt().waAria(electricianName || txt().electricianAriaFallback));
+    setAria("footerCall", txt().callAria(electricianName || txt().electricianAriaFallback));
+    setAria("footerWhatsApp", txt().waAria(electricianName || txt().electricianAriaFallback));
     const coordAriaName = coordinatorNameFilled || txt().coordinatorAriaFallback;
     setAria("coordinatorCall", txt().callAria(coordAriaName));
     setAria("coordinatorWhatsApp", txt().waAria(coordAriaName));
