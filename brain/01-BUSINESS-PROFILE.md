@@ -14,7 +14,7 @@ Sources: owner brief (2026-10-23), `index.html`, `config.js`. See [00-START-HERE
 | Audience | Residential and commercial customers | `CONFIRMED` |
 | Website language | Hindi default, English toggle | `CONFIRMED` |
 | Business model | Lead generation, not e-commerce | `CONFIRMED` |
-| Hosting intention | Free static hosting, preferably Cloudflare Pages | `CONFIRMED` as target; deployment not recorded |
+| Hosting | Live on Vercel at `https://vinod-electrical-services.vercel.app/` | `VERIFIED` 2026-10-23; Cloudflare Pages remains a fallback option |
 
 ## Services offered
 
@@ -54,7 +54,7 @@ Marked `PENDING` until the owner supplies verified values:
 - Enquiry coordinator's name, phone number, and WhatsApp number.
 - Business email address.
 - Instagram URL.
-- Exact street address / landmark (not currently displayed).
+- Exact street address / landmark: an owner-supplied landmark is displayed for directions only (`Opposite Lagan Palace, Station Road, Transformer Wali Gali`) and is `PENDING` confirmation as accurate; no verified shop/office address exists.
 - Pin code and explicit service radius.
 - Operating hours, emergency availability, and holiday policy.
 - Pricing, call-out charges, or estimate policy.

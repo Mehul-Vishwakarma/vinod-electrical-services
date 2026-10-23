@@ -26,7 +26,7 @@ Note: some text uses darker amber values such as `#a77900`, `#9b7100`, `#b0810a`
 
 ## Typography
 
-Loaded through Google Fonts in `styles.css`:
+Loaded through Google Fonts via preconnect hints and a stylesheet `<link>` in `index.html`:
 
 - **Manrope** — display/headings, strong geometric character.
 - **DM Sans** — body text.
@@ -59,20 +59,21 @@ Avoid:
 ## Design principles
 
 1. **Mobile-first.** Most visitors will arrive on a phone; tap targets and thumb reach matter.
-2. **One clear next action.** Call/WhatsApp and the enquiry form are the only conversions.
+2. **One clear next action.** Call/WhatsApp and the enquiry form are the only conversions. Configured electrician actions also appear directly below the hero CTAs.
 3. **Honest surfaces.** Placeholders say they are placeholders; unconfigured buttons disappear.
-4. **High contrast.** Navy/yellow pairing with white cards; verify contrast when changing shades.
-5. **Restrained motion.** Short hover lifts; respect `prefers-reduced-motion`.
-6. **Local, not generic.** Shahdol and Madhya Pradesh appear in the brand line, hero, contact area, and metadata.
+4. **High contrast.** Navy/yellow pairing with white cards; darker amber derivatives are used for small text on light backgrounds. Verify contrast when changing shades.
+5. **Restrained motion.** Short hover lifts and one-time section reveals; no parallax, autoplay, or attention-seeking loops. Respect `prefers-reduced-motion`.
+6. **Local, not generic.** Shahdol and Madhya Pradesh appear in the brand line, hero, service-area section, contact area, and metadata.
 
 ## Visual consistency rules
 
 - Keep the header white, the hero navy, the project section navy, and the contact section light grey.
 - Primary CTA = yellow background with navy text. Secondary = outlined. Dark button is reserved for the optional email path.
-- Cards use square-ish corners (3–8px radius), thin borders, and no heavy shadows.
+- Cards use square-ish corners (3–10px radius), thin borders, and soft shadows. Service cards gain a yellow top accent on hover.
 - Section rhythm: eyebrow → headline with yellow emphasis → supporting paragraph.
-- Do not add decorative stock photos. The hero image slot is reserved for a real job photo.
+- Do not add decorative stock photos. The hero uses a deliberate navy/yellow electrical graphic, not a fake job photo or missing-image placeholder.
 - Keep the logo area at 44px desktop / 38px mobile unless the logo needs different optical sizing.
+- Header height is 82px desktop and 72px on phones; keep nav labels short enough for the 900px breakpoint.
 
 ## Related
 

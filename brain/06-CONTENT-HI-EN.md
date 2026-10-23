@@ -13,8 +13,12 @@ All visible copy is stored as paired `data-hi` / `data-en` attributes in `index.
 | Intro | घर, दुकान और कमर्शियल प्रोजेक्ट्स के लिए इलेक्ट्रिकल फिटिंग, रिपेयर, वायरिंग और कॉन्ट्रैक्ट वर्क की जानकारी के लिए संपर्क करें। | Enquire about electrical fitting, repairs, wiring and contract work for homes, shops and commercial projects. |
 | Primary CTA | इलेक्ट्रिकल काम के लिए पूछें ↗ | Enquire About a Job ↗ |
 | Secondary CTA | काम देखें | View Work |
+| Direct-action label | सीधे बात करें | Talk directly |
+| Direct call | कॉल करें | Call now |
 | Area note | शाहडोल, मध्य प्रदेश और आसपास के क्षेत्र | Shahdol, Madhya Pradesh and nearby areas |
 | Visual label | इलेक्ट्रिकल सॉल्यूशंस | Electrical solutions |
+
+The direct Call/WhatsApp group is only rendered when the electrician's number is configured. Do not show a dead or placeholder contact action.
 
 The italic phrase in the H1 is a yellow `<em>`. The English headline is a creative equivalent, not a literal translation of the Hindi. That is acceptable unless the owner requires exact parity, which remains `PENDING` confirmation.
 
@@ -79,6 +83,21 @@ The copy is customer-facing and honest. When real photos arrive, replace the pan
 - Step 2: जानकारी की पुष्टि / Details Are Reviewed — उपलब्धता और ज़रूरी विवरण चेक किए जाते हैं। / Availability and required details are checked.
 - Step 3: काम की पुष्टि / Confirm the Work — समय और अनुमानित लागत पर सहमति के बाद काम तय होता है। / The job is confirmed after timing and an estimate are agreed.
 
+## Service area section (`#area`)
+
+- Eyebrow: सेवा क्षेत्र / Service Area
+- Heading: शाहडोल और आसपास, *आपकी जगह पर।* / Shahdol and nearby, *at your location.*
+- Intro: घर, दुकान, दफ्तर या बिल्डिंग — काम की जगह पर जाकर ज़रूरत समझी जाती है और अनुमानित लागत पर बात की जाती है। / Homes, shops, offices or buildings — the work is discussed at your location after understanding the requirement and giving an estimate.
+- Note: काम ग्राहक की जगह पर होता है। पहले कॉल या WhatsApp पर उपलब्धता की पुष्टि करें। / Work is carried out at the customer's location. Confirm availability first by call or WhatsApp.
+- Card kicker: दिशा पहचानने के लिए / Landmark for directions
+- Landmark: लगन पैलेस के सामने / Opposite Lagan Palace
+- Street: स्टेशन रोड, ट्रांसफार्मर वाली गली / Station Road, Transformer Wali Gali
+- City: शाहडोल, मध्य प्रदेश / Shahdol, Madhya Pradesh
+- Caveat: यह लैंडमार्क केवल रास्ता पहचानने के लिए है। यह कोई दुकान, ऑफिस या सार्वजनिक पता नहीं है। / This landmark is for directions only. It is not a shop, office or public address.
+- Map CTA: Google Maps में दिशा देखें / Open directions in Google Maps
+
+The landmark is owner-supplied but **unverified**. Keep the directions-only caveat; do not promote it to a shop address or structured-data address.
+
 ## FAQ section (`#faq`)
 
 - Eyebrow: ज़रूरी जानकारी / Good to Know
@@ -121,7 +140,9 @@ Cards: इलेक्ट्रिशियन / Electrician and Enquiry सम�
 
 Service options are paired with `data-hi` / `data-en` (Hindi visible by default) and cover fan repair; geyser installation/repair; switchboard; LED/sensor/fitting; complete house/building fitting; wiring; MCB/fuse/distribution board; inverter/battery; water motor/pump; commercial/contract work; other. Preferred-contact values are stored as `Call` or `WhatsApp` and translated when the message is built.
 
-Privacy notice (current): "🔒 आपकी जानकारी केवल इस enquiry के लिए इस्तेमाल होती है। वेबसाइट कुछ भी स्वयं नहीं भेजती या सेव नहीं करती — WhatsApp खुलने के बाद आपको वहाँ 'Send' दबाकर संदेश भेजना होता है।" / "🔒 Your details are used only for this enquiry. The site never sends or stores anything by itself — after WhatsApp opens, you press Send there to send the message."
+Privacy notice (current): "आपकी जानकारी केवल इस enquiry के लिए इस्तेमाल होती है। वेबसाइट कुछ भी स्वयं नहीं भेजती या सेव नहीं करती — WhatsApp खुलने के बाद आपको वहाँ 'Send' दबाकर संदेश भेजना होता है।" / "Your details are used only for this enquiry. The site never sends or stores anything by itself — after WhatsApp opens, you press Send there to send the message."
+
+The lock emoji was removed for a cleaner, more legible notice; the wording is unchanged.
 
 This wording is **accurate for the WhatsApp path**. If the optional email path is enabled, update the notice to mention the third-party form provider.
 
@@ -140,6 +161,7 @@ When editing, keep both languages in sync and keep the "you must press Send" mea
 
 - Brand: Vinod Electrical Services
 - Sub-line: SHAHDOL · MADHYA PRADESH
+- Footer nav: Services, Service Area, FAQ, Contact, Back to top
 - Footer category: Residential · Commercial · Electrical Projects
 - Copyright: © {current year} Vinod Electrical Services
 

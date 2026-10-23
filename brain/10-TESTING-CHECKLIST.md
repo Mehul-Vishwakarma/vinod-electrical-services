@@ -8,12 +8,17 @@
 |---|---|---|
 | 2026-10-23 | Repository inspection; JS syntax (`node --check`); all in-page anchor targets; bilingual attribute counts; local asset references; contact config values; deployment state | `VERIFIED` for static checks. |
 | 2026-10-23 | Headless Chrome smoke test on a temporary copy with fake test numbers | `VERIFIED` at code level: contact buttons/links, coordinator routing, mobile-bar priority, language toggle, empty/invalid validation, WhatsApp URL and message encoding, setup/sent notices, `serviceArea` override. **No real phone, screen reader, or end-to-end WhatsApp send has been tested.** |
+| 2026-10-23 | Final static check after upgrade | `VERIFIED`: JS syntax passes; 27 in-page links / 50 unique IDs; 141 matching bilingual pairs; no missing local references; CSS braces 384/384; `og-image.png` and all local assets resolve. |
+| 2026-10-23 | Responsive headless pass at 320/360/390/430/768/1440 | `VERIFIED`: no horizontal overflow; header fits; six-link menu opens at ≤900px; mobile links ~53px high; contact layout stacks at ≤700px. Screenshots captured at 320, 390, 768, and 1440. |
+| 2026-10-23 | Empty-config and fake-config behavior | `VERIFIED` at code level: contact UI hidden with empty config; hero direct, coordinator bar priority, call/WhatsApp URLs, form target, fallback, language ARIA, and setup/validation notices work with fake numbers. |
+| 2026-10-23 | Motion and no-JS safety | `VERIFIED`: reduced motion leaves zero pending reveals; reveal fallback completes; no reveal classes are applied without JS, so content stays visible. |
+| 2026-10-23 | Live deployment check | `VERIFIED`: page/config/robots/sitemap/og-image return `200`; CSP and security headers active; live page is the previous release and does **not** yet include the local upgrade. |
 
 Known expected failures before configuration:
 
 - `assets/logo.png` absent → logo probe falls back to the inline badge.
-- `assets/projects/hero-project.jpg` and `project-01..03.jpg` absent → placeholder visuals and failed image requests.
-- All contact values empty → contact cards and mobile bar hidden; form cannot open WhatsApp.
+- `assets/projects/project-01..03.jpg` absent → placeholder panels and failed image requests. `hero-project.jpg` is no longer referenced.
+- All contact values empty → hero direct actions, contact cards, and mobile bar hidden; form cannot open WhatsApp.
 
 ## 1. Static and structure checks
 
@@ -40,7 +45,7 @@ Known expected failures before configuration:
 
 ### Navigation
 
-- [ ] All four desktop nav links scroll to the correct section.
+- [ ] All six desktop nav links scroll to the correct section.
 - [ ] Header CTA scrolls to contact.
 - [ ] Mobile hamburger opens/closes the menu; `aria-expanded` follows state.
 - [ ] Menu closes on link click and on `Escape`.
@@ -51,7 +56,9 @@ Known expected failures before configuration:
 
 Configure test values first, then re-test with real values.
 
-- [ ] With empty config: electrician and coordinator cards are hidden; mobile bar is hidden; no dead links are clickable.
+- [ ] With empty config: hero direct actions, electrician and coordinator cards are hidden; mobile bar is hidden; no dead links are clickable.
+- [ ] Hero direct "Call" opens the correct electrician number on a phone.
+- [ ] Hero direct "WhatsApp" opens the correct electrician chat.
 - [ ] Electrician "Call" opens the correct number on a phone.
 - [ ] Electrician "WhatsApp" opens the correct chat.
 - [ ] Coordinator "Call" opens the correct number.
@@ -92,7 +99,7 @@ Configure test values first, then re-test with real values.
 
 ## 4. Responsive checks
 
-Test at minimum: 320px, 375px, 414px, 768px, 1024px, 1440px.
+Test at minimum: 320px, 375px, 414px, 768px, 900px (nav breakpoint), 1024px, 1440px.
 
 - [ ] No horizontal scrolling at any width.
 - [ ] Header, brand, language toggle, and hamburger fit without overlap.
@@ -132,8 +139,8 @@ Test at minimum: 320px, 375px, 414px, 768px, 1024px, 1440px.
 
 - [ ] Title, meta description, and Open Graph tags render correctly.
 - [ ] No `noindex` on the live site.
-- [ ] Canonical/OG URL added only after the final domain exists.
-- [ ] `robots.txt` and `sitemap.xml` added after the domain exists.
+- [ ] Canonical/OG URL matches the live host; if a custom domain is added, update all URL references together.
+- [ ] The `#area` landmark is not presented as a verified shop address or in structured data.
 - [ ] Structured data (if added) validates and contains only verified facts.
 - [ ] Lighthouse mobile run recorded; investigate poor scores before launch.
 - [ ] Images compressed and correctly sized; no missing-asset 404s.
@@ -146,7 +153,7 @@ Test at minimum: 320px, 375px, 414px, 768px, 1024px, 1440px.
 - [ ] No console errors or secret values.
 - [ ] Repository has no secrets; `.gitignore` added if needed.
 - [ ] HTTPS active on the deployed URL.
-- [ ] If headers/CSP are added, all contact actions still work.
+- [ ] `vercel.json` and `_headers` stay in sync and all contact actions still work under the CSP.
 
 ## 9. Pre-launch acceptance criteria
 

@@ -18,19 +18,23 @@ Newest decisions at the bottom. Add an entry whenever a confirmed decision chang
 | D-010 | 2026-10-23 | Create this `brain/` knowledge base and a short root `README.md`; keep `README-HI-EN.md` as the detailed setup guide. | Preserve project context across sessions without duplicating everything. | `CONFIRMED` |
 | D-011 | 2026-10-23 | Keep `config.js` as the single runtime source for contact values. | One safe place to configure, no scattered numbers. | `CONFIRMED` |
 | D-012 | 2026-10-23 | Use `https://vinod-electrical-services.vercel.app/` as the canonical deployment URL for metadata, robots.txt, and sitemap until a custom domain is decided. | Owner provided the live Vercel URL; single host keeps canonical clean. | `CONFIRMED` |
+| D-013 | 2026-10-23 | Add a `#area` service-area section with the owner-supplied landmark shown **for directions only**, labelled as not a shop/office/public address, with a Google Maps search link. Do not use the landmark in structured data or as verified NAP. | Gives local context without inventing or over-claiming a business address. | `CONFIRMED`; landmark accuracy `PENDING` |
+| D-014 | 2026-10-23 | Show config-gated electrician Call/WhatsApp actions below the hero CTAs when a valid electrician number exists. | Reduces friction for the primary mobile conversion; hides honestly when unconfigured. | `CONFIRMED` |
+| D-015 | 2026-10-23 | Use one-time, below-fold section reveals, a 900px navigation breakpoint, and additive typography/contrast polish instead of a redesign. | Improves perceived quality and mobile usability while preserving the static stack and existing copy. | `CONFIRMED` |
+| D-016 | 2026-10-23 | Hold deployment of the current upgrade until the owner explicitly approves it. | Owner instruction: “Do not deploy.” Pushing to `main` may deploy via Vercel. | `CONFIRMED` |
 
 ## Recommendations — not yet approved
 
 | ID | Date | Recommendation | Why | Status |
 |---|---|---|---|---|
-| R-001 | 2026-10-23 | Track `config.js` in Git before deployment. | It is currently untracked; a deploy would ship without contact configuration. | `PROPOSED` |
-| R-002 | 2026-10-23 | Align service copy with the confirmed catalogue: make sensor lighting and complete house/building work explicit. | Current cards omit those two items explicitly. | `PROPOSED` |
+| R-001 | 2026-10-23 | Track `config.js` in Git before deployment. | It was untracked; a deploy would ship without contact configuration. | `VERIFIED` — tracked and served live empty |
+| R-002 | 2026-10-23 | Align service copy with the confirmed catalogue: make sensor lighting and complete house/building work explicit. | Current cards omit those two items explicitly. | `VERIFIED` — cards now include both; C-001 resolved |
 | R-003 | 2026-10-23 | Add the real `assets/logo.png` and genuine project photos. | Current badge and panels are honest placeholders, not finished proof. | `PENDING` |
-| R-004 | 2026-10-23 | Add canonical, `og:image`, `robots.txt`, `sitemap.xml` after the domain exists. | They require a final URL. | `PROPOSED` |
+| R-004 | 2026-10-23 | Add canonical, `og:image`, `robots.txt`, `sitemap.xml` after the domain exists. | They require a final URL. | `VERIFIED` — in repo and live for the Vercel URL |
 | R-005 | 2026-10-23 | Add `LocalBusiness`/`Electrician` JSON-LD only after verified NAP, hours, and area. | Avoid invalid or invented structured data. | `PROPOSED` |
 | R-006 | 2026-10-23 | Add a short privacy page before enabling analytics, email forms, or a CRM. | The current inline notice covers the WhatsApp path only. | `PROPOSED` |
 | R-007 | 2026-10-23 | Fix the optional email path so an invalid email submit does not show the WhatsApp setup notice. | Low impact while the email button is hidden, but misleading if enabled. | `PROPOSED` |
-| R-008 | 2026-10-23 | Add `_headers` security headers on Cloudflare Pages after testing. | Cheap hardening for a static site. | `PROPOSED` |
+| R-008 | 2026-10-23 | Add `_headers` security headers on static hosting after testing. | Cheap hardening for a static site. | `VERIFIED` — `vercel.json` + `_headers` live with CSP/HSTS |
 | R-009 | 2026-10-23 | Confirm whether the mobile bar should prioritise the electrician instead of the coordinator. | Current code prefers the coordinator. | `PENDING` |
 
 ## Open questions — owner input needed
@@ -49,20 +53,22 @@ Newest decisions at the bottom. Add an entry whenever a confirmed decision chang
 12. Should the site claim any certifications, licences, or years of experience? (Only with evidence.)
 13. Should the mobile bar prioritise the electrician?
 14. Should English get its own URL for search visibility?
+15. Is the published landmark (`Opposite Lagan Palace, Station Road, Transformer Wali Gali`) accurate and approved for public directions? Should the Google Maps link stay?
+16. Is the current upgrade approved to commit, push, and deploy?
 
 ## Conflicts and discrepancies — flagged, not silently resolved
 
 | ID | Discrepancy | Current handling |
 |---|---|---|
-| C-001 | Confirmed catalogue includes LED/sensor lighting and complete house/building work; the page's four cards say "lighting" and "new-house fitting" without those explicit phrases. | Documented in [06](./06-CONTENT-HI-EN.md); owner decision needed before copy changes. |
+| C-001 | Confirmed catalogue includes LED/sensor lighting and complete house/building work; the page's four cards say "lighting" and "new-house fitting" without those explicit phrases. | **Resolved 2026-10-23:** cards now explicitly include LED/sensor lighting and complete house/building fitting. See [06](./06-CONTENT-HI-EN.md). |
 | C-002 | `README-HI-EN.md` describes an optional FormSubmit email path; `script.js` only enables it for endpoints beginning `https://formsubmit.app/f/`, and the path is untested. | Do not advertise email enquiries. Verify the provider before enabling. |
 | C-003 | `README-HI-EN.md` mentions WebP/JPG photos; the code references `.jpg` paths only. | Use `.jpg` for now, or update code and docs together. |
 | C-004 | The brief says a circular logo has been generated; no logo file exists in `assets/`. | Recorded as `PENDING`; inline badge remains. |
-| C-005 | `README-HI-EN.md` says contact numbers are blank; `config.js` is also untracked in Git, so the blank state is not even committed. | Add `config.js` intentionally before deployment. |
+| C-005 | `README-HI-EN.md` says contact numbers are blank; `config.js` was also untracked in Git, so the blank state was not even committed. | **Resolved 2026-10-23:** `config.js` is tracked and served live with blank values. `README-HI-EN.md` still describes the old state; treat the brain docs as current. |
 | C-006 | The optional email path reuses the WhatsApp setup notice on an invalid submit. | Documented in [05](./05-CONTACT-AND-LEADS.md); fix if the email path is enabled. |
 | C-007 | Docs (D-009, [11](./11-DEPLOYMENT.md)) assumed Cloudflare Pages as the hosting target, but the owner confirmed on 2026-10-23 that the site is live on **Vercel** (`https://vinod-electrical-services.vercel.app/`). Cloudflare instructions remain as an option; Vercel is the actual host until an owner-reversible change. | Resolved in favour of reality: [11](./11-DEPLOYMENT.md) now records the Vercel URL as live. D-009 downgraded to an alternative. Ask the owner how the deployment is produced. |
 
-## Related
+| C-008 | `README-HI-EN.md` still describes the pre-upgrade structure (hero photo path, no `#area`) and the old deployment state. | **Flagged:** the brain docs are current; do not use `README-HI-EN.md` as the source of truth until it is revised. |
 
 - [00-START-HERE.md](./00-START-HERE.md)
 - [01-BUSINESS-PROFILE.md](./01-BUSINESS-PROFILE.md)

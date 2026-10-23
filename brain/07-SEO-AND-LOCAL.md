@@ -1,14 +1,14 @@
 # 07 — SEO and local discovery
 
-Deployment URL (owner-confirmed, 2026-10-23): **https://vinod-electrical-services.vercel.app/** — live check returned `200` with the expected title. All absolute URLs in metadata use exactly this host; if the site ever moves to a custom domain, update canonical, `og:url`, `og:image`, `robots.txt`, and `sitemap.xml` together.
+Deployment URL (owner-confirmed, 2026-10-23): **https://vinod-electrical-services.vercel.app/** — live check returned `200`. All absolute URLs in metadata use exactly this host; if the site ever moves to a custom domain, update canonical, `og:url`, `og:image`, Twitter image, `robots.txt`, and `sitemap.xml` together.
 
-SEO changes below are `VERIFIED` in the repository on 2026-10-23; they go live on the site only after the next deployment.
+The live deployment is the previous release (`c811bd9`): it serves the old title, no `#area` section, no hero direct actions, and non-deferred scripts. The newer metadata and section changes below are `VERIFIED` in the working tree but **not deployed**; deploy only with owner approval.
 
 | Item | Value / status |
 |---|---|
 | `<html lang>` | `hi` by default; changes to `en` via the toggle |
-| Title | `Vinod Electrical Services | Shahdol, Madhya Pradesh` |
-| Meta description | Bilingual: Hindi service summary + English service summary |
+| Title | `Electrician in Shahdol | Vinod Electrical Services` (51 characters) |
+| Meta description | English service summary naming Shahdol and MP; OG/Twitter descriptions are shorter variants |
 | Viewport | Present, responsive |
 | Theme colour | `#0b1c2c` |
 | Canonical | `https://vinod-electrical-services.vercel.app/` — `VERIFIED` in repo 2026-10-23 |
@@ -34,16 +34,19 @@ The page includes Shahdol in:
 - the title and meta description;
 - the brand sub-line ("SHAHDOL · MADHYA PRADESH");
 - the hero eyebrow and area note;
+- the `#area` section heading, directions card, and Google Maps search link;
 - the contact service-area text (default or `config.serviceArea`);
 - the Open Graph/Twitter descriptions.
 
-This is appropriate for a single-location service business. Do not add a fake street address, pin code, map coordinates, or service radius. Once the owner supplies a verified address and area, add them consistently across the site, Google Business Profile, and structured data.
+The `#area` landmark is **owner-supplied but unverified**: `Opposite Lagan Palace, Station Road, Transformer Wali Gali, Shahdol, Madhya Pradesh`. It is presented only for directions and explicitly labelled as not a shop, office, or public address. The map link is a Google Maps search query, not a verified pin.
+
+Do not add a fake street address, pin code, map coordinates, or service radius. Do not put the landmark into `PostalAddress`/`LocalBusiness` structured data until the owner confirms it as a business address. Once verified NAP and area exist, add them consistently across the site, Google Business Profile, and structured data.
 
 ## Recommendations — what is left
 
 Do these only when the prerequisite exists:
 
-1. **~~After a domain is live~~ — done.** Canonical, `og:url`, and an absolute `og:image` are in place for the Vercel URL. If a custom domain is added later, switch all five URL references in one pass.
+1. **~~After a domain is live~~ — done.** Canonical, `og:url`, and an absolute `og:image` are in place for the Vercel URL. If a custom domain is added later, switch all URL references in one pass.
 2. **After verified NAP** (name, address, phone) and hours: add `LocalBusiness` / `Electrician` JSON-LD with `name`, `url`, `telephone`, `address`, `areaServed`, `image`, and `sameAs` (Instagram, etc.). Do not add `aggregateRating`, `review`, `priceRange`, or opening hours without real data. **Owner said on 2026-10-23 that numbers are not available yet — `PENDING`.**
 3. **~~robots.txt / sitemap~~ — done** for the Vercel URL (`robots.txt` with sitemap reference, single-page `sitemap.xml`).
 4. **Google Business Profile:** create/claim it with the same business name, category, and area. This usually matters more than on-page tweaks for local discovery. Owner action; the profile can be created without publishing a street address (area-based service businesses may hide the address while verifying).

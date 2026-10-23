@@ -4,9 +4,11 @@ Status as of **2026-10-23**. Update at meaningful milestones, not every edit.
 
 ## Overall status
 
-**Current scope:** the one-page static website is implemented, bilingual, and structurally complete. A live Vercel deployment exists (`https://vinod-electrical-services.vercel.app/`, owner-confirmed and live-checked 2026-10-23), but the deployed build ships **without `config.js`** — contact actions are hidden on the live site — and the new SEO metadata is not yet deployed.
+**Current scope:** the one-page static website has a completed local upgrade — service-area section, above-fold electrician Call/WhatsApp actions, six-link navigation, responsive/contrast polish, progressive reveals, deferred scripts, and updated metadata — all tested at code level. A live Vercel deployment exists (`https://vinod-electrical-services.vercel.app/`), but it serves the previous release `c811bd9`: the live page has the old title, no `#area`, no hero direct actions, and non-deferred scripts. `config.js` is served live and empty, so contact actions are hidden.
 
-**Launch readiness:** blocked mostly on owner-supplied contact details and assets, plus a redeploy that includes `config.js` and the SEO files.
+**Working tree:** `index.html`, `styles.css`, and `script.js` are modified and uncommitted. Temporary test fixtures have been removed.
+
+**Launch readiness:** blocked on owner contact details, landmark confirmation, and explicit approval to commit/push/deploy. The owner instructed **“Do not deploy”**; pushing `main` may trigger Vercel.
 
 Do not mark a task complete because code was written. "Complete" requires the verification named in the task.
 
@@ -14,25 +16,29 @@ Do not mark a task complete because code was written. "Complete" requires the ve
 
 | Item | Evidence | Status |
 |---|---|---|
-| Static single-page site with hero, services, projects, process, contact, footer | `index.html` | `IMPLEMENTED` |
-| Navy/yellow/white visual system and responsive layout | `styles.css` | `IMPLEMENTED`; browser testing `PENDING` |
-| Hindi default + English toggle | `data-hi` / `data-en`; `script.js` `applyLanguage()` | `IMPLEMENTED`; manual test `PENDING` |
-| Contact configuration gating | `script.js` `setLink()`; all config values empty | `VERIFIED` in code inspection |
-| Enquiry form validation and WhatsApp message builder | `script.js` lines ~224–344 | `IMPLEMENTED`; code-level browser test passed, real end-to-end send `PENDING` |
-| Contact wiring, language toggle, validation, notices, and `serviceArea` override | Headless Chrome test on a temporary copy with fake numbers | `VERIFIED` 2026-10-23 at code level; real-phone test `PENDING` |
-| Honest logo/photo fallbacks | inline badge; gradient hero; placeholder panels | `VERIFIED` |
+| Static single-page site with hero, services, projects, process, service area, FAQ, contact, footer | `index.html` | `IMPLEMENTED` |
+| Navy/yellow/white visual system and responsive layout | `styles.css` | `VERIFIED` at headless widths 320/360/390/430/768/1440; real-device test `PENDING` |
+| Hindi default + English toggle | `data-hi` / `data-en`; `script.js` `applyLanguage()` | `VERIFIED` in headless test (area, nav, ARIA, placeholders); screen-reader test `PENDING` |
+| Contact configuration gating | `script.js` `setLink()`; all config values empty | `VERIFIED` in code and headless tests |
+| Enquiry form validation and WhatsApp message builder | `script.js` | `VERIFIED` at code level; real end-to-end send `PENDING` |
+| Hero direct electrician Call/WhatsApp | `#heroDirect`, `#heroCall`, `#heroWhatsApp` | `VERIFIED` hidden with empty config and visible with fake config |
+| Service-area section for `#area` | `index.html`; `.area-layout`; Google Maps search link | `IMPLEMENTED`; landmark accuracy `PENDING` |
+| Six-link desktop/mobile nav at 900px breakpoint | `index.html`, `styles.css`, `script.js` | `VERIFIED` headless: fits at 320px, opens as grid at 768px |
+| Progressive section reveals and reduced-motion safety | `script.js` `IntersectionObserver`; `styles.css` | `VERIFIED`: 0 pending with reduced motion; content visible without JS |
+| Honest logo/photo fallbacks | inline badge; designed hero graphic; placeholder panels | `VERIFIED` |
 | Mobile navigation, skip link, focus styles, reduced-motion support | `index.html` / `styles.css` | `IMPLEMENTED`; accessibility test `PENDING` |
-| Business/design/requirements knowledge base | `brain/*.md` | `VERIFIED` for link integrity and content consistency |
+| Business/design/requirements knowledge base | `brain/*.md` | `VERIFIED` for link integrity; synced to current upgrade 2026-10-23 |
 | Root project overview + agent instructions | `README.md`, `AGENTS.md` | `VERIFIED` |
 | JS syntax | `node --check script.js`, `node --check config.js` | `VERIFIED` 2026-10-23 |
-| In-page anchors | all `href="#..."` targets exist | `VERIFIED` 2026-10-23 |
-| Bilingual attribute coverage | 85 `data-hi` and 85 `data-en` occurrences | `VERIFIED` 2026-10-23 |
-| Git/deploy state | no remote; `config.js` untracked | `VERIFIED` 2026-10-23 |
-| Canonical, `og:url`, `og:image` (1200×630 `assets/og-image.png`), `og:image:width/height/alt`, Twitter `summary_large_image` | `index.html` head | `VERIFIED` in repo 2026-10-23; live after next deploy |
+| In-page anchors | all `href="#..."` targets exist | `VERIFIED` 2026-10-23 (27 links, 50 IDs) |
+| Bilingual attribute coverage | `data-hi` and `data-en` occurrences | `VERIFIED` 2026-10-23 (141 each) |
+| Git/deploy state | `origin` configured; `config.js` tracked; local upgrade uncommitted | `VERIFIED` 2026-10-23 |
+| Canonical, `og:url`, `og:image` (1200×630 `assets/og-image.png`), `og:image:width/height/alt`, Twitter `summary_large_image` | `index.html` head | `VERIFIED` in repo and live; title/description upgrade not yet deployed |
 | `FAQPage` JSON-LD — 6 visible Hindi Q&As, answers byte-identical to `data-hi` copy | `index.html` schema + automated comparison (6/6 MATCH) | `VERIFIED` 2026-10-23 |
-| `robots.txt` (allow all + sitemap ref) and `sitemap.xml` (single URL, `lastmod` 2026-10-23) | repo root files | `VERIFIED` in repo 2026-10-23 |
-| Live deployment exists and serves the page | `https://vinod-electrical-services.vercel.app/` — HTTP 200, expected title/date | `VERIFIED` 2026-10-23 (owner-provided URL) |
-| Live `config.js` presence | `https://vinod-electrical-services.vercel.app/config.js` — HTTP 404; contact actions hidden live | `VERIFIED` 2026-10-23 |
+| `robots.txt` and `sitemap.xml` for the Vercel URL | repo root files; live HTTP 200 | `VERIFIED` 2026-10-23 |
+| Security headers and CSP | `vercel.json`, `_headers`; live header check | `VERIFIED` 2026-10-23 |
+| Live deployment exists and serves the page | `https://vinod-electrical-services.vercel.app/` — HTTP 200 | `VERIFIED` 2026-10-23 |
+| Live `config.js` presence | served HTTP 200, all values empty; contact actions hidden live | `VERIFIED` 2026-10-23 |
 
 ## Pending tasks
 
@@ -40,15 +46,16 @@ Do not mark a task complete because code was written. "Complete" requires the ve
 
 | # | Task | Blocked by | Notes |
 |---|---|---|---|
-| 1 | Add `config.js` to Git | None | It is currently untracked; deployment would omit it. |
-| 2 | Set electrician call + WhatsApp numbers | Owner | Use `91XXXXXXXXXX` digits only. |
+| 1 | Approve committing, pushing, and deploying the local upgrade | Owner | Owner said “Do not deploy”; push may deploy via Vercel. |
+| 2 | Set electrician call + WhatsApp numbers | Owner | Use `91XXXXXXXXXX` digits only. Hero direct actions appear once set. |
 | 3 | Set coordinator name, call + WhatsApp numbers | Owner | `coordinatorWhatsApp` is the form target. |
-| 4 | Test every contact link on a real phone | Task 2–3 | Include mobile bar priority. |
+| 4 | Test every contact link on a real phone | Task 2–3 | Include hero direct actions and mobile bar priority. |
 | 5 | Send one complete form enquiry to the coordinator | Task 3 | Confirm the visitor must press Send and the message arrives. |
-| 6 | Add the real logo at `assets/logo.png` or approve the badge as final | Owner asset | Loader already supports it. |
-| 7 | Add genuine, permission-cleared photos, or keep honest placeholders | Owner assets | See [12](./12-ASSETS-AND-PHOTOS.md). |
-| 8 | Run the full responsive/accessibility/content test pass | Tasks 2–7 | Use [10](./10-TESTING-CHECKLIST.md). |
-| 9 | Deploy to Cloudflare Pages and verify the live URL | Tasks 1–8 | Update [11](./11-DEPLOYMENT.md) only after verification. |
+| 6 | Add the real logo at `assets/logo.png` or approve the monogram as final | Owner asset | Loader already supports it. |
+| 7 | Add genuine, permission-cleared project photos, or keep honest placeholders | Owner assets | See [12](./12-ASSETS-AND-PHOTOS.md). |
+| 8 | Confirm the `#area` landmark is accurate and approved for public directions | Owner | Landmark is directions-only and must not become structured-data NAP. |
+| 9 | Run the full responsive/accessibility/content test pass on real devices | Tasks 2–8 | Use [10](./10-TESTING-CHECKLIST.md). |
+| 10 | Deploy to Vercel and verify the live upgrade | Tasks 1–9 | Update [11](./11-DEPLOYMENT.md) only after verification. |
 
 ### P1 — content and correctness
 
@@ -73,23 +80,26 @@ Do not mark a task complete because code was written. "Complete" requires the ve
 
 ## Blockers
 
-- **Owner input:** all contact numbers, coordinator identity, optional email/Instagram, exact service area, hours/pricing claims, logo file, photo permissions.
-- **Technical:** `config.js` untracked and missing from the live deployment (404); no Git remote; Vercel deployment method undocumented; SEO files not yet in the live deploy.
-- **Verification:** no browser/device/screen-reader test has been run yet.
+- **Owner input:** all contact numbers, coordinator identity, optional email/Instagram, landmark confirmation, hours/pricing claims, logo file, photo permissions.
+- **Approval:** the current upgrade is uncommitted and must not be pushed or deployed without explicit owner approval.
+- **Technical:** local upgrade not deployed; Vercel Git-integration behaviour not confirmed in the dashboard.
+- **Verification:** headless/code-level tests pass; real phone, screen reader, and end-to-end WhatsApp send are still `PENDING`.
 
 ## Last verified test results
 
 | Date | Check | Result |
 |---|---|---|
 | 2026-10-23 | `node --check script.js` and `node --check config.js` | Passed |
-| 2026-10-23 | All in-page anchor targets | Passed (18 links) |
-| 2026-10-23 | Bilingual attribute counts | Passed (85 / 85) |
-| 2026-10-23 | Brain relative-link scan | Passed after final docs were created |
-| 2026-10-23 | Contact config values | All empty; UI gracefully hidden |
-| 2026-10-23 | Headless Chrome smoke test (temporary fake config) | Passed: contact links, coordinator routing, language toggle, validation, WhatsApp URL/message, notices, `serviceArea` |
+| 2026-10-23 | In-page anchors / IDs | Passed (27 links, 50 unique IDs) |
+| 2026-10-23 | Bilingual attribute counts | Passed (141 / 141) |
+| 2026-10-23 | CSS braces, duplicate IDs, local references | Passed (384/384 braces; no duplicate IDs; no missing local assets) |
+| 2026-10-23 | Brain relative-link scan | Passed (17 Markdown files scanned) |
+| 2026-10-23 | Contact config values | All empty; contact UI gracefully hidden |
+| 2026-10-23 | Empty-config and fake-config headless behavior | Passed: hero direct, contact links, coordinator routing, language toggle, validation, WhatsApp URL/message, fallback, notices, `serviceArea` |
+| 2026-10-23 | Responsive headless pass (320–1440) | Passed: no horizontal overflow; six-link menu works; screenshots captured |
+| 2026-10-23 | Reduced motion and reveal fallback | Passed: zero pending reveals; content visible without JS |
 | 2026-10-23 | Real device / WhatsApp end-to-end | **Not tested** |
-| 2026-10-23 | Live Vercel URL check | HTTP 200, expected title; `config.js` 404 (contact hidden live) |
-| 2026-10-23 | `node --check script.js`, `config.js`, JSON-LD parse, head-tag audit, robots/sitemap check | Passed |
+| 2026-10-23 | Live Vercel check | Page/config/robots/sitemap/og-image all HTTP 200; headers/CSP active; live build is previous release without the local upgrade |
 
 ### Fix applied during verification
 
@@ -97,9 +107,11 @@ Do not mark a task complete because code was written. "Complete" requires the ve
 
 ## Next action
 
-**Exact next step:** add `config.js` to Git and redeploy so the live site gets working contact actions **and** the new SEO metadata (`canonical`, `og:url`, `og:image`, FAQ schema, `robots.txt`, `sitemap.xml`). Then set the electrician's call and WhatsApp numbers and the coordinator's name, call, and WhatsApp numbers in `config.js` using digits-only `91XXXXXXXXXX` format, and re-test the live contact actions. Only after the live site has working enquiry paths, submit the site to Google Search Console.
+**Exact next step:** ask the owner to review the uncommitted upgrade (`git diff`) and approve or reject committing/pushing it. Do **not** commit, push, or deploy without that approval — the current owner instruction is “Do not deploy,” and pushing `main` may trigger Vercel.
 
-If those details are not available yet, the next best step is to supply the real `assets/logo.png` and one permission-cleared hero photo so the visual placeholders can be replaced.
+Once approved, configure the electrician and coordinator call/WhatsApp numbers in `config.js` using digits-only `91XXXXXXXXXX` format, then re-test the live contact actions. Only after the live site has working, tested enquiry paths should it be submitted to Google Search Console.
+
+If contact details are still unavailable, the next best owner action is to confirm the `#area` landmark and supply the real `assets/logo.png` so the remaining placeholders can be replaced.
 
 ## Related
 

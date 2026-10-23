@@ -8,12 +8,12 @@
 |---|---|---|
 | Logo | `assets/logo.png` | **Missing** — circular logo reportedly generated outside the repo, not present here |
 | Favicon | Inline SVG data URI in `index.html` | Present as a temporary navy/yellow bolt |
-| Hero photo | `assets/projects/hero-project.jpg` | **Missing** — CSS falls back to a gradient |
+| Hero visual | CSS/SVG electrical graphic | Present; `hero-project.jpg` is no longer referenced |
 | Project photo 1 | `assets/projects/project-01.jpg` | **Missing** — placeholder panel |
 | Project photo 2 | `assets/projects/project-02.jpg` | **Missing** — placeholder panel |
 | Project photo 3 | `assets/projects/project-03.jpg` | **Missing** — placeholder panel |
 | Asset instructions | `assets/projects/README.txt` | Present |
-| Social share image | `og:image` | **Not implemented** |
+| Social share image | `assets/og-image.png` via `og:image` | **Implemented** — 1200×630, served live |
 
 There are no real photographs in the repository. Never describe a placeholder or stock image as completed work.
 
@@ -30,7 +30,6 @@ There are no real photographs in the repository. Never describe a placeholder or
 
 | File | Where it appears | Suggested crop |
 |---|---|---|
-| `hero-project.jpg` | Hero panel background (CSS) | Landscape, ~1600×1200 or wider, safe centre |
 | `project-01.jpg` | First project card | Landscape or square, ~1200×900 |
 | `project-02.jpg` | Second project card | Same |
 | `project-03.jpg` | Third project card | Same |
@@ -49,14 +48,14 @@ The current CSS does not yet contain a rule for `.project-image img`; add:
 .project-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
 ```
 
-The hero image requires no HTML change: the CSS background points at `assets/projects/hero-project.jpg` already. It appears automatically when the file exists.
+The hero uses a deliberate navy/yellow graphic (grid, overlay, bolt SVG) rather than a missing photo, so there is no hero photo slot to fill. If the owner later supplies a real hero photo, that is a design change, not an asset drop.
 
 The README mentions WebP/JPG, but the code paths are `.jpg`. If you use `.webp`, update both the HTML/CSS paths and the documentation.
 
 ## Naming conventions
 
 - Lowercase, hyphenated, descriptive: `switchboard-shahdol-01.jpg`.
-- Keep the four reserved names exactly as above; they are wired into the code.
+- Keep the three reserved project names exactly as above; they are wired into the code.
 - For future gallery items, use `project-04.jpg`, `project-05.jpg`, etc., and add matching HTML.
 - Do not use spaces, uppercase extensions, or customer names in filenames.
 - Keep originals outside the repo; commit only compressed web versions.
@@ -87,7 +86,7 @@ The README mentions WebP/JPG, but the code paths are `.jpg`. If you use `.webp`,
 
 ## Missing-asset behaviour
 
-- The site does not break when assets are missing; it shows the inline badge/gradient/placeholder copy.
+- The site does not break when assets are missing; it shows the inline badge, designed hero graphic, and placeholder copy.
 - Browser DevTools will show 404s for the missing paths. That is expected until assets are added.
 - Do not "fix" the 404s by deleting the references; they are the hooks for the real assets.
 

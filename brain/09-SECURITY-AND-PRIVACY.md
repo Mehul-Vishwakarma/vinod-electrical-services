@@ -37,8 +37,8 @@ Business numbers are published by design. Confirm the coordinator has agreed to 
 
 ## Repository risks
 
-- **`config.js` is currently untracked.** That protects nothing and breaks deployment; it must be added intentionally, not committed with secrets. See [11-DEPLOYMENT.md](./11-DEPLOYMENT.md).
-- **No `.gitignore` exists.** Add one before introducing local env files, editor folders, or OS files.
+- **`config.js` is tracked and publicly served**, as required for the site to configure contact actions. It must contain only public business details. See [11-DEPLOYMENT.md](./11-DEPLOYMENT.md).
+- **`.gitignore` exists** for OS/editor noise, `node_modules/`, and `.env` files.
 - **Git history is effectively permanent.** If a secret is committed, rotate it; deleting the file later is not enough.
 - **A public repo exposes the source and contact values.** That is acceptable for this site, but choose public vs private deliberately. A private repo still works with Cloudflare Pages.
 - **Screenshots and docs can leak data.** Do not add customer chats, addresses, or private numbers to `brain/` or the README.
@@ -69,21 +69,20 @@ If the optional email path is enabled, update the notice to name the third-party
 - WhatsApp and Instagram are external services with their own terms and privacy policies.
 - FormSubmit, if enabled, is another processor.
 
-## Deployment hardening — `PROPOSED`
+## Deployment hardening — `VERIFIED`
 
-Static hosts can add response headers without application code. For Cloudflare Pages, a `_headers` file could add:
+Security headers are implemented in both `vercel.json` (Vercel) and `_headers` (portable static hosts). The live Vercel response was checked on 2026-10-23 and returned:
 
-```text
-/*
-  X-Content-Type-Options: nosniff
-  Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: geolocation=(), camera=(), microphone=()
-  X-Frame-Options: DENY
-```
+- `X-Content-Type-Options: nosniff`
+- `X-Frame-Options: DENY`
+- `Referrer-Policy: strict-origin-when-cross-origin`
+- `Permissions-Policy: geolocation=(), microphone=(), camera=()`
+- `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`
+- `Content-Security-Policy` allowing self, Google Fonts, `data:` images, `https://wa.me`, and `https://formsubmit.app`
 
-A Content-Security-Policy is possible but must allow Google Fonts (`fonts.googleapis.com`, `fonts.gstatic.com`), the inline SVG favicon (`data:`), and any enabled form endpoint. Test it thoroughly before enabling; a broken CSP can silently block contact actions. Do not add headers you have not verified.
+`brain/`, `AGENTS.md`, and `README.md` are also marked `X-Robots-Tag: noindex, nofollow` and disallowed in `robots.txt`. Keep `vercel.json` and `_headers` in sync when adding any new external script, style, font, form endpoint, or image source; a broken CSP can silently block contact actions. Do not weaken `frame-ancestors 'none'` or `object-src 'none'` without a documented reason.
 
-Ensure HTTPS is on (Cloudflare provides it) and avoid mixed content.
+Ensure HTTPS remains on; HSTS is now sent. Avoid mixed content.
 
 ## Operating rules
 

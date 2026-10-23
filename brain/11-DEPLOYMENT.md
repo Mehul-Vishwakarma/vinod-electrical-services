@@ -5,41 +5,43 @@
 **A live deployment exists** (owner-confirmed 2026-10-23):
 
 - **URL:** `https://vinod-electrical-services.vercel.app/` (Vercel free subdomain).
-- **Live check `VERIFIED` 2026-10-23:** the URL returns HTTP `200` with the expected title and Hindi content. `config.js` is **not** served on that URL (HTTP 404), so the deployed build predates or excludes the local `config.js` — contact actions are hidden on the live site (honest state, D-006 behaviour).
-- **How it is deployed is not documented here** (no Git remote in this repo; Vercel supports Git import or CLI). Ask the owner which method is used so update instructions can be written.
-- The earlier assumption of Cloudflare Pages as the deployment target is outdated; see C-007 in [13-DECISIONS-LOG.md](./13-DECISIONS-LOG.md).
+- **Live check `VERIFIED` 2026-10-23:** the page, `config.js`, `robots.txt`, `sitemap.xml`, and `assets/og-image.png` all return HTTP `200`. `config.js` is served with all contact values empty, so contact actions are hidden live (honest state, D-006).
+- **Live release:** the previous release (`c811bd9`). The live title is `Vinod Electrical Services | Shahdol, Madhya Pradesh`, and the live page does **not** contain `#area`, hero direct actions, or deferred scripts. The newer working-tree upgrade is **not deployed**.
+- **Security headers `VERIFIED` live:** `vercel.json` headers are active, including CSP and HSTS ([09](./09-SECURITY-AND-PRIVACY.md)).
+- **Deployment trigger is not fully documented:** GitHub remote exists and pushes have previously produced a Vercel deployment, but the Vercel project's Git integration has not been inspected in the dashboard. Confirm before relying on push-to-deploy.
 
 Git state (`VERIFIED` 2026-10-23):
 
-- Local branch: `main`. Initial commit: `e807608` (`initial commit`).
-- **No Git remote is configured** (`git remote -v` is empty).
-- **`config.js` is untracked** (`?? config.js`). The committed starter does not include it.
+- Local branch: `main`; remote `origin` = `https://github.com/Mehul-Vishwakarma/vkv-electrical-services.git`.
+- Commits: `e807608` (initial), `c811bd9` (previous live release).
+- Working tree has uncommitted changes to `index.html`, `styles.css`, and `script.js` (the current upgrade). `config.js` is tracked and unchanged.
+- **Per owner instructions, do not commit, push, or deploy the current upgrade without explicit approval.** Pushing to `main` may deploy.
 
-## Prerequisites before the next deploy (unchanged, still open)
+`HOLD`: the latest owner instruction was **“Do not deploy.”** Treat the local upgrade as review-ready, not released.
+
+## Prerequisites before the next deploy (still open)
 
 1. Configure real contact values in `config.js` ([05-CONTACT-AND-LEADS.md](./05-CONTACT-AND-LEADS.md)).
-2. Add the real logo and photos, or intentionally keep the honest placeholders ([12-ASSETS-AND-PHOTOS.md](./12-ASSETS-AND-PHOTOS.md)).
-3. Track `config.js` in Git — without it, the deployed site has no contact actions.
-4. Run the applicable checks in [10-TESTING-CHECKLIST.md](./10-TESTING-CHECKLIST.md) locally.
-5. Decide whether the GitHub repository will be public or private. Both work; private avoids exposing the source and contact config, but the published site is still public.
+2. Add the real logo, or intentionally keep the inline monogram ([12-ASSETS-AND-PHOTOS.md](./12-ASSETS-AND-PHOTOS.md)).
+3. Confirm the `#area` landmark may be published, or adjust the copy before release ([07](./07-SEO-AND-LOCAL.md)).
+4. Get explicit owner approval to commit/push/deploy the current upgrade.
+5. Run a real-phone and one complete WhatsApp enquiry test after configuration ([10](./10-TESTING-CHECKLIST.md)).
 
-## GitHub setup
+## GitHub repository — `DONE`
 
-`PROPOSED` sequence, not yet performed:
+The repository already exists at `https://github.com/Mehul-Vishwakarma/vkv-electrical-services.git`, branch `main`, with `origin` configured. Future release sequence (only with owner approval):
 
 ```powershell
-git add config.js
-git add .
-git commit -m "Configure contact details and prepare launch"
-git branch -M main
-git remote add origin https://github.com/<account>/<repo>.git
-git push -u origin main
+git status
+git diff
+git add index.html styles.css script.js config.js
+git commit -m "Describe the change"
+git push origin main
 ```
 
-- Replace `<account>/<repo>` with the real repository.
 - Review `git status` and `git diff --staged` before committing.
 - Never commit secrets. `config.js` should contain only public business contact details.
-- Create the remote repository first, empty (no auto-generated README) to avoid a merge.
+- `git push` may trigger a live Vercel deployment; confirm the deploy method and get approval first.
 - Protect the account with 2FA.
 
 ## Cloudflare Pages setup
@@ -63,16 +65,17 @@ If the dashboard requires a different output setting for a root-level static sit
 
 `CONFIRMED` for first release:
 
-- The canonical URL is `https://vinod-electrical-services.vercel.app/` (owner-confirmed 2026-10-23). Canonical, `og:url`, `og:image`, `robots.txt`, and `sitemap.xml` all point there ([07](./07-SEO-AND-LOCAL.md)).
-- The site is live but **contact details are not in the deployment** (`config.js` not served). Before actively submitting the site to search engines (Google Search Console, Bing), fix `config.js` tracking and deploy — an indexed site with hidden contact actions wastes the first impression.
-- A custom domain is optional and `PENDING`; if added, update the five URL references and keep exactly one canonical host.
+- The canonical URL is `https://vinod-electrical-services.vercel.app/` (owner-confirmed 2026-10-23). Canonical, `og:url`, `og:image`, Twitter image, `robots.txt`, and `sitemap.xml` all point there ([07](./07-SEO-AND-LOCAL.md)).
+- The site is live and `config.js` is served, but it is still empty; contact actions stay hidden until numbers are supplied. Do not actively submit to search engines until the live contact flow is tested.
+- A custom domain is optional and `PENDING`; if added, update all URL references together and keep exactly one canonical host.
 
 ## Updates
 
-- How the existing Vercel deployment is refreshed is not yet documented here (no Git remote, no Vercel config in the repo). Confirm the owner's method, then write the update flow in this list.
-- Static assets may be cached; hard-refresh or check the new deployment if a change does not appear.
+- The repository is connected to `origin`; the earlier `c811bd9` push produced the live release, which strongly suggests Git-triggered Vercel deploys. Confirm in the Vercel dashboard before writing the update flow as fact.
+- Static assets may be cached; hard-refresh or check the new deployment if a change does not appear. A stale CSS cache caused a false mobile-menu failure during testing.
 - Update `brain/14-TASKS-AND-PROGRESS.md` when a meaningful release is verified.
 - If changing contact details, re-test the live contact actions, not just local files.
+- Deploy only with explicit owner approval; the current instruction is a deployment hold.
 
 ## Rollback
 
@@ -83,10 +86,9 @@ If the dashboard requires a different output setting for a root-level static sit
 ## Unresolved deployment steps
 
 - [ ] Configure and test contact values.
-- [ ] Track `config.js` in Git and redeploy so the live site has working contact actions.
+- [ ] Get explicit approval to commit/push the current local upgrade (no deploy without approval).
 - [ ] Confirm with the owner how the Vercel deployment is produced (Git import or CLI) and document the update flow.
-- [ ] Add the new SEO files (`canonical`, `og:url`, `og:image`, `robots.txt`, `sitemap.xml`) to the next deployment — they are `VERIFIED` in the repo on 2026-10-23, not yet live.
-- [ ] Run the full live test pass (mobile, desktop, language toggle, contact links, one complete WhatsApp enquiry).
+- [ ] After the next deploy, run the full live pass (mobile, desktop, language toggle, `#area`, contact links, one complete WhatsApp enquiry).
 - [ ] Choose and connect a custom domain (optional).
 
 ## Related

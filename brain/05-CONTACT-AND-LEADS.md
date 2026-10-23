@@ -4,7 +4,7 @@ Implementation: `config.js` (values) and `script.js` (behaviour). Do not hard-co
 
 ## Current configuration status
 
-`VERIFIED` by repository inspection on 2026-10-23: all contact values in `config.js` are empty strings. `config.js` is now tracked in Git with this release so deployments include the safe empty configuration instead of returning 404.
+`VERIFIED` by repository inspection and a live check on 2026-10-23: all contact values in `config.js` are empty strings. `config.js` is tracked in Git, and the live URL now returns it with HTTP `200`, so deployments include the safe empty configuration. Contact actions remain hidden because the values are still blank.
 
 | Key | Purpose | Current value |
 |---|---|---|
@@ -33,11 +33,14 @@ Relevant helpers: `whatsappHref()` and `telHref()` in `script.js` (around lines 
 
 ## Direct-contact paths
 
-1. **Electrician card** — Call and WhatsApp buttons, shown only when the respective value is valid.
-2. **Coordinator card** — Call and WhatsApp buttons, shown only when the respective value is valid.
-3. **Mobile bottom bar** — visible on screens ≤700px when any valid number exists. It prefers the **coordinator** number, then falls back to the electrician. This priority is `IMPLEMENTED`; confirm with the owner whether the bar should prioritise the electrician instead.
-4. **Email** — shown only when `businessEmail` matches a basic email pattern; opens a `mailto:` link.
-5. **Instagram** — shown only when `instagramUrl` starts with an HTTPS Instagram URL.
+1. **Hero direct actions** — `#heroDirect` appears below the hero CTAs only when the electrician has a valid call or WhatsApp value. It links to the electrician, not the coordinator, and is above the fold.
+2. **Electrician card** — Call and WhatsApp buttons, shown only when the respective value is valid.
+3. **Coordinator card** — Call and WhatsApp buttons, shown only when the respective value is valid.
+4. **Mobile bottom bar** — visible on screens ≤700px when any valid number exists. It prefers the **coordinator** number, then falls back to the electrician. This priority is `IMPLEMENTED`; confirm with the owner whether the bar should prioritise the electrician instead.
+5. **Email** — shown only when `businessEmail` matches a basic email pattern; opens a `mailto:` link.
+6. **Instagram** — shown only when `instagramUrl` starts with an HTTPS Instagram URL.
+
+All generated WhatsApp links use `rel="noopener noreferrer"`. The hero direct group and the bar are independently hidden when their numbers are missing.
 
 ## Enquiry form
 
@@ -45,11 +48,11 @@ Relevant helpers: `whatsappHref()` and `telHref()` in `script.js` (around lines 
 
 | Field | Name | Required | Validation |
 |---|---|---|---|
-| Name | `customer_name` | Yes | Non-empty after trimming |
-| Phone | `phone` | Yes | Digits only; `91` + 10 digits starting 6–9, or a bare 10-digit Indian mobile |
-| Area / locality | `locality` | Yes | Non-empty |
-| Service | `service` | Yes | One option from the select (all 12 confirmed services represented) |
-| Details | `job_details` | No | Free text, no length limit in code |
+| Name | `customer_name` | Yes | Non-empty after trimming; `maxlength="60"` |
+| Phone | `phone` | Yes | Digits only; `91` + 10 digits starting 6–9, or a bare 10-digit Indian mobile; `maxlength="16"` |
+| Area / locality | `locality` | Yes | Non-empty; `maxlength="100"` |
+| Service | `service` | Yes | One option from the select (all confirmed service groups represented) |
+| Details | `job_details` | No | Free text; `maxlength="600"` |
 | Preferred contact | `preferred_contact` | Yes | "Call" or "WhatsApp" |
 
 Validation is client-side only. Messages appear inline, the first invalid field is focused, and `aria-invalid` is set. There is no server-side validation because there is no server. See `script.js` lines ~224–306.
@@ -81,9 +84,9 @@ Known minor issue: if a visitor submits the form via Enter while the email butto
 - No enquiry is saved anywhere. Refreshing or closing WhatsApp loses it.
 - No booking is created; no slot is reserved.
 - No automatic reply, email confirmation, or delivery receipt.
-- A browser pop-up blocker may block `window.open`; the prepared-message fallback link remains visible so the visitor can retry. Real-phone testing is still `PENDING`.
+- A browser pop-up blocker may block `window.open`; the prepared-message fallback link remains visible so the visitor can retry. Headless tests confirm the fallback appears; real-phone testing is still `PENDING`.
 - The form targets only the coordinator's WhatsApp. If the owner wants electrician-routing options, that is a new product decision.
-- `config.js` is tracked in Git with this release, but all values remain empty. Contact actions stay honestly hidden until the owner supplies verified numbers.
+- `config.js` is tracked and live with all values empty. Contact actions stay honestly hidden until the owner supplies verified numbers.
 - No analytics or lead tracking exists; do not report conversion numbers.
 
 ## Privacy

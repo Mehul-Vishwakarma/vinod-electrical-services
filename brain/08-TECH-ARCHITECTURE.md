@@ -16,27 +16,32 @@ All technical statements below were checked against the repository on 2026-10-23
 vkv-electrical services/
 ├── index.html              # Single page, all markup and bilingual copy
 ├── styles.css              # All styling, responsive rules, brand tokens
-├── script.js               # Config wiring, language toggle, nav, form, WhatsApp
+├── script.js               # Config wiring, language toggle, nav, form, WhatsApp, reveals
 ├── config.js               # Public runtime contact configuration
+├── vercel.json             # Vercel security headers and internal-doc noindex
+├── _headers                # Portable static-host security headers
+├── robots.txt              # Crawl rules and sitemap URL
+├── sitemap.xml             # Single-page sitemap
 ├── README.md               # Short project overview
 ├── README-HI-EN.md         # Original bilingual setup/launch guide
 ├── AGENTS.md               # Instructions for coding agents
 ├── brain/                  # This knowledge base
 └── assets/
+    ├── og-image.png        # 1200×630 social preview card
     └── projects/
-        └── README.txt      # Photo instructions; no images present yet
+        └── README.txt      # Photo instructions; no project photos present yet
 ```
 
-`assets/logo.png` is expected by the code but **does not exist** yet ([12-ASSETS-AND-PHOTOS.md](./12-ASSETS-AND-PHOTOS.md)).
+`assets/logo.png` is expected by the code but **does not exist** yet; the inline monogram remains. `assets/projects/hero-project.jpg` is no longer referenced by the current design ([12-ASSETS-AND-PHOTOS.md](./12-ASSETS-AND-PHOTOS.md)).
 
 ## Load order
 
-1. `styles.css` in `<head>`.
+1. Google Fonts preconnect + stylesheet, then `styles.css` in `<head>`.
 2. Body markup.
-3. `config.js` — defines `window.VKV_CONFIG`.
-4. `script.js` — reads the config and wires the page.
+3. `config.js` — defines `window.VKV_CONFIG`; deferred at the end of `<body>`.
+4. `script.js` — reads the config and wires the page; deferred after `config.js`, so execution order is preserved.
 
-`script.js` uses `window.VKV_CONFIG || {}`, so a missing or broken config does not crash the page; contact actions simply stay hidden.
+`script.js` uses `window.VKV_CONFIG || {}`, so a missing or broken config does not crash the page; contact actions simply stay hidden. Deferring avoids blocking HTML parsing.
 
 ## Configuration contract
 
@@ -65,29 +70,31 @@ Rules:
 
 ## JavaScript behaviour (`script.js`)
 
-An IIFE with `"use strict"`, roughly 420 lines:
+An IIFE with `"use strict"`, about 480 lines:
 
 1. **Translation dictionary** `T.hi` / `T.en` for dynamic strings (errors, notices, labels).
-2. **Number normalisation** — `whatsappHref()` and `telHref()` validate and build links (lines ~90–101).
-3. **Contact wiring** — `setLink()` shows/hides buttons; rows hide when neither action is valid (lines ~105–138).
-4. **Optional methods** — email and Instagram are shown only for valid patterns.
-5. **Service area** — replaces every `[data-service-area]` and mirrors the value into `data-hi`/`data-en` so the language pass does not overwrite it.
-6. **Mobile bar** — prefers coordinator number, then electrician.
-7. **Mobile navigation** — toggle, close on link click, `Escape`, `aria-expanded`.
-8. **Logo probe** — loads `assets/logo.png`; on success replaces `.brand-mark` contents and the favicon.
-9. **Form validation** — required fields, Indian mobile pattern, inline errors, focus management.
-10. **WhatsApp message** — builds a localized multi-line message and opens `wa.me` with encoded text.
-11. **Optional email** — native POST to FormSubmit when configured.
-12. **Language toggle** — swaps `[data-hi][data-en]` via `innerHTML`, updates `<html lang>`, ARIA labels, and notices.
-13. **Footer year** — current year at runtime.
+2. **Number normalisation** — `whatsappHref()` and `telHref()` validate and build links.
+3. **Contact wiring** — `setLink()` shows/hides buttons; rows and groups hide when neither action is valid. Generated WhatsApp links get `rel="noopener noreferrer"`.
+4. **Hero direct actions** — `#heroCall` / `#heroWhatsApp` use the electrician numbers; `#heroDirect` stays hidden unless at least one is valid.
+5. **Optional methods** — email and Instagram are shown only for valid patterns.
+6. **Service area** — replaces every `[data-service-area]` and mirrors the value into `data-hi`/`data-en` so the language pass does not overwrite it.
+7. **Mobile bar** — prefers coordinator number, then electrician.
+8. **Mobile navigation** — toggle, close on link click, `Escape`, outside click, resize above 900px, `aria-expanded`.
+9. **Logo probe** — loads `assets/logo.png`; on success replaces `.brand-mark` contents and the favicon.
+10. **Form validation** — required fields, Indian mobile pattern, inline errors, focus management.
+11. **WhatsApp message** — builds a localized multi-line message and opens `wa.me` with encoded text.
+12. **Optional email** — native POST to FormSubmit when configured.
+13. **Language toggle** — swaps `[data-hi][data-en]` via `innerHTML`, updates `<html lang>`, ARIA labels, and notices.
+14. **Progressive reveals** — `IntersectionObserver` on `[data-reveal]`; only below-fold sections are hidden first, reduced motion is skipped, and a 5-second fallback reveals everything.
+15. **Footer year** — current year at runtime.
 
 ## CSS architecture (`styles.css`)
 
 - CSS custom properties in `:root` for the palette, width, and tokens.
-- Mobile-first base with two main breakpoints: `max-width: 980px` and `max-width: 700px`, plus a `min-width: 701px` guard for the mobile nav/bar.
-- Google Fonts loaded via `@import` at the top: Manrope, DM Sans, Noto Sans Devanagari.
-- `prefers-reduced-motion` disables transitions and smooth scroll.
-- A "component additions" block at the end holds logo, hamburger, contact-person cards, form errors, and the fixed mobile bar.
+- Mobile-first base. The original `max-width: 980px` / `700px` rules remain, with an additive layer using `900px` (nav/menu), `700px` (single-column layouts), `420px`, and `380px` compact adjustments.
+- Google Fonts are loaded via preconnect + `<link>` in `index.html`, not CSS `@import`.
+- `prefers-reduced-motion` disables transitions, smooth scroll, and reveal animation; `@media print` simplifies the page.
+- A "component additions" block at the end holds the newer tokens, hero direct actions, service-card polish, area card, footer, contact readability, and progressive reveals.
 - `body.has-bar` adds bottom padding on mobile when the contact bar is visible.
 
 ## Local development
@@ -105,15 +112,15 @@ Before changing contact behaviour, set test values in `config.js`, run the serve
 
 ## Implementation notes and known technical issues
 
-- **`config.js` is untracked in Git** as of 2026-10-23. A deployment from the current repository would omit it. Add it before deploying.
-- **Missing assets cause 404s:** `assets/logo.png`, `assets/projects/hero-project.jpg`, and `project-01..03.jpg` are absent. The UI degrades gracefully, but the network panel will show failed requests.
+- **`config.js` is tracked and served live** (HTTP `200`, all values empty). Keep it tracked so contact configuration ships.
+- **Missing assets cause 404s:** `assets/logo.png` and `assets/projects/project-01..03.jpg` are absent. The UI degrades gracefully (inline monogram, placeholder panels), but the network panel will show failed requests.
 - **The optional email path is untested** and shares the WhatsApp setup notice on an invalid submit; see [05-CONTACT-AND-LEADS.md](./05-CONTACT-AND-LEADS.md).
 - **`innerHTML` is used for language switching.** Safe today because only static `data-*` copy is injected. Never put user input or remote content into those attributes.
-- **No cache busting/versioning.** Static hosts may cache `styles.css`/`script.js`; use a hard refresh or invalidate the deployment after changes.
-- **No CSP or security headers in-repo.** Static hosts can add headers; see [09-SECURITY-AND-PRIVACY.md](./09-SECURITY-AND-PRIVACY.md).
+- **No cache busting/versioning.** Static hosts may cache `styles.css`/`script.js`; use a hard refresh or invalidate the deployment after changes. A stale CSS cache caused a false mobile-menu failure during headless testing; disabling cache confirmed the rule was correct.
+- **Security headers and CSP are in `vercel.json` and `_headers`** and were `VERIFIED` live on 2026-10-23; see [09-SECURITY-AND-PRIVACY.md](./09-SECURITY-AND-PRIVACY.md).
 - **No service worker/PWA, no offline support.**
-- **No fallback for disabled JavaScript.** The page still displays Hindi content; contact wiring and language toggle require JS.
-- **No dedicated tests or lint config.** `node --check script.js` and `node --check config.js` can catch syntax errors.
+- **JavaScript is required for mobile navigation and contact actions.** Without JS the page still displays Hindi content and desktop anchors work, but the hamburger, language toggle, config-gated actions, and form do nothing. Reveals are not applied without JS, so content stays visible.
+- **No dedicated tests or lint config.** `node --check script.js` and `node --check config.js` catch syntax errors; use the temporary static verifier for anchors/bilingual/local references.
 
 ## Change impact map
 

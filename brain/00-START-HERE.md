@@ -8,7 +8,7 @@ Last reviewed: 2026-10-23
 
 A one-page, static, Hindi-first lead-generation website for **Vinod Electrical Services**, the electrical business of **Vinod Kumar Vishwakarma** in **Shahdol, Madhya Pradesh, India**. English is available through an in-page toggle. The site has no backend, database, or e-commerce. Its job is to help a visitor call, WhatsApp, or send an enquiry.
 
-Current reality: the page is implemented in this repository, and a live Vercel deployment exists (`https://vinod-electrical-services.vercel.app/`, owner-confirmed 2026-10-23) — but **contact details remain unconfigured** in both the repo `config.js` and the deployed build, the logo file and real photos are still missing, and the SEO metadata additions of 2026-10-23 are not yet in the live deploy. Do not describe the site as launch-complete or end-to-end verified.
+Current reality: the page is implemented in this repository, and a live Vercel deployment exists (`https://vinod-electrical-services.vercel.app/`, owner-confirmed 2026-10-23). The current local upgrade (service-area section, hero direct actions, six-link navigation, responsive/motion polish, updated metadata) is implemented and tested at code level but **uncommitted and not deployed**; the owner said “Do not deploy.” **Contact details remain empty** in `config.js`, the logo file and real project photos are still missing, and the published landmark is unverified. Do not describe the site as launch-complete or end-to-end verified.
 
 ## Source-of-truth order
 
@@ -49,7 +49,7 @@ Never turn an assumption into a fact. Never invent phone numbers, addresses, pri
 | Files, config, how to run, code notes | [08-TECH-ARCHITECTURE.md](./08-TECH-ARCHITECTURE.md) |
 | Privacy, public repo, secrets | [09-SECURITY-AND-PRIVACY.md](./09-SECURITY-AND-PRIVACY.md) |
 | What to test before launch | [10-TESTING-CHECKLIST.md](./10-TESTING-CHECKLIST.md) |
-| GitHub, Cloudflare Pages, go-live | [11-DEPLOYMENT.md](./11-DEPLOYMENT.md) |
+| GitHub, Vercel (or alternative static host), go-live | [11-DEPLOYMENT.md](./11-DEPLOYMENT.md) |
 | Logo, favicon, photos, alt text | [12-ASSETS-AND-PHOTOS.md](./12-ASSETS-AND-PHOTOS.md) |
 | Why a decision was made | [13-DECISIONS-LOG.md](./13-DECISIONS-LOG.md) |
 | What is done, blocked, next | [14-TASKS-AND-PROGRESS.md](./14-TASKS-AND-PROGRESS.md) |

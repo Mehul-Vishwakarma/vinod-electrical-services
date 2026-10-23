@@ -39,13 +39,13 @@ No conversion may depend on a feature that does not exist (booking, payment, aut
 
 - `config.js` is public. It may hold business contact details, never secrets.
 - A website cannot send WhatsApp messages by itself; the visitor must press Send.
-- The current repository has no domain or deployment configuration, and no live URL is recorded.
+- The site is live on Vercel at `https://vinod-electrical-services.vercel.app/`; deployment details are in [11-DEPLOYMENT.md](./11-DEPLOYMENT.md).
 - Owner-supplied content and assets are prerequisites for launch.
 - Google Fonts are loaded from a third party; this is an external dependency and a privacy consideration ([09-SECURITY-AND-PRIVACY.md](./09-SECURITY-AND-PRIVACY.md)).
 
 ## In scope
 
-- Single-page marketing site with hero, services, project gallery, process, contact, and footer.
+- Single-page marketing site with hero, services, project gallery, process, service area, FAQ, contact, and footer.
 - Bilingual copy using `data-hi` / `data-en` attributes.
 - Contact-person cards for electrician and coordinator.
 - Client-side validation for the enquiry form.
