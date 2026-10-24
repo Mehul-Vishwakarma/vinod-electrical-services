@@ -47,6 +47,8 @@ export interface EnquiryFormValues {
   service: string;
   details: string;
   contact: string;
+  preferredDate?: string;
+  preferredTime?: string;
 }
 
 export function buildWhatsAppMessage(v: EnquiryFormValues, language: 'en' | 'hi'): string {
@@ -56,6 +58,8 @@ export function buildWhatsAppMessage(v: EnquiryFormValues, language: 'en' | 'hi'
   const cleanLocality = sanitizeSingleLine(v.locality, 100);
   const cleanService = sanitizeSingleLine(v.service, 80);
   const cleanDetails = sanitizeMultiLine(v.details, 600);
+  const cleanDate = sanitizeSingleLine(v.preferredDate, 40);
+  const cleanTime = sanitizeSingleLine(v.preferredTime, 40);
 
   const labels = hi
     ? {
@@ -66,6 +70,7 @@ export function buildWhatsAppMessage(v: EnquiryFormValues, language: 'en' | 'hi'
         property: 'प्रॉपर्टी का प्रकार',
         service: 'काम का प्रकार',
         details: 'विवरण',
+        dateTime: 'पसंदीदा समय/तारीख',
         contact: 'संपर्क का माध्यम',
         propertyValues: { home: 'घर', shop: 'दुकान', project: 'प्रोजेक्ट' } as Record<string, string>,
         contactCall: 'कॉल'
@@ -78,6 +83,7 @@ export function buildWhatsAppMessage(v: EnquiryFormValues, language: 'en' | 'hi'
         property: 'Property type',
         service: 'Service required',
         details: 'Details',
+        dateTime: 'Preferred Date/Time',
         contact: 'Preferred contact method',
         propertyValues: { home: 'Home', shop: 'Shop', project: 'Project' } as Record<string, string>,
         contactCall: 'Call'
@@ -105,6 +111,9 @@ export function buildWhatsAppMessage(v: EnquiryFormValues, language: 'en' | 'hi'
   }
 
   lines.push(`${labels.service}: ${cleanService}`);
+  if (cleanDate || cleanTime) {
+    lines.push(`${labels.dateTime}: ${cleanDate ? cleanDate : ''} ${cleanTime ? '(' + cleanTime + ')' : ''}`);
+  }
   if (cleanDetails) lines.push(`${labels.details}: ${cleanDetails}`);
   lines.push(`${labels.contact}: ${contactLabel}`);
 

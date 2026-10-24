@@ -643,12 +643,13 @@ html[data-theme="dark"] .faq-item[open] summary {
 }
 html[data-theme="dark"] .button-outline {
   border-color: var(--line-strong);
-  background: var(--white);
-  color: var(--ink);
+  background: var(--paper-2);
+  color: #ffffff;
 }
 html[data-theme="dark"] .button-outline:hover {
   border-color: var(--yellow);
   color: var(--yellow);
+  background: rgba(244, 189, 50, 0.12);
 }
 html[data-theme="dark"] .contact-bar .bar-call {
   background: #0a1827;

@@ -22,14 +22,11 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       if (typeof window !== 'undefined') {
         const stored = window.localStorage.getItem(THEME_KEY);
         if (stored === 'light' || stored === 'dark') return stored;
-        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-          return 'dark';
-        }
       }
     } catch {
       // storage unavailable
     }
-    return 'light';
+    return 'light'; // Default to light mode explicitly
   });
 
   const applyTheme = (nextTheme: Theme) => {
@@ -67,24 +64,6 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   useEffect(() => {
     applyTheme(theme);
-
-    // Listen for system theme changes if user has not explicitly locked a choice
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-    const handleChange = (e: MediaQueryListEvent) => {
-      try {
-        const hasExplicitStored = window.localStorage.getItem(THEME_KEY);
-        if (!hasExplicitStored) {
-          setTheme(e.matches ? 'dark' : 'light');
-        }
-      } catch {
-        // ignore
-      }
-    };
-
-    if (mediaQuery.addEventListener) {
-      mediaQuery.addEventListener('change', handleChange);
-      return () => mediaQuery.removeEventListener('change', handleChange);
-    }
   }, [theme]);
 
   return (

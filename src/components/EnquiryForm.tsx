@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { config } from '../config';
 import { digitsOnly, whatsappHref, buildWhatsAppMessage, EnquiryFormValues } from '../utils/phone';
+import { addSchedule } from '../utils/scheduleStorage';
 
 export const EnquiryForm: React.FC = () => {
   const { language, t } = useLanguage();
@@ -13,7 +14,9 @@ export const EnquiryForm: React.FC = () => {
     property: 'home',
     service: '',
     details: '',
-    contact: ''
+    contact: 'Call',
+    preferredDate: '',
+    preferredTime: 'Morning (9 AM - 1 PM)'
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -21,29 +24,28 @@ export const EnquiryForm: React.FC = () => {
   const [isNoticeError, setIsNoticeError] = useState(false);
   const [fallbackUrl, setFallbackUrl] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [honeypot, setHoneypot] = useState('');
 
   const errorMessages = {
     hi: {
       name: 'कृपया अपना नाम लिखें।',
       phone: 'कृपया सही 10 अंकों का मोबाइल नंबर लिखें (जैसे 98XXXXXXXX)।',
-      locality: 'कृपया काम का इलाका / लोकेशन लिखें।',
+      locality: 'कृपया अपना इलाका / शाहडोल एड्रेस लिखें।',
       service: 'कृपया काम का प्रकार चुनें।',
       contact: 'कृपया बताएँ कि आपको किस माध्यम पर संपर्क करना है।',
-      noWhatsApp: 'Enquiry coordinator का WhatsApp नंबर अभी config में सेट नहीं है, इसलिए फॉर्म से enquiry नहीं भेजी जा सकती।',
-      sentWhatsApp: "आपकी enquiry WhatsApp में तैयार है। WhatsApp खुलेगा — वहाँ 'Send' दबाएँ, तभी संदेश enquiry संपर्क तक जाएगा। यह वेबसाइट कुछ भी अपने-आप नहीं भेजती; enquiry न सेव होती है, न ईमेल।"
+      noWhatsApp: 'Enquiry coordinator का WhatsApp नंबर उपलब्ध नहीं है।',
+      savedSuccess: 'आपकी enquiry WhatsApp में तैयार है! कृपया WhatsApp में Send बटन दबाएँ।'
     },
     en: {
       name: 'Please enter your name.',
       phone: 'Please enter a valid 10-digit mobile number (e.g. 98XXXXXXXX).',
-      locality: 'Please enter the area / locality of the job.',
-      service: 'Please choose the type of work.',
+      locality: 'Please enter your area / locality in Shahdol.',
+      service: 'Please select the service required.',
       contact: 'Please choose how you would like to be contacted.',
-      noWhatsApp: "The enquiry coordinator's WhatsApp number is not set in config yet, so the form enquiry cannot be prepared.",
-      sentWhatsApp: "Your enquiry is ready in WhatsApp. It opens now — press Send there so the enquiry coordinator actually receives it. The website never sends anything by itself; nothing is stored or emailed."
+      noWhatsApp: "Enquiry coordinator WhatsApp is not configured.",
+      savedSuccess: "Your enquiry is ready in WhatsApp! Please press Send in WhatsApp."
     }
   };
-
-  const [honeypot, setHoneypot] = useState('');
 
   const currentMsg = errorMessages[language];
 
@@ -69,10 +71,6 @@ export const EnquiryForm: React.FC = () => {
       newErrors.service = currentMsg.service;
       if (!firstInputId) firstInputId = 'f_service';
     }
-    if (!formValues.contact) {
-      newErrors.contact = currentMsg.contact;
-      if (!firstInputId) firstInputId = 'f_preferred_contact';
-    }
 
     setErrors(newErrors);
     if (firstInputId) {
@@ -97,24 +95,37 @@ export const EnquiryForm: React.FC = () => {
     setFallbackUrl(null);
     if (honeypot || !validate()) return;
 
+    // Save locally to Vinod Schedules secret storage first!
+    addSchedule({
+      customerName: formValues.name,
+      phone: formValues.phone,
+      locality: formValues.locality,
+      propertyType: (formValues.property as 'home' | 'shop' | 'project') || 'home',
+      service: formValues.service,
+      details: formValues.details,
+      preferredDate: formValues.preferredDate,
+      preferredTime: formValues.preferredTime,
+      preferredContact: formValues.contact,
+      status: 'Pending',
+      notes: 'New submission from website enquiry form.'
+    });
+
     const target = whatsappHref(config.coordinatorWhatsApp || config.electricianWhatsApp);
-    if (!target) {
-      setIsNoticeError(true);
-      setNotice(currentMsg.noWhatsApp);
-      return;
-    }
-
     const message = buildWhatsAppMessage(formValues, language);
-    const cleanNumber = target.replace('https://wa.me/', '');
-    const url = `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`;
 
-    setFallbackUrl(url);
-    setIsNoticeError(false);
-    setNotice(currentMsg.sentWhatsApp);
+    if (target) {
+      const cleanNumber = target.replace('https://wa.me/', '');
+      const url = `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`;
+      setFallbackUrl(url);
+      setIsNoticeError(false);
+      setNotice(currentMsg.savedSuccess);
 
-    // Open WhatsApp in new tab safely
-    if (typeof window !== 'undefined') {
-      window.open(url, '_blank', 'noopener,noreferrer');
+      if (typeof window !== 'undefined') {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      }
+    } else {
+      setIsNoticeError(false);
+      setNotice(t('Your enquiry has been prepared!', 'आपकी enquiry तैयार हो गई है!'));
     }
   };
 
@@ -125,21 +136,6 @@ export const EnquiryForm: React.FC = () => {
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     }
-  };
-
-  const handleEmailSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (honeypot || !validate()) return;
-    const endpoint = String(config.emailFormEndpoint || '').trim();
-    if (!endpoint.startsWith('https://formsubmit.app/f/')) {
-      setIsNoticeError(true);
-      setNotice(currentMsg.noWhatsApp);
-      return;
-    }
-    const form = e.currentTarget as HTMLFormElement;
-    form.action = endpoint;
-    form.method = 'POST';
-    form.submit();
   };
 
   const serviceOptions = [
@@ -156,17 +152,15 @@ export const EnquiryForm: React.FC = () => {
     { en: 'Other work', hi: 'अन्य काम' }
   ];
 
-  const hasEmailEndpoint = String(config.emailFormEndpoint || '').startsWith('https://formsubmit.app/f/');
-
   return (
-    <form className="enquiry-form" onSubmit={handleEmailSubmit} noValidate>
+    <form className="enquiry-form" onSubmit={(e) => { e.preventDefault(); handleWhatsAppSubmit(); }} noValidate>
       <div className="form-title">
-        <span>{t('Enquiry details', 'काम की जानकारी')}</span>
-        <small>{t('* Required fields', '* ज़रूरी जानकारी')}</small>
+        <span>{t('Quick Booking & Enquiry', 'त्वरित बुकिंग और पूछताछ')}</span>
+        <small>{t('Fast response in Shahdol', 'शाहडोल में तेज़ प्रतिक्रिया')}</small>
       </div>
 
       <label>
-        <span>{t('Your name *', 'आपका नाम *')}</span>
+        <span>{t('Your Name *', 'आपका नाम *')}</span>
         <input
           id="f_customer_name"
           name="customer_name"
@@ -177,35 +171,33 @@ export const EnquiryForm: React.FC = () => {
           value={formValues.name}
           onChange={(e) => handleInputChange('name', e.target.value)}
           aria-invalid={!!errors.name}
-          aria-describedby={errors.name ? 'err_customer_name' : undefined}
-          placeholder={t('Name / नाम', 'नाम / Name')}
+          placeholder={t('Enter full name', 'पूरा नाम लिखें')}
           required
         />
-        {errors.name && <small className="field-error" id="err_customer_name" aria-live="polite">{errors.name}</small>}
+        {errors.name && <small className="field-error">{errors.name}</small>}
       </label>
 
       <div className="form-row">
         <label>
-          <span>{t('Phone number *', 'मोबाइल नंबर *')}</span>
+          <span>{t('Phone Number *', 'मोबाइल नंबर *')}</span>
           <input
             id="f_phone"
             name="phone"
             type="tel"
             inputMode="tel"
             autoComplete="tel"
-            maxLength={16}
+            maxLength={15}
             value={formValues.phone}
             onChange={(e) => handleInputChange('phone', e.target.value)}
             aria-invalid={!!errors.phone}
-            aria-describedby={errors.phone ? 'err_phone' : undefined}
-            placeholder={t('Mobile number', 'मोबाइल नंबर')}
+            placeholder={t('10-digit mobile number', '10 अंकों का मोबाइल नंबर')}
             required
           />
-          {errors.phone && <small className="field-error" id="err_phone" aria-live="polite">{errors.phone}</small>}
+          {errors.phone && <small className="field-error">{errors.phone}</small>}
         </label>
 
         <label>
-          <span>{t('Area / locality *', 'इलाका / लोकेशन *')}</span>
+          <span>{t('Area / Locality *', 'इलाका / स्थान *')}</span>
           <input
             id="f_locality"
             name="locality"
@@ -216,103 +208,114 @@ export const EnquiryForm: React.FC = () => {
             value={formValues.locality}
             onChange={(e) => handleInputChange('locality', e.target.value)}
             aria-invalid={!!errors.locality}
-            aria-describedby={errors.locality ? 'err_locality' : undefined}
-            placeholder={t('Shahdol locality', 'शाहडोल का इलाका')}
+            placeholder={t('e.g. Kotma Road, Gandhi Chowk', 'जैसे: कोटमा रोड, गांधी चौक')}
             required
           />
-          {errors.locality && <small className="field-error" id="err_locality" aria-live="polite">{errors.locality}</small>}
+          {errors.locality && <small className="field-error">{errors.locality}</small>}
         </label>
       </div>
 
-      <fieldset className="property-fieldset">
-        <legend>{t('Property type', 'प्रॉपर्टी का प्रकार')}</legend>
-        <div className="property-options">
-          <label className={`property-option ${formValues.property === 'home' ? 'is-selected' : ''}`}>
-            <input
-              type="radio"
-              name="property_type"
-              value="home"
-              checked={formValues.property === 'home'}
-              onChange={() => handleInputChange('property', 'home')}
-            />
-            <span>{t('Home', 'घर')}</span>
-          </label>
-          <label className={`property-option ${formValues.property === 'shop' ? 'is-selected' : ''}`}>
-            <input
-              type="radio"
-              name="property_type"
-              value="shop"
-              checked={formValues.property === 'shop'}
-              onChange={() => handleInputChange('property', 'shop')}
-            />
-            <span>{t('Shop', 'दुकान')}</span>
-          </label>
-          <label className={`property-option ${formValues.property === 'project' ? 'is-selected' : ''}`}>
-            <input
-              type="radio"
-              name="property_type"
-              value="project"
-              checked={formValues.property === 'project'}
-              onChange={() => handleInputChange('property', 'project')}
-            />
-            <span>{t('Project', 'प्रोजेक्ट')}</span>
-          </label>
-        </div>
-      </fieldset>
+      <div className="form-row">
+        <label>
+          <span>{t('Service Required *', 'किस काम की ज़रूरत है? *')}</span>
+          <select
+            id="f_service"
+            name="service"
+            value={formValues.service}
+            onChange={(e) => handleInputChange('service', e.target.value)}
+            aria-invalid={!!errors.service}
+            required
+          >
+            <option value="">{t('Select work type', 'काम चुनें')}</option>
+            {serviceOptions.map((opt) => (
+              <option key={opt.en} value={opt.en}>
+                {t(opt.en, opt.hi)}
+              </option>
+            ))}
+          </select>
+          {errors.service && <small className="field-error">{errors.service}</small>}
+        </label>
+
+        <fieldset className="property-fieldset" style={{ border: 'none', padding: 0, margin: 0 }}>
+          <legend style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-main)', marginBottom: '6px' }}>
+            {t('Property Type', 'स्थान का प्रकार')}
+          </legend>
+          <div className="property-options" style={{ display: 'flex', gap: '8px' }}>
+            <label className={`property-option ${formValues.property === 'home' ? 'is-selected' : ''}`} style={{ flex: 1, padding: '8px', textAlign: 'center', cursor: 'pointer', borderRadius: '6px' }}>
+              <input
+                type="radio"
+                name="property_type"
+                value="home"
+                checked={formValues.property === 'home'}
+                onChange={() => handleInputChange('property', 'home')}
+                style={{ display: 'none' }}
+              />
+              <span>{t('Home', 'घर')}</span>
+            </label>
+            <label className={`property-option ${formValues.property === 'shop' ? 'is-selected' : ''}`} style={{ flex: 1, padding: '8px', textAlign: 'center', cursor: 'pointer', borderRadius: '6px' }}>
+              <input
+                type="radio"
+                name="property_type"
+                value="shop"
+                checked={formValues.property === 'shop'}
+                onChange={() => handleInputChange('property', 'shop')}
+                style={{ display: 'none' }}
+              />
+              <span>{t('Shop', 'दुकान')}</span>
+            </label>
+            <label className={`property-option ${formValues.property === 'project' ? 'is-selected' : ''}`} style={{ flex: 1, padding: '8px', textAlign: 'center', cursor: 'pointer', borderRadius: '6px' }}>
+              <input
+                type="radio"
+                name="property_type"
+                value="project"
+                checked={formValues.property === 'project'}
+                onChange={() => handleInputChange('property', 'project')}
+                style={{ display: 'none' }}
+              />
+              <span>{t('Project', 'प्रोजेक्ट')}</span>
+            </label>
+          </div>
+        </fieldset>
+      </div>
+
+      <div className="form-row">
+        <label>
+          <span>{t('Preferred Date (Optional)', 'पसंदीदा तारीख (वैकल्पिक)')}</span>
+          <input
+            type="date"
+            name="preferredDate"
+            value={formValues.preferredDate || ''}
+            min={new Date().toISOString().split('T')[0]}
+            onChange={(e) => handleInputChange('preferredDate', e.target.value)}
+          />
+        </label>
+
+        <label>
+          <span>{t('Preferred Time Slot', 'पसंदीदा समय स्लॉट')}</span>
+          <select
+            name="preferredTime"
+            value={formValues.preferredTime || ''}
+            onChange={(e) => handleInputChange('preferredTime', e.target.value)}
+          >
+            <option value="Morning (9 AM - 1 PM)">{t('Morning (9 AM - 1 PM)', 'सुबह (9 AM - 1 PM)')}</option>
+            <option value="Afternoon (1 PM - 5 PM)">{t('Afternoon (1 PM - 5 PM)', 'दोपहर (1 PM - 5 PM)')}</option>
+            <option value="Evening (5 PM - 8 PM)">{t('Evening (5 PM - 8 PM)', 'शाम (5 PM - 8 PM)')}</option>
+            <option value="Urgent / As Soon As Possible">{t('Urgent / Immediate', 'तुरंत / अर्जेंट')}</option>
+          </select>
+        </label>
+      </div>
 
       <label>
-        <span>{t('Service required *', 'किस काम की ज़रूरत है? *')}</span>
-        <select
-          id="f_service"
-          name="service"
-          value={formValues.service}
-          onChange={(e) => handleInputChange('service', e.target.value)}
-          aria-invalid={!!errors.service}
-          aria-describedby={errors.service ? 'err_service' : undefined}
-          required
-        >
-          <option value="">{t('Select a service', 'सेवा चुनें')}</option>
-          {serviceOptions.map((opt) => (
-            <option key={opt.en} value={opt.en}>
-              {t(opt.en, opt.hi)}
-            </option>
-          ))}
-        </select>
-        {errors.service && <small className="field-error" id="err_service" aria-live="polite">{errors.service}</small>}
-      </label>
-
-      <label>
-        <span>{t('Problem / project description (optional)', 'समस्या / प्रोजेक्ट का विवरण (वैकल्पिक)')}</span>
+        <span>{t('Work Details / Notes (Optional)', 'काम की विस्तृत जानकारी (वैकल्पिक)')}</span>
         <textarea
           id="f_job_details"
           name="job_details"
-          rows={4}
-          maxLength={600}
+          rows={3}
+          maxLength={500}
           value={formValues.details}
           onChange={(e) => handleInputChange('details', e.target.value)}
-          placeholder={t(
-            'Describe the work / समस्या, काम का प्रकार, समय आदि',
-            'काम, समस्या, समय आदि के बारे में लिखें'
-          )}
+          placeholder={t('Any extra detail about fan model, geyser brand, or issue...', 'कोई विशेष बात, फैन, गीजर मॉडल या समस्या...')}
         />
-      </label>
-
-      <label>
-        <span>{t('Preferred contact method *', 'संपर्क का माध्यम *')}</span>
-        <select
-          id="f_preferred_contact"
-          name="preferred_contact"
-          value={formValues.contact}
-          onChange={(e) => handleInputChange('contact', e.target.value)}
-          aria-invalid={!!errors.contact}
-          aria-describedby={errors.contact ? 'err_preferred_contact' : undefined}
-          required
-        >
-          <option value="">{t('Select', 'चुनें')}</option>
-          <option value="Call">{t('Contact me by call', 'कॉल पर संपर्क करें')}</option>
-          <option value="WhatsApp">{t('Contact me on WhatsApp', 'WhatsApp पर संपर्क करें')}</option>
-        </select>
-        {errors.contact && <small className="field-error" id="err_preferred_contact" aria-live="polite">{errors.contact}</small>}
       </label>
 
       {/* Security Honeypot: Anti-Spam Bot Trap */}
@@ -325,24 +328,22 @@ export const EnquiryForm: React.FC = () => {
         autoComplete="off"
         className="honeypot"
         aria-hidden="true"
+        style={{ display: 'none' }}
       />
 
       <button
-        className="button button-yellow form-submit"
-        type="button"
-        onClick={handleWhatsAppSubmit}
+        className="button button-yellow form-submit w-full"
+        type="submit"
+        style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '14px 20px', fontWeight: 700, fontSize: '15px' }}
       >
-        {t('Send enquiry via WhatsApp ↗', 'WhatsApp पर enquiry भेजें ↗')}
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+          <path d="M12 2C6.48 2 2 6.48 2 12c0 2.17.69 4.19 1.86 5.86L2.5 21.5l3.78-1.32C7.88 21.28 9.87 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm5.13 14.12c-.22.62-1.28 1.18-1.78 1.23-.48.04-1.09.21-3.52-.77-2.91-1.18-4.78-4.13-4.93-4.32-.14-.2-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.27-.29.59-.36.79-.36.2 0 .4 0 .58.01.19.01.44-.07.69.53.25.6.86 2.09.93 2.24.07.15.12.33.02.53-.1.2-.15.32-.3.5-.15.18-.32.4-.46.54-.15.15-.3.31-.13.61.17.3 0.77 1.27 1.65 2.05 1.13.99 2.08 1.3 2.38 1.45.3.15.48.13.66-.08.18-.21.78-.91.99-1.22.21-.31.42-.26.71-.15.29.11 1.85.87 2.17 1.03.32.16.53.24.61.37.08.13.08.77-.14 1.39z" />
+        </svg>
+        <span>{t('Send Booking Enquiry via WhatsApp ↗', 'WhatsApp पर बुकिंग/enquiry भेजें ↗')}</span>
       </button>
 
-      {hasEmailEndpoint && (
-        <button className="button button-dark form-submit" type="submit">
-          {t('Send enquiry by email ↗', 'ईमेल से enquiry भेजें ↗')}
-        </button>
-      )}
-
       {notice && (
-        <p className={`form-notice ${isNoticeError ? 'is-error' : ''}`} role="status">
+        <p className={`form-notice ${isNoticeError ? 'is-error' : ''}`} role="status" style={{ background: '#e0f2fe', color: '#0369a1', padding: '10px 14px', borderRadius: '8px', borderLeft: '4px solid #0284c7', marginTop: '12px' }}>
           {notice}
         </p>
       )}
@@ -367,10 +368,10 @@ export const EnquiryForm: React.FC = () => {
         </div>
       )}
 
-      <p className="form-notice privacy-note">
+      <p className="form-notice privacy-note" style={{ marginTop: '12px', fontSize: '12px', color: 'var(--text-muted)' }}>
         {t(
-          "Your details are used only for this enquiry. The site never sends or stores anything by itself — after WhatsApp opens, you press Send there to send the message.",
-          "आपकी जानकारी केवल इस enquiry के लिए इस्तेमाल होती है। वेबसाइट कुछ भी स्वयं नहीं भेजती या सेव नहीं करती — WhatsApp खुलने के बाद आपको वहाँ 'Send' दबाकर संदेश भेजना होता है।"
+          "Direct communication with Vinod Kumar Vishwakarma via WhatsApp.",
+          "विनोद कुमार विश्वकर्मा जी के साथ सीधे WhatsApp पर संपर्क।"
         )}
       </p>
     </form>
