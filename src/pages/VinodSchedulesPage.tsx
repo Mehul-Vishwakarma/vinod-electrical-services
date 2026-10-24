@@ -34,10 +34,45 @@ export const VinodSchedulesPage: React.FC = () => {
   const [confirmPinInput, setConfirmPinInput] = useState('');
   const [changePinMsg, setChangePinMsg] = useState<{ type: 'error' | 'success'; text: string } | null>(null);
 
+  // Auto Logout Timer State (60 seconds / 1 minute inactivity timeout)
+  const [timeLeft, setTimeLeft] = useState<number>(60);
+
   // Helper to get stored PIN (default 1616)
   const getStoredPin = (): string => {
     return localStorage.getItem('vkv_admin_pin') || '1616';
   };
+
+  const handleLock = () => {
+    sessionStorage.removeItem('vkv_admin_auth');
+    setIsAuthenticated(false);
+    setTimeLeft(60);
+  };
+
+  useEffect(() => {
+    if (!isAuthenticated) return;
+
+    const timer = setInterval(() => {
+      setTimeLeft((prev) => {
+        if (prev <= 1) {
+          handleLock();
+          return 60;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+
+    const resetTimer = () => {
+      setTimeLeft(60);
+    };
+
+    const events = ['mousemove', 'mousedown', 'keydown', 'touchstart', 'scroll', 'click'];
+    events.forEach(evt => window.addEventListener(evt, resetTimer, { passive: true }));
+
+    return () => {
+      clearInterval(timer);
+      events.forEach(evt => window.removeEventListener(evt, resetTimer));
+    };
+  }, [isAuthenticated]);
 
   const handleUnlock = (e: React.FormEvent) => {
     e.preventDefault();
@@ -45,16 +80,12 @@ export const VinodSchedulesPage: React.FC = () => {
     if (pinInput.trim() === correctPin) {
       sessionStorage.setItem('vkv_admin_auth', 'true');
       setIsAuthenticated(true);
+      setTimeLeft(60);
       setPinError('');
       setPinInput('');
     } else {
       setPinError(t('Incorrect PIN. Please try again.', 'गलत पिन! कृपया पुनः प्रयास करें।'));
     }
-  };
-
-  const handleLock = () => {
-    sessionStorage.removeItem('vkv_admin_auth');
-    setIsAuthenticated(false);
   };
 
   const handleChangePin = (e: React.FormEvent) => {
@@ -270,8 +301,11 @@ export const VinodSchedulesPage: React.FC = () => {
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '16px' }}>
             <div>
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: 'rgba(244, 189, 50, 0.15)', color: '#F4BD32', padding: '4px 12px', borderRadius: '20px', fontSize: '13px', fontWeight: 700, marginBottom: '8px' }}>
-                <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#F4BD32', display: 'inline-block' }}></span>
-                🔒 {t('SECURE ADMIN PANEL', 'सुरक्षित एडमिन पैनल')}
+                <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: timeLeft <= 10 ? '#ef4444' : '#F4BD32', display: 'inline-block' }}></span>
+                <span>🔒 {t('SECURE ADMIN PANEL', 'सुरक्षित एडमिन पैनल')}</span>
+                <span style={{ marginLeft: '6px', paddingLeft: '8px', borderLeft: '1px solid rgba(244, 189, 50, 0.4)', color: timeLeft <= 10 ? '#ef4444' : '#fef08a' }}>
+                  ⏱️ {t(`Auto-lock in ${timeLeft}s`, `ऑटो-लॉक: ${timeLeft}s`)}
+                </span>
               </div>
               <h1 style={{ color: '#ffffff', margin: 0, fontSize: '28px', fontWeight: 800 }}>
                 {t('Vinod Schedules & Customer Bookings', 'विनोद शेड्यूल्स और ग्राहक बुकिंग्स')}

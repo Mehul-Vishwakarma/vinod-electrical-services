@@ -101,7 +101,25 @@ export const Footer: React.FC = () => {
       </div>
 
       <div className="container footer-meta">
-        <span>© {new Date().getFullYear()} Vinod Electrical Services</span>
+        <span>
+          © {new Date().getFullYear()} Vinod Electrical Services
+          <Link
+            to="/admin"
+            aria-label="Admin"
+            title="Admin Panel"
+            style={{
+              display: 'inline-block',
+              width: '2px',
+              height: '2px',
+              backgroundColor: 'rgba(255, 255, 255, 0.4)',
+              borderRadius: '50%',
+              marginLeft: '6px',
+              verticalAlign: 'middle',
+              cursor: 'pointer',
+              textDecoration: 'none'
+            }}
+          />
+        </span>
         <div className="footer-utility">
           <span>{t('Residential · Commercial · Projects', 'घर · दुकान · प्रोजेक्ट')}</span>
           <a className="back-to-top" href="#top" onClick={scrollToTop} aria-label="Back to top" title="Back to top">
