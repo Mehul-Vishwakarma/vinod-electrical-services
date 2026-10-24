@@ -1,96 +1,48 @@
-# Vinod Electrical Services — website
+# Vinod Electrical Services — React Application
 
-A static, mobile-first website for **Vinod Electrical Services**, the electrical business of **Vinod Kumar Vishwakarma** in **Shahdol, Madhya Pradesh, India**. English is the default language, with a Hindi toggle and a first-visit language popup on the home page. The site is built for enquiries, not e-commerce.
+A modern, mobile-first React SPA for **Vinod Electrical Services**, the electrical business of **Vinod Kumar Vishwakarma** in **Shahdol, Madhya Pradesh, India**. English is the default language, with a Hindi toggle and a first-visit language popup on the home page. The application is built for lead enquiries and direct contact, with WhatsApp message routing.
 
-**Stack:** plain HTML, CSS, and JavaScript. No framework, build step, backend, or database. The site has six pages that repeat the shared header, footer, and scripts by hand.
+**Stack:** React 18, TypeScript, Vite, React Router, custom CSS design system.
 
-## Status
+## Invariants & Features
 
-The six-page site is **LIVE** at `https://vinod-electrical-services.vercel.app/` (release `edeb34e`, deployed 2026-10-23 with owner approval). Live HTTP checks passed. The real-phone pass is still pending.
+- **Owner-Confirmed Experience:** "16 Years of Experience" (highlighted without "+").
+- **Multi-Route Structure:** `/` (Home), `/services`, `/about`, `/area`, `/faq`, and `/contact` (with `.html` aliases supported).
+- **Language Support:** English default, with instant Hindi switching via `LanguageProvider`. Visitor's preference is saved in `localStorage` under `vkv-lang` and can be set with `?lang=hi` / `?lang=en`.
+- **First-Visit Language Modal:** Pops up on first visit on `/` to let users pick English or Hindi.
+- **Enquiry Form & WhatsApp Routing:** Validates fields (name, phone, area, service, property type, preferred contact method) and generates a pre-formatted WhatsApp message directly to the owner/coordinator (`9752399005`).
+- **Dynamic Contact Display:** Hides unconfigured channels; shows sticky mobile contact bar when phone/WhatsApp numbers are present.
+- **Design System:** Navy (`#0B1C2C`), electric yellow (`#F4BD32`), white, with Manrope, DM Sans, and Noto Sans Devanagari typography.
 
-- The owner-supplied electrician/enquiry number is live in `config.js` (no separate coordinator; the owner receives all enquiries); email and Instagram stay empty and their buttons stay hidden.
-- `config.js` is tracked in Git.
-- Contact links and the form still need one real-phone test with a complete WhatsApp enquiry.
-- The owner's circular logo is live at `assets/logo.png` (320×320 PNG, auto-loads in the header/footer/favicon).
-- The projects/photos section has been removed, so no project photos are requested.
-
-Do not describe the site as launch-complete until the checks in `brain/10-TESTING-CHECKLIST.md` pass (real-phone/contact flow).
-
-## Pages
-
-| Page | File | Content |
-|---|---|---|
-| Home | `index.html` | Hero with the "16 Years of Experience" badge, trust strip, CTA band, services overview |
-| Services | `services.html` | Page intro and the four service cards |
-| About | `about.html` | Page intro and the "How It Works" process |
-| Service Area | `area.html` | Page intro and the Shahdol/directions section |
-| FAQ | `faq.html` | Page intro, six FAQs, and the `FAQPage` JSON-LD |
-| Contact | `contact.html` | Page intro, contact cards, and the enquiry form |
-
-## Language behaviour
-
-English is always the default. On a first visit to the home page, a popup offers **English**, **हिंदी**, or **Skip (English)**. The choice is stored in `localStorage` under `vkv-lang`, so it persists across all six pages. You can also force it with `?lang=hi` or `?lang=en`. Escape or clicking the backdrop skips to English. The header toggle shows `हि` while English is active and remembers the new choice.
-
-## Run locally
-
-```powershell
-python -m http.server 8000
-# open http://localhost:8000/ (the site root)
-```
-
-You can also use VS Code Live Server. Navigate between the six pages from the header or footer. Opening `index.html` directly works for a quick look but is not representative.
-
-## Configure
-
-Edit `config.js` only. Use digits-only numbers in `91XXXXXXXXXX` format. Key fields:
-
-- `electricianPhone`, `electricianWhatsApp`
-- `coordinatorDisplayName`, `coordinatorPhone`, `coordinatorWhatsApp` (the form target)
-- optional `businessEmail`, `instagramUrl`, `serviceArea`, `emailFormEndpoint`
-
-Never put secrets in `config.js`; it is public.
-
-## Project knowledge base
-
-Start with [`brain/00-START-HERE.md`](brain/00-START-HERE.md). It maps every document so a future session can understand the business, requirements, design, implementation, and open questions without re-asking.
-
-Key entry points:
-
-- [Business profile](brain/01-BUSINESS-PROFILE.md)
-- [Goals and scope](brain/02-GOALS-AND-SCOPE.md)
-- [Contact and leads](brain/05-CONTACT-AND-LEADS.md)
-- [Technical architecture](brain/08-TECH-ARCHITECTURE.md)
-- [Testing checklist](brain/10-TESTING-CHECKLIST.md)
-- [Deployment](brain/11-DEPLOYMENT.md)
-- [Tasks and progress](brain/14-TASKS-AND-PROGRESS.md)
-
-The original bilingual setup guide is [`README-HI-EN.md`](README-HI-EN.md). It contains the detailed FormSubmit/Cloudflare notes; verify them against current code before relying on them.
-
-## Files
+## Project Structure
 
 ```text
-index.html        home page: hero, experience badge, trust strip, CTA band, services overview
-services.html     services page
-about.html        "How It Works" process page
-area.html         service-area page
-faq.html          FAQ page and FAQPage JSON-LD
-contact.html      contact/enquiry page
-styles.css        all styling, responsive rules, and view transitions
-script.js         language popup/toggle, navigation, form, contact wiring
-config.js         public contact configuration
-sitemap.xml       six page URLs
-assets/           social share image and the site logo
-brain/            persistent project knowledge base
+├── public/               Static public assets (logo, OG image, robots.txt, sitemap.xml)
+├── src/
+│   ├── components/       Header, Footer, ContactBar, LangModal, CTASection, EnquiryForm
+│   ├── context/          LanguageContext (English/Hindi state and persistence)
+│   ├── pages/            HomePage, ServicesPage, AboutPage, AreaPage, FAQPage, ContactPage
+│   ├── utils/            phone.ts (number parsing and WhatsApp message formatting)
+│   ├── config.ts         Contact configuration (syncs with window.VKV_CONFIG)
+│   ├── index.css         Complete responsive design system
+│   ├── App.tsx           Routes and layout assembly
+│   └── main.tsx          React application entry point
+├── brain/                Persistent project knowledge base
+├── index.html            Vite HTML entry with SEO, meta tags, and LocalBusiness JSON-LD schema
+├── package.json          Vite + React scripts and dependencies
+├── tsconfig.json         TypeScript configuration
+└── vite.config.ts        Vite build and dev server config (port 3000, 0.0.0.0)
 ```
 
-There is no templating: the header, contact bar, footer, and script tags are duplicated in all six HTML files. Apply shared-markup changes to every page.
+## Running the Application
 
-## Honesty rules
+```bash
+npm run dev
+# Starts Vite dev server on http://localhost:3000
+```
 
-- No invented phone numbers, addresses, prices, reviews, hours, certifications, or completed-work claims. "16 Years of Experience" is the only experience claim, and it is owner-confirmed.
-- The form prepares a WhatsApp message; the visitor must press Send. The website does not store the enquiry or send email silently.
-- Placeholders are not proof of completed work. The projects/photos section was removed; do not present the inline logo badge or any stock image as real completed work.
+To build for production:
 
-## Ownership
-
-No license is declared. Do not reuse the business name, site copy, or photographs without the owner's permission.
+```bash
+npm run build
+```

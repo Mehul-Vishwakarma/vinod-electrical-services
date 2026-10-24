@@ -30,7 +30,8 @@ window.VKV_CONFIG = {
 
   /* ── Optional extras (leave "" to hide those items) ────────── */
   businessEmail: "",           // shown as a mailto link when set
-  instagramUrl: "",            // shown only if it starts with "https://"
+  instagramUrl: "https://www.instagram.com/vinod_kumar_vishwakarma_sdl/", // Instagram profile
+  linkedinUrl: "",             // LinkedIn profile (leave "" until link is available)
 
   /* ── Service-area description (default text is used if "") ─── */
   serviceArea: "",

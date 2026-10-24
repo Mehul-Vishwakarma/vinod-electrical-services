@@ -29,6 +29,8 @@ Newest decisions at the bottom. Add an entry whenever a confirmed decision chang
 | D-021 | 2026-10-23 | Enable CSS cross-document View Transitions for smoother multi-page navigation; keep the static stack otherwise unchanged. | Supports the owner's “make pages rendering smoother” request without new dependencies. | `CONFIRMED` |
 | D-022 | 2026-10-23 | Publish no prices. The contact page states “The rate is decided after we discuss your work” / “दर काम पर बात करने के बाद तय होती है” and nothing more. | Owner: “pricing wala toh decide baat karne me hoga — aisa likh dena.” | `CONFIRMED` |
 | D-023 | 2026-10-23 | No separate enquiry coordinator. The owner's own mobile number receives calls, WhatsApp, and all form enquiries; the coordinator card shows Vinod Kumar Vishwakarma. | Owner supplied the number and confirmed “Nahi, abhi Vinod ka hi number rakh do.” Fills open questions 1–4 (electrician side) except email/Instagram. | `CONFIRMED` |
+| D-024 | 2026-10-23 | Rewrite imported dynamic project into React 18 + TypeScript + Vite SPA on port 3000. | Cross-framework migration to React while strictly preserving all six routes, brand design system, English/Hindi language switching, 16 years experience claim, and WhatsApp enquiry flow. | `CONFIRMED` |
+| D-025 | 2026-10-24 | Add light/high-contrast dark mode toggle with localStorage persistence; add ErrorBoundary, honeypot anti-spam, and strict input sanitization. | Accessibility enhancement, user preference persistence, and form security hardening. | `CONFIRMED` |
 
 ## Recommendations — not yet approved
 
