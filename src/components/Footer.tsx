@@ -44,7 +44,7 @@ export const Footer: React.FC = () => {
               onClick={() => openModal()}
               style={{ width: '100%', justifyContent: 'center', fontWeight: 800 }}
             >
-              ⚡ {t('Book Work (Popup Form)', 'काम बुक करें (पॉपअप)')}
+              ⚡ {t('Book Electrical Work', 'बिजली का काम बुक करें')}
             </button>
           </div>
         </div>

@@ -35,8 +35,8 @@ export const ContactPage: React.FC = () => {
               >
                 <span className="ios-btn-emoji">⚡</span>
                 <div className="ios-btn-text">
-                  <strong>{t('Open Quick Popup Form', 'पॉपअप बुकिंग फॉर्म खोलें')}</strong>
-                  <small>{t('1-Click easy booking popup', 'सबसे आसान बुकिंग पॉपअप')}</small>
+                  <strong>{t('Book Work Online', 'ऑनलाइन काम बुक करें')}</strong>
+                  <small>{t('Simple 1-click booking form', 'आसान 1-क्लिक बुकिंग फॉर्म')}</small>
                 </div>
               </button>
 

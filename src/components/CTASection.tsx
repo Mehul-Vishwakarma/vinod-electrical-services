@@ -37,7 +37,7 @@ export const CTASection: React.FC<CTASectionProps> = ({
               className="button button-dark"
               onClick={() => openModal()}
             >
-              <span>⚡ {t('1-Click Enquiry Popup', '1-क्लिक बुकिंग फॉर्म')}</span>
+              <span>⚡ {t('Book Work (Quick Form)', '1-क्लिक बुकिंग फॉर्म')}</span>
               <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 <path d="M7 17 17 7M9 7h8v8"/>
               </svg>

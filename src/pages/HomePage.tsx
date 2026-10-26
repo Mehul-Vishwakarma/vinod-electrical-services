@@ -194,7 +194,7 @@ export const HomePage: React.FC = () => {
               >
                 <span className="ios-btn-emoji">⚡</span>
                 <div className="ios-btn-text">
-                  <strong>{t('Book Work (Popup Form)', 'काम बुक करें (आसान फॉर्म)')}</strong>
+                  <strong>{t('Book Work Online', 'काम बुक करें (आसान फॉर्म)')}</strong>
                   <small>{t('Tap to enter name, work & area', 'नाम और काम लिखकर भेजें')}</small>
                 </div>
               </button>
@@ -309,15 +309,15 @@ export const HomePage: React.FC = () => {
           <div className="ios-bottom-banner">
             <div>
               <h3>{t('Need any electrical work in Shahdol?', 'शाहडोल में बिजली का कोई भी काम करवाना है?')}</h3>
-              <p>{t('Open the simple popup form and send your work details on WhatsApp.', 'आसान पॉपअप फॉर्म खोलें और WhatsApp पर अपनी जानकारी भेजें।')}</p>
+              <p>{t('Send your work details directly on WhatsApp or book online.', 'अपनी जानकारी सीधे WhatsApp पर भेजें या ऑनलाइन फॉर्म भरें।')}</p>
             </div>
             <button
               type="button"
               className="button button-yellow"
-              style={{ minHeight: '52px', padding: '14px 24px', fontSize: '16px', borderRadius: '14px' }}
+              style={{ minHeight: '52px', padding: '14px 26px', fontSize: '15px', fontWeight: 800, borderRadius: '14px' }}
               onClick={() => openModal()}
             >
-              ⚡ {t('Open Booking Popup', 'बुकिंग पॉपअप खोलें')}
+              ⚡ {t('Book Work Online', 'काम बुक करें')}
             </button>
           </div>
         </div>

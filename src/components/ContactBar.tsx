@@ -43,7 +43,7 @@ export const ContactBar: React.FC = () => {
         type="button"
         className="bar-book"
         onClick={() => openModal()}
-        title={t('Quick Booking Popup', 'बुकिंग फॉर्म')}
+        title={t('Book Work Online', 'काम बुक करें')}
         style={{
           background: 'var(--yellow)',
           color: 'var(--navy)',
@@ -57,7 +57,7 @@ export const ContactBar: React.FC = () => {
         }}
       >
         <span style={{ fontSize: '15px' }}>⚡</span>
-        <span>{t('Book Form', 'बुकिंग')}</span>
+        <span>{t('Book Work', 'काम बुक करें')}</span>
       </button>
 
       {hasWa && (

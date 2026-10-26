@@ -73,7 +73,7 @@ export const AboutPage: React.FC = () => {
           <div className="ios-bottom-banner" style={{ marginTop: '28px' }}>
             <div>
               <h3>{t('Speak Directly with Vinod Ji', 'सीधे विनोद जी से बात करें')}</h3>
-              <p>{t('No middleman or call center. Book via popup or call directly.', 'कोई बिचौलिया नहीं — सीधे कॉल करें या पॉपअप फॉर्म से बुकिंग भेजें।')}</p>
+              <p>{t('No middleman or call center. Book online or call directly.', 'कोई बिचौलिया नहीं — सीधे कॉल करें या ऑनलाइन बुकिंग भेजें।')}</p>
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
               <button

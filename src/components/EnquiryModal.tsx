@@ -117,7 +117,7 @@ export const EnquiryModal: React.FC = () => {
       preferredTime: formValues.preferredTime,
       preferredContact: 'WhatsApp',
       status: 'Pending',
-      notes: 'Submitted via iPhone Quick Popup Modal'
+      notes: 'Submitted via Quick Booking Form'
     });
 
     const target = whatsappHref(config.coordinatorWhatsApp || config.electricianWhatsApp);
@@ -173,7 +173,7 @@ export const EnquiryModal: React.FC = () => {
             type="button"
             className="ios-close-btn"
             onClick={closeModal}
-            aria-label={t('Close popup', 'पॉपअप बंद करें')}
+            aria-label={t('Close', 'बंद करें')}
           >
             ✕
           </button>
@@ -183,12 +183,12 @@ export const EnquiryModal: React.FC = () => {
         <form onSubmit={handleWhatsAppSubmit} className="ios-modal-body" noValidate>
           {/* Field 1: Name (नाम) */}
           <div className="ios-field-group">
-            <label className="ios-label" htmlFor="popup_name">
+            <label className="ios-label" htmlFor="modal_name">
               <span className="ios-field-icon">👤</span>
               <span>{t('Your Name', 'आपका नाम')} <strong className="ios-req">*</strong></span>
             </label>
             <input
-              id="popup_name"
+              id="modal_name"
               type="text"
               className={`ios-input ${errors.name ? 'has-error' : ''}`}
               placeholder={t('e.g. Ramesh Kumar', 'जैसे: रमेश कुमार')}
@@ -234,12 +234,12 @@ export const EnquiryModal: React.FC = () => {
 
           {/* Field 3: Number (मोबाइल नंबर) */}
           <div className="ios-field-group">
-            <label className="ios-label" htmlFor="popup_phone">
+            <label className="ios-label" htmlFor="modal_phone">
               <span className="ios-field-icon">📱</span>
               <span>{t('Mobile Number', 'मोबाइल नंबर')} <strong className="ios-req">*</strong></span>
             </label>
             <input
-              id="popup_phone"
+              id="modal_phone"
               type="tel"
               inputMode="tel"
               className={`ios-input ${errors.phone ? 'has-error' : ''}`}
@@ -254,12 +254,12 @@ export const EnquiryModal: React.FC = () => {
 
           {/* Field 4: Area or Address (क्षेत्र या पता) */}
           <div className="ios-field-group">
-            <label className="ios-label" htmlFor="popup_locality">
+            <label className="ios-label" htmlFor="modal_locality">
               <span className="ios-field-icon">📍</span>
               <span>{t('Area or Address in Shahdol', 'क्षेत्र या शाहडोल का पता')} <strong className="ios-req">*</strong></span>
             </label>
             <input
-              id="popup_locality"
+              id="modal_locality"
               type="text"
               className={`ios-input ${errors.locality ? 'has-error' : ''}`}
               placeholder={t('e.g. Kotma Road / Gandhi Chowk / Burhar', 'जैसे: कोटमा रोड, गांधी चौक, बुढ़ार')}
@@ -272,7 +272,7 @@ export const EnquiryModal: React.FC = () => {
 
           {/* Field 5: Date Jab Kerwana Hai (तारीख) */}
           <div className="ios-field-group">
-            <label className="ios-label" htmlFor="popup_date">
+            <label className="ios-label" htmlFor="modal_date">
               <span className="ios-field-icon">📅</span>
               <span>{t('Date Jab Kerwana Hai (Preferred Date)', 'किस तारीख को करवाना है?')}</span>
             </label>
@@ -292,7 +292,7 @@ export const EnquiryModal: React.FC = () => {
             </div>
 
             <input
-              id="popup_date"
+              id="modal_date"
               type="date"
               className="ios-input"
               min={new Date().toISOString().split('T')[0]}
@@ -303,12 +303,12 @@ export const EnquiryModal: React.FC = () => {
 
           {/* Field 6: Optional me Specially Kya Kerwana Hai (विशेष जानकारी) */}
           <div className="ios-field-group">
-            <label className="ios-label" htmlFor="popup_details">
+            <label className="ios-label" htmlFor="modal_details">
               <span className="ios-field-icon">📝</span>
               <span>{t('Optional: Specially Kya Kerwana Hai?', 'वैकल्पिक: विशेष जानकारी या निर्देश')}</span>
             </label>
             <textarea
-              id="popup_details"
+              id="modal_details"
               rows={2}
               className="ios-input ios-textarea"
               placeholder={t('Any fan model, geyser issue, or special requirement...', 'कोई विशेष निर्देश, फैन ब्रांड, गीज़र में दिक्कत...')}
