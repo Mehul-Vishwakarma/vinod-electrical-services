@@ -68,14 +68,14 @@ export const LangModal: React.FC = () => {
           <button
             ref={enBtnRef}
             type="button"
-            className="button button-yellow"
+            className="btn btn--yellow"
             onClick={() => handleChoose('en')}
           >
             English
           </button>
           <button
             type="button"
-            className="button button-outline"
+            className="btn btn--outline"
             onClick={() => handleChoose('hi')}
           >
             हिंदी

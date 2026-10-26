@@ -43,7 +43,7 @@ export const NotFoundPage: React.FC = () => {
         </p>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', justifyContent: 'center' }}>
-          <Link to="/" className="button button-yellow">
+          <Link to="/" className="btn btn--yellow">
             <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
               <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
               <polyline points="9 22 9 12 15 12 15 22" />
@@ -51,12 +51,12 @@ export const NotFoundPage: React.FC = () => {
             <span>{t('Go to Home', 'होम पेज पर जाएँ')}</span>
           </Link>
 
-          <Link to="/services" className="button button-outline">
+          <Link to="/services" className="btn btn--outline">
             <span>{t('View Services', 'सेवाएँ देखें')}</span>
           </Link>
 
           {waHref && (
-            <a href={waHref} target="_blank" rel="noopener noreferrer" className="button button-outline">
+            <a href={waHref} target="_blank" rel="noopener noreferrer" className="btn btn--outline">
               <svg className="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M4 4h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4v-4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1m2 4v1.5h12V8zm0 3.5V13h8v-1.5z" />
               </svg>

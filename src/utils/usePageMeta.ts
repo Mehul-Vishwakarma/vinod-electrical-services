@@ -9,6 +9,8 @@ interface PageMeta {
   descHi: string;
 }
 
+const SITE_URL = 'https://vinod-electrical-services.vercel.app';
+
 const META_MAP: Record<string, PageMeta> = {
   '/': {
     titleEn: 'Electrician in Shahdol | 16 Years | Vinod Electrical Services',
@@ -48,32 +50,72 @@ const META_MAP: Record<string, PageMeta> = {
   }
 };
 
+const ADMIN_META: PageMeta = {
+  titleEn: 'Admin — Local Schedule Book | Vinod Electrical Services',
+  titleHi: 'एडमिन — लोकल शेड्यूल बुक | Vinod Electrical Services',
+  descEn: 'Device-local schedule book for Vinod Electrical Services.',
+  descHi: 'विनोद इलेक्ट्रिकल सर्विसेज के लिए डिवाइस-लोकल शेड्यूल बुक।'
+};
+
+const NOT_FOUND_META: PageMeta = {
+  titleEn: 'Page not found | Vinod Electrical Services',
+  titleHi: 'पेज नहीं मिला | Vinod Electrical Services',
+  descEn: 'The page you are looking for does not exist.',
+  descHi: 'जिस पेज को आप ढूंढ रहे हैं वह मौजूद नहीं है।'
+};
+
+const setMeta = (attribute: 'name' | 'property', key: string, value: string) => {
+  let tag = document.head.querySelector(`meta[${attribute}="${key}"]`);
+  if (!tag) {
+    tag = document.createElement('meta');
+    tag.setAttribute(attribute, key);
+    document.head.appendChild(tag);
+  }
+  tag.setAttribute('content', value);
+};
+
+const normalisePath = (pathname: string): string => {
+  let clean = pathname.replace(/\.html$/, '');
+  if (clean === '/index' || clean === '') clean = '/';
+  if (clean.length > 1 && clean.endsWith('/')) clean = clean.slice(0, -1);
+  return clean;
+};
+
 export function usePageMeta() {
   const location = useLocation();
   const { language } = useLanguage();
 
   useEffect(() => {
-    const cleanPath = location.pathname.replace(/\.html$/, '') || '/';
-    const meta = META_MAP[cleanPath] || META_MAP['/'];
+    const cleanPath = normalisePath(location.pathname);
+    const isAdmin = ['/admin', '/schedules', '/vinod-schedules'].includes(cleanPath);
+    const knownMeta = META_MAP[cleanPath];
+    const meta = isAdmin ? ADMIN_META : knownMeta || NOT_FOUND_META;
+    const noIndex = isAdmin || !knownMeta;
 
     const title = language === 'hi' ? meta.titleHi : meta.titleEn;
     const desc = language === 'hi' ? meta.descHi : meta.descEn;
 
     document.title = title;
 
-    // Update meta description tag
-    let metaDescTag = document.querySelector('meta[name="description"]');
-    if (!metaDescTag) {
-      metaDescTag = document.createElement('meta');
-      metaDescTag.setAttribute('name', 'description');
-      document.head.appendChild(metaDescTag);
-    }
-    metaDescTag.setAttribute('content', desc);
+    setMeta('name', 'description', desc);
+    setMeta('name', 'robots', noIndex ? 'noindex,nofollow' : 'index,follow');
+    setMeta('property', 'og:title', title);
+    setMeta('property', 'og:description', desc);
+    setMeta('name', 'twitter:title', title);
+    setMeta('name', 'twitter:description', desc);
+    setMeta('property', 'og:locale', language === 'hi' ? 'hi_IN' : 'en_IN');
 
-    // Update og:title and og:description
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', title);
-    const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute('content', desc);
+    const canonicalUrl = `${SITE_URL}${cleanPath === '/' ? '/' : cleanPath}`;
+    const canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonical) {
+      canonical.setAttribute('href', canonicalUrl);
+    } else {
+      const link = document.createElement('link');
+      link.rel = 'canonical';
+      link.href = canonicalUrl;
+      document.head.appendChild(link);
+    }
+
+    setMeta('property', 'og:url', canonicalUrl);
   }, [location.pathname, language]);
 }

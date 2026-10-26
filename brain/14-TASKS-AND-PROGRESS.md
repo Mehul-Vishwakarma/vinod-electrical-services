@@ -1,12 +1,29 @@
 # 14 — Tasks and progress
 
-Status as of **2026-10-25**. Update at meaningful milestones, not every edit.
+Status as of **2026-10-26**. Update at meaningful milestones, not every edit.
+
+## 2026-10-26 audit milestone
+
+| Item | Evidence | Status |
+|---|---|---|
+| Removed fabricated testimonials and seeded demo customers | `src/components/TestimonialSection.tsx` deleted; `scheduleStorage.ts` no longer seeds or returns `sch-sample-*` rows | `VERIFIED` in code |
+| Public forms no longer persist customer PII | `EnquiryForm.tsx` / `EnquiryModal.tsx` no longer call `addSchedule`; they only build/open WhatsApp | `VERIFIED` in code |
+| Runtime config actually loads | `public/config.js` + `<script src="/config.js">` in `index.html`; root `config.js` removed | `VERIFIED` in build (`dist/config.js`) |
+| Per-route canonical / robots / OG URL, admin `noindex` | `src/utils/usePageMeta.ts` | `VERIFIED` in code |
+| Phone links normalised to `+91`; local-date form helpers | `src/utils/phone.ts` | `VERIFIED` in code |
+| Typecheck + production build | `npm run lint`, `npm run build` | `VERIFIED` 2026-10-26 |
+| Preview smoke test | `vite preview`: HTTP 200 for `/`, `/services`, `/about`, `/admin`, `/config.js`, `/theme-init.js`, `/sitemap.xml`, `/robots.txt` | `VERIFIED` 2026-10-26 |
+| Real-phone call / WhatsApp send / visual QA | — | `PENDING` (owner) |
 
 ## Overall status
 
-**Current scope:** The repository is synced on branch `master`. Implemented an ultra-accessible, iPhone-style simplified UI overhaul with a **1-Click Quick Enquiry Popup Modal** (`EnquiryModal.tsx`, `EnquiryModalContext.tsx`). The popup explicitly asks: Name (नाम), Kya Kam Chahiye (क्या काम करवाना है? with quick tap chips), Number (मोबाइल नंबर), Area/Address (क्षेत्र/पता), Preferred Date (तारीख) with quick shortcuts (Today, Tomorrow), and Special Notes (विशेष जानकारी). Clicking any primary action button or the floating mobile bar triggers the popup instantly.
+**Current stack:** React 18 + TypeScript + Vite + React Router v6, deployed on Vercel. Routes are `/`, `/services`, `/about`, `/area`, `/faq`, `/contact`, `/admin`; old `*.html` URLs remain aliases. The public enquiry flow is an iPhone-style quick form plus `EnquiryModal` (Name, service, phone, area, date, notes) that opens a prefilled WhatsApp message.
 
-**Launch readiness:** Build compiled (`compile_applet`) and lint passed (`lint_applet`) with zero errors. All code changes committed on branch `master`.
+**Admin:** `/admin` (`VinodSchedulesPage`) is a **device-local** schedule book stored in `localStorage`. It does not receive website enquiries and is not a server dashboard.
+
+**Launch readiness (2026-10-26):** `npm run lint` and `npm run build` pass. `vite preview` returned HTTP 200 for `/`, `/services`, `/about`, `/admin`, `/config.js`, `/theme-init.js`, `/sitemap.xml` and `/robots.txt`. Real-phone call/WhatsApp send, visual QA and production deploy remain `PENDING`. This audit is **not committed or pushed**.
+
+The rows below are historical records from the earlier static-site era. They are kept for context; verify wording against the current React app before relying on them.
 
 Do not mark a task complete because code was written. "Complete" requires the verification named in the task.
 
@@ -52,7 +69,7 @@ Do not mark a task complete because code was written. "Complete" requires the ve
 | 1 | ~~Approve pushing and deploying the committed local upgrade~~ — **done 2026-10-23** | — | Owner approved (“kro”); pushed `c811bd9..edeb34e`; Vercel auto-deployed; live checks passed ([11](./11-DEPLOYMENT.md)). |
 | 2 | ~~Set electrician call + WhatsApp numbers~~ — **done 2026-10-23** | Owner | Set in `config.js` from owner chat (D-023). |
 | 3 | ~~Set coordinator name, call + WhatsApp numbers~~ — **done 2026-10-23** | Owner | No separate coordinator; form targets the owner's number (D-023). |
-| 4 | Test every contact link on a real phone | — | Links are live; include hero direct actions and the mobile bar. Also check `tel:+9752399005` dials correctly (10-digit form; switch to `919752399005` if not). |
+| 4 | Test every contact link on a real phone | — | Links are live; include hero direct actions and the mobile bar. `telHref` now emits `tel:+919752399005`. |
 | 5 | Send one complete form enquiry to the owner's WhatsApp | — | Confirm the visitor must press Send and the message arrives. |
 | 6 | ~~Add the real logo at `assets/logo.png`~~ — **done 2026-10-23** | — | Owner-supplied file placed (320×320, ~129 KB); header/footer/favicon swap enabled by the probe. Visual check on real device still pending. |
 | 7 | Confirm the `#area` landmark is accurate and approved for public directions | Owner | Landmark is directions-only and must not become structured-data NAP. |

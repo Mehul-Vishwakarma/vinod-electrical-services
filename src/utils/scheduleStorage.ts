@@ -1,6 +1,7 @@
 /*
   Vinod Electrical Services — Local Schedule Storage Management Utility
-  Persists customer booking enquiries and schedule items in localStorage.
+  Device-local schedule book. Data stays in this browser's localStorage and is
+  never sent to a server. Do not seed it with sample customers or fake jobs.
 */
 
 export type ScheduleStatus = 'Pending' | 'Scheduled' | 'Completed' | 'Cancelled';
@@ -24,71 +25,30 @@ export interface ScheduleItem {
 const STORAGE_KEY = 'vkv_schedules_v1';
 export const SCHEDULE_EVENT = 'vkv-schedules-updated';
 
-// Helper to get initial demo schedules if empty so Vinod ji sees examples immediately
-const getSampleSchedules = (): ScheduleItem[] => {
-  const now = new Date();
-  const yesterday = new Date(now.getTime() - 86400000);
-  const tomorrow = new Date(now.getTime() + 86400000);
-
-  return [
-    {
-      id: 'sch-sample-1',
-      createdAt: tomorrow.toISOString(),
-      customerName: 'Rajesh Sharma',
-      phone: '9827012345',
-      locality: 'Kotma Road, Shahdol',
-      propertyType: 'home',
-      service: 'Complete house wiring inspection',
-      details: 'New house switchboard fitting and main MCB installation required.',
-      preferredDate: tomorrow.toISOString().split('T')[0],
-      preferredTime: '10:00 AM - 12:00 PM',
-      preferredContact: 'Call',
-      status: 'Scheduled',
-      notes: 'Agreed time tomorrow morning. Take 16A MCB box along.'
-    },
-    {
-      id: 'sch-sample-2',
-      createdAt: now.toISOString(),
-      customerName: 'Amit Soni',
-      phone: '9425123456',
-      locality: 'Gandhi Chowk, Shahdol',
-      propertyType: 'shop',
-      service: 'LED, sensor light or fitting',
-      details: 'Shop display lights flickering and 2 ceiling lights need replacement.',
-      preferredDate: now.toISOString().split('T')[0],
-      preferredTime: '04:00 PM - 06:00 PM',
-      preferredContact: 'WhatsApp',
-      status: 'Pending',
-      notes: 'New enquiry from website.'
-    },
-    {
-      id: 'sch-sample-3',
-      createdAt: yesterday.toISOString(),
-      customerName: 'Priya Verma',
-      phone: '9179876543',
-      locality: 'Burhar Road, Shahdol',
-      propertyType: 'home',
-      service: 'Geyser installation or repair',
-      details: 'Geyser fitting in main bathroom.',
-      preferredDate: yesterday.toISOString().split('T')[0],
-      preferredTime: '02:00 PM',
-      preferredContact: 'Call',
-      status: 'Completed',
-      notes: 'Geyser fitted and tested properly. Payment received.'
-    }
-  ];
+const isScheduleItem = (value: unknown): value is ScheduleItem => {
+  if (!value || typeof value !== 'object') return false;
+  const item = value as Record<string, unknown>;
+  return (
+    typeof item.id === 'string' &&
+    typeof item.customerName === 'string' &&
+    typeof item.phone === 'string' &&
+    typeof item.service === 'string'
+  );
 };
 
 export const getSchedules = (): ScheduleItem[] => {
   if (typeof window === 'undefined') return [];
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) {
-      const sample = getSampleSchedules();
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(sample));
-      return sample;
-    }
-    return JSON.parse(raw);
+    if (!raw) return [];
+
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+
+    // Old builds seeded fake "Rajesh / Amit / Priya" sample rows. Drop them.
+    return parsed.filter(
+      (item) => isScheduleItem(item) && !item.id.startsWith('sch-sample-')
+    );
   } catch (err) {
     console.error('Failed to parse schedules from localStorage:', err);
     return [];

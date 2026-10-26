@@ -9,15 +9,15 @@
 - **16 वर्षों का अनुभव:** विनोद जी के अनुभव और भरोसेमंद सेवा का स्पष्ट उल्लेख।
 - **द्विभाषी (English & Hindi):** पहली बार आने वाले ग्राहकों के लिए भाषा चयन पॉपअप और तुरंत स्विच करने की सुविधा। `localStorage` में चुनाव सुरक्षित रहता है।
 - **लाइट / डार्क मोड (Light & Dark Theme):** दिन और रात में बेहतर अनुभव के लिए थीम टॉगल।
-- **व्हाट्सएप पूछताछ (WhatsApp Enquiry Generator):** फॉर्म भरते ही व्हाट्सएप संदेश स्वचालित रूप से तैयार हो जाता है और सीधे विनोद जी के व्हाट्सएप (9752399005) पर भेजा जाता है।
+- **व्हाट्सएप पूछताछ (WhatsApp Enquiry Generator):** फॉर्म भरते ही व्हाट्सएप संदेश तैयार हो जाता है; ग्राहक WhatsApp में **Send** दबाकर सीधे विनोद जी को भेजता है। वेबसाइट संदेश को स्वयं नहीं भेजती और न ही सेव करती है।
 - **इंस्टाग्राम लिंक:** आधिकारिक इंस्टाग्राम प्रोफाइल ([@vinod_kumar_vishwakarma_sdl](https://www.instagram.com/vinod_kumar_vishwakarma_sdl/)) जुड़ा हुआ है।
 - **लोकल गूगल सर्च (Local SEO & Structured Data):** Google सर्च रिज़ल्ट में दिखने के लिए Schema.org (`Electrician` और `FAQPage`) JSON-LD टैग।
 
 ---
 
-## ⚙️ त्वरित संपर्क कॉन्फ़िगरेशन (`config.js`)
+## ⚙️ त्वरित संपर्क कॉन्फ़िगरेशन (`public/config.js`)
 
-फोन नंबर, व्हाट्सएप या सोशल लिंक बदलने के लिए बिना कोड दोबारा बनाए `config.js` फाइल में बदलाव करें:
+फोन नंबर, व्हाट्सएप या सोशल लिंक बदलने के लिए `public/config.js` फाइल में बदलाव करें (और `src/config.ts` के defaults भी मिलाकर रखें):
 
 ```javascript
 window.VKV_CONFIG = {
@@ -30,7 +30,8 @@ window.VKV_CONFIG = {
   businessEmail: "",
   instagramUrl: "https://www.instagram.com/vinod_kumar_vishwakarma_sdl/",
   linkedinUrl: "",
-  serviceArea: "Shahdol, Madhya Pradesh and nearby areas"
+  serviceArea: "Shahdol, Madhya Pradesh and nearby areas",
+  emailFormEndpoint: ""
 };
 ```
 

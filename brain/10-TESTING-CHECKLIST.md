@@ -18,7 +18,7 @@
 Known expected failures before configuration:
 
 - With `assets/logo.png` present (owner logo, added 2026-10-23), the header/footer badge and favicon swap to the file on every page — confirm visually on a device. If the path ever breaks, the inline badge returns.
-- With the committed config (owner-supplied number, D-023): contact cards, hero direct actions, and the mobile bar are active, and the form opens WhatsApp at the owner's number — verify these on a real phone before launch. Call buttons render `tel:+<10 digits>` (no country code); if dialing misbehaves, switch `config.js` values to the 12-digit `919752399005` form.
+- With the committed config (owner-supplied number, D-023): contact cards, hero direct actions, and the mobile bar are active, and the form opens WhatsApp at the owner's number — verify these on a real phone before launch. Call buttons now render `tel:+919752399005`.
 
 ## 1. Static and structure checks
 

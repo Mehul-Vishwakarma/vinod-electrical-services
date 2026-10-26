@@ -37,7 +37,11 @@ const defaultConfig: VKVConfig = {
   emailFormEndpoint: ""
 };
 
+const runtimeConfig = typeof window !== 'undefined' ? window.VKV_CONFIG : undefined;
+
 export const config: VKVConfig = {
   ...defaultConfig,
-  ...(typeof window !== 'undefined' ? window.VKV_CONFIG : {})
+  ...(runtimeConfig || {}),
+  // An empty serviceArea in the runtime file should not erase the default.
+  serviceArea: runtimeConfig?.serviceArea?.trim() || defaultConfig.serviceArea
 };

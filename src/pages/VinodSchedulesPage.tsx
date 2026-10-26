@@ -52,13 +52,7 @@ export const VinodSchedulesPage: React.FC = () => {
     if (!isAuthenticated) return;
 
     const timer = setInterval(() => {
-      setTimeLeft((prev) => {
-        if (prev <= 1) {
-          handleLock();
-          return 60;
-        }
-        return prev - 1;
-      });
+      setTimeLeft((prev) => (prev > 0 ? prev - 1 : 0));
     }, 1000);
 
     const resetTimer = () => {
@@ -73,6 +67,12 @@ export const VinodSchedulesPage: React.FC = () => {
       events.forEach(evt => window.removeEventListener(evt, resetTimer));
     };
   }, [isAuthenticated]);
+
+  useEffect(() => {
+    if (isAuthenticated && timeLeft <= 0) {
+      handleLock();
+    }
+  }, [isAuthenticated, timeLeft]);
 
   const handleUnlock = (e: React.FormEvent) => {
     e.preventDefault();
@@ -234,8 +234,11 @@ export const VinodSchedulesPage: React.FC = () => {
           <h1 style={{ margin: '0 0 8px', fontSize: '22px', fontWeight: 800, color: '#0B1C2C' }}>
             {t('Admin Access Protection', 'एडमिन सुरक्षा लॉक')}
           </h1>
-          <p style={{ color: '#475569', fontSize: '14px', lineHeight: '1.5', margin: '0 0 24px' }}>
-            {t('This secret schedule portal is reserved for Vinod Kumar Vishwakarma (Owner) to view customer bookings.', 'यह गोपनीय शेड्यूलिंग पोर्टल केवल विनोद कुमार विश्वकर्मा जी (मालिक) के लिए है।')}
+          <p style={{ color: '#475569', fontSize: '14px', lineHeight: '1.5', margin: '0 0 8px' }}>
+            {t('This schedule book belongs to Vinod Kumar Vishwakarma. It is stored only in this browser — nothing is sent to a server.', 'यह शेड्यूल बुक विनोद कुमार विश्वकर्मा जी की है। यह केवल इसी ब्राउज़र में सेव होती है — किसी सर्वर पर नहीं भेजी जाती।')}
+          </p>
+          <p style={{ color: '#64748b', fontSize: '12px', lineHeight: '1.5', margin: '0 0 24px' }}>
+            {t('New website enquiries arrive on the owner\'s WhatsApp, not in this list.', 'वेबसाइट से नई enquiry मालिक के WhatsApp पर आती है, इस सूची में नहीं।')}
           </p>
 
           <form onSubmit={handleUnlock} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
@@ -274,7 +277,7 @@ export const VinodSchedulesPage: React.FC = () => {
 
             <button
               type="submit"
-              className="button button-yellow"
+              className="btn btn--yellow"
               style={{ width: '100%', padding: '12px', fontSize: '16px', fontWeight: 800, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '8px', cursor: 'pointer' }}
             >
               <span>🔓 {t('Unlock Schedules', 'शेड्यूल्स खोलें')}</span>
@@ -282,11 +285,10 @@ export const VinodSchedulesPage: React.FC = () => {
           </form>
 
           <div style={{ marginTop: '24px', paddingTop: '16px', borderTop: '1px dashed #e2e8f0', fontSize: '12px', color: '#64748b' }}>
-            <span>💡 {t('Default PIN:', 'डिफ़ॉल्ट पिन:')} </span>
-            <strong style={{ color: '#0B1C2C', background: '#f1f5f9', padding: '2px 8px', borderRadius: '4px' }}>1616</strong>
-            <span style={{ display: 'block', marginTop: '4px', fontStyle: 'italic' }}>
-              {t('(Based on 16 Years Experience. You can change this PIN anytime inside).', '(16 वर्षों के अनुभव के आधार पर। आप इसे अंदर बदल भी सकते हैं)।')}
-            </span>
+            {t(
+              'PIN is stored only in this browser. Change it from inside after the first login.',
+              'पिन केवल इसी ब्राउज़र में सेव होता है। पहली बार लॉगिन करने के बाद अंदर से बदल लें।'
+            )}
           </div>
         </div>
       </main>
@@ -311,13 +313,13 @@ export const VinodSchedulesPage: React.FC = () => {
                 {t('Vinod Schedules & Customer Bookings', 'विनोद शेड्यूल्स और ग्राहक बुकिंग्स')}
               </h1>
               <p style={{ color: 'rgba(255,255,255,0.8)', margin: '6px 0 0', fontSize: '14px' }}>
-                {t('Manage all incoming service enquiries, call clients directly & track job statuses in Shahdol.', 'शाहडोल की सभी ग्राहक enquiries देखें, कॉल करें और काम का स्टेटस अपडेट करें।')}
+                {t('Device-local schedule book: add bookings, call clients and track job status. Data stays in this browser.', 'डिवाइस-लोकल शेड्यूल बुक: बुकिंग जोड़ें, ग्राहकों को कॉल करें और काम का स्टेटस अपडेट करें। डेटा इसी ब्राउज़र में रहता है।')}
               </p>
             </div>
 
             <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
               <button
-                className="button button-yellow"
+                className="btn btn--yellow"
                 onClick={() => setShowAddModal(true)}
                 style={{ fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '6px' }}
               >
@@ -325,14 +327,14 @@ export const VinodSchedulesPage: React.FC = () => {
                 <span>{t('New Direct Booking', 'नई सीधी बुकिंग जोडें')}</span>
               </button>
               <button
-                className="button button-outline"
+                className="btn btn--outline"
                 onClick={() => setShowChangePinModal(true)}
                 style={{ color: '#F4BD32', borderColor: '#F4BD32' }}
               >
                 🔑 {t('Change PIN', 'पिन बदलें')}
               </button>
               <button
-                className="button button-outline"
+                className="btn btn--outline"
                 onClick={handleLock}
                 style={{ color: '#94a3b8', borderColor: '#475569' }}
               >
@@ -340,7 +342,7 @@ export const VinodSchedulesPage: React.FC = () => {
               </button>
               {schedules.length > 0 && (
                 <button
-                  className="button button-outline"
+                  className="btn btn--outline"
                   onClick={handleClearAll}
                   style={{ color: '#f87171', borderColor: '#f87171' }}
                 >
@@ -424,7 +426,7 @@ export const VinodSchedulesPage: React.FC = () => {
             <p style={{ color: 'var(--text-muted, #64748b)', margin: 0, fontSize: '14px' }}>
               {searchQuery || statusFilter !== 'All'
                 ? t('Try changing your search terms or status filter.', 'कृपया अपनी खोज या फ़िल्टर बदलकर देखें।')
-                : t('Customer enquiries submitted through the website form will automatically appear here.', 'वेबसाइट के माध्यम से भेजी गई सभी enquiries यहाँ दिखाई देंगी।')}
+                : t('Add a booking manually, or reply to WhatsApp enquiries on your phone.', 'मैन्युअल बुकिंग जोड़ें, या WhatsApp enquiries का जवाब फोन पर दें।')}
             </p>
           </div>
         ) : (
@@ -518,7 +520,7 @@ export const VinodSchedulesPage: React.FC = () => {
                       {cHref && (
                         <a
                           href={cHref}
-                          className="button button-small button-yellow"
+                          className="btn btn--sm btn--yellow"
                           style={{ flex: 1, textDecoration: 'none', textAlign: 'center', justifyContent: 'center', minHeight: '36px' }}
                         >
                           📞 {item.phone}
@@ -529,7 +531,7 @@ export const VinodSchedulesPage: React.FC = () => {
                           href={`${wHref}?text=${encodeURIComponent('Hello ' + item.customerName + ', Vinod Electrical Services here regarding your enquiry for ' + item.service + '.')}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="button button-small button-outline"
+                          className="btn btn--sm btn--outline"
                           style={{ flex: 1, textDecoration: 'none', textAlign: 'center', justifyContent: 'center', minHeight: '36px', color: '#16a34a', borderColor: '#22c55e' }}
                         >
                           💬 WhatsApp
@@ -637,10 +639,10 @@ export const VinodSchedulesPage: React.FC = () => {
               )}
 
               <div style={{ display: 'flex', gap: '10px', justifyContent: 'flex-end', marginTop: '8px' }}>
-                <button type="button" onClick={() => setShowChangePinModal(false)} className="button button-outline">
+                <button type="button" onClick={() => setShowChangePinModal(false)} className="btn btn--outline">
                   Cancel
                 </button>
-                <button type="submit" className="button button-yellow" style={{ fontWeight: 700 }}>
+                <button type="submit" className="btn btn--yellow">
                   Update PIN
                 </button>
               </div>
@@ -686,7 +688,7 @@ export const VinodSchedulesPage: React.FC = () => {
 
                 <label style={{ display: 'flex', flexDirection: 'column', gap: '4px', fontSize: '13px', fontWeight: 600 }}>
                   <span>{t('Property Type', 'स्थान प्रकार')}</span>
-                  <select value={manualProperty} onChange={e => setManualProperty(e.target.value as any)} style={{ padding: '8px 12px', borderRadius: '6px', border: '1px solid #ccc' }}>
+                  <select value={manualProperty} onChange={e => setManualProperty(e.target.value as 'home' | 'shop' | 'project')} style={{ padding: '8px 12px', borderRadius: '6px', border: '1px solid #ccc' }}>
                     <option value="home">Home (घर)</option>
                     <option value="shop">Shop (दुकान)</option>
                     <option value="project">Project (प्रोजेक्ट)</option>
@@ -716,10 +718,10 @@ export const VinodSchedulesPage: React.FC = () => {
               </label>
 
               <div style={{ display: 'flex', gap: '10px', justifyContent: 'flex-end', marginTop: '12px' }}>
-                <button type="button" onClick={() => setShowAddModal(false)} className="button button-outline">
+                <button type="button" onClick={() => setShowAddModal(false)} className="btn btn--outline">
                   Cancel
                 </button>
-                <button type="submit" className="button button-yellow" style={{ fontWeight: 700 }}>
+                <button type="submit" className="btn btn--yellow">
                   Save Booking
                 </button>
               </div>

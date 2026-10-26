@@ -33,10 +33,26 @@ export function whatsappHref(value: string | null | undefined): string {
   return `https://wa.me/${d}`;
 }
 
-// Call: digits only (8–15 digits), rendered as tel: with + prefix.
+// Call: normalise Indian numbers to country code 91, then render tel:+<digits>.
 export function telHref(value: string | null | undefined): string {
-  const d = digitsOnly(value);
+  let d = digitsOnly(value);
+  if (/^[6-9]\d{9}$/.test(d)) d = '91' + d;
   return /^\d{8,15}$/.test(d) ? `tel:+${d}` : '';
+}
+
+// Local (not UTC) date helpers — toISOString() can return yesterday's date in
+// India before 05:30 local time.
+export function toLocalISODate(date: Date = new Date()): string {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+export function addDaysLocalISO(daysAhead: number): string {
+  const date = new Date();
+  date.setDate(date.getDate() + daysAhead);
+  return toLocalISODate(date);
 }
 
 export interface EnquiryFormValues {

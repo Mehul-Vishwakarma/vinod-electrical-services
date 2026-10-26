@@ -1,182 +1,133 @@
 # ⚡ Vinod Electrical Services (विनोद इलेक्ट्रिकल सर्विसेज) — Shahdol, MP
 
-A high-performance, mobile-first React & TypeScript web application for **Vinod Electrical Services**, led by **Vinod Kumar Vishwakarma** in **Shahdol, Madhya Pradesh, India**. 
+A mobile-first **React 18 + TypeScript + Vite** website for **Vinod Electrical Services**, run by **Vinod Kumar Vishwakarma** in **Shahdol, Madhya Pradesh, India**.
 
-Designed for maximum trust, customer conversion, and local SEO performance. Features instant WhatsApp enquiry routing, bilingual (English & Hindi) support, light/dark theme toggle, interactive swipeable testimonial carousel, micro-animations, and Schema.org rich snippets for local search visibility.
-
----
-
-## 🌟 Key Highlights & Business Invariants
-
-- **Owner & Location:** Vinod Kumar Vishwakarma — Shahdol, Madhya Pradesh (and nearby service areas within 50+ km).
-- **Owner-Confirmed Experience:** **"16 Years of Experience"** prominently highlighted in the hero section and trust badge.
-- **Lead Generation First:** Sticky mobile action bar (Call & WhatsApp), instant pre-formatted WhatsApp enquiry generator, and prominent service CTAs.
-- **Bilingual UI (English & Hindi):** Instant language switching with `localStorage` persistence (`vkv-lang`) and an optional first-visit language modal.
-- **High-Contrast Dark & Light Theme:** Automatic theme detector with manual toggle, persisted locally.
-- **Real Social Integrations:** Connected Instagram profile ([@vinod_kumar_vishwakarma_sdl](https://www.instagram.com/vinod_kumar_vishwakarma_sdl/)) and configurable LinkedIn link in central config.
-- **Zero Secrets / Public Safety:** Purely client-side contact routing without exposing private server keys. Unconfigured channels hide gracefully without showing broken links.
-- **Local SEO & Schema.org:** Embedded `LocalBusiness` (Electrician) and `FAQPage` JSON-LD structured data for Google Search rich snippets.
+The site is a lead-generation tool: visitors can call, open WhatsApp, or fill a short form that prepares a WhatsApp message. There is no backend, database, login or online payment.
 
 ---
 
-## 🛠️ Technology Stack
+## Key features
+
+- **Owner-confirmed experience claim:** “16 Years of Experience” (no “+”).
+- **Bilingual UI:** English default, Hindi toggle, persisted in `localStorage` (`vkv-lang`); `?lang=hi` / `?lang=en` supported.
+- **Light / dark theme:** persisted in `localStorage` (`vkv-theme`), applied before paint by `public/theme-init.js`.
+- **WhatsApp enquiry form:** validates in the selected language, builds a structured message, opens WhatsApp, and shows a manual fallback link. The visitor must press **Send**.
+- **Direct contact actions:** Call, WhatsApp and Instagram links are rendered from central config; unconfigured channels stay hidden.
+- **Per-route SEO:** title, description, canonical, Open Graph, Twitter and robots are updated by `src/utils/usePageMeta.ts`.
+- **Device-local schedule book:** `/admin` is an optional localStorage tool for the owner. It is **not** a server dashboard and does not receive website enquiries.
+
+---
+
+## Technology
 
 | Technology | Purpose |
 | :--- | :--- |
-| **React 18** | UI component architecture and state management |
-| **TypeScript** | Type-safe development and interface definitions |
-| **Vite** | Blazing-fast development server and production bundler |
-| **React Router v6** | Client-side routing with clean URL support (`/services`, `/about`, `/area`, `/faq`, `/contact`) |
-| **Lucide React** | Modern, accessible SVG icon library |
-| **CSS3 Design System** | Custom responsive tokens (Navy `#0B1C2C`, Electric Yellow `#F4BD32`, Light `#FFFFFF`, Dark `#0B121B`) |
+| React 18 | UI components and state |
+| TypeScript | Type safety (`npm run lint` = `tsc --noEmit`) |
+| Vite 6 | Dev server and production build |
+| React Router v6 | SPA routes `/`, `/services`, `/about`, `/area`, `/faq`, `/contact` (plus `*.html` aliases) |
+| Custom CSS | Design tokens: Navy `#0B1C2C`, Electric Yellow `#F4BD32`, white/dark surfaces |
+
+No icon library is bundled; icons are inline SVG.
 
 ---
 
-## 📂 Project Architecture
+## Project architecture
 
 ```text
 vinod-electrical-services/
-├── public/                 # Static assets (logo, favicon, robots.txt, sitemap.xml)
+├── public/
+│   ├── assets/logo.png        # Brand logo + favicon
+│   ├── assets/og-image.png    # 1200×630 social image
+│   ├── config.js              # Runtime contact config (window.VKV_CONFIG)
+│   ├── theme-init.js          # Pre-paint theme application (no flash)
+│   ├── robots.txt
+│   └── sitemap.xml
 ├── src/
-│   ├── components/         # Reusable UI components
-│   │   ├── Header.tsx      # Responsive header with navigation & theme/language toggle
-│   │   ├── Footer.tsx      # Shared footer with social links & quick navigation
-│   │   ├── ContactBar.tsx  # Sticky quick-action bar for mobile (Call & WhatsApp)
-│   │   ├── LangModal.tsx   # First-visit language preference modal
-│   │   ├── ThemeToggle.tsx # Light/Dark mode switcher component
-│   │   ├── TestimonialCarousel.tsx # Touch-swipeable client feedback carousel
-│   │   ├── EnquiryForm.tsx # Lead capture form with WhatsApp message builder
-│   │   └── CTASection.tsx  # High-conversion CTA banner
-│   ├── context/            # Global React Contexts
-│   │   ├── LanguageContext.tsx # English / Hindi state & persistence
-│   │   └── ThemeContext.tsx    # Light / Dark theme state & persistence
-│   ├── pages/              # Application views
-│   │   ├── HomePage.tsx    # Hero, trust stats, services, testimonials, CTA
-│   │   ├── ServicesPage.tsx# Full catalog of electrical solutions & pricing guide
-│   │   ├── AboutPage.tsx   # 16-year background, work safety & owner profile
-│   │   ├── AreaPage.tsx    # Shahdol & nearby covered locations
-│   │   ├── FAQPage.tsx     # Frequently Asked Questions + FAQPage JSON-LD schema
-│   │   └── ContactPage.tsx # Contact channels, location map info, enquiry form
-│   ├── utils/              # Helper utilities
-│   │   └── phone.ts        # Phone parsing & WhatsApp deep link builder
-│   ├── config.ts           # Central TS config (syncs with window.VKV_CONFIG)
-│   ├── index.css           # Global responsive styling & design tokens
-│   ├── App.tsx             # Main router & layout container
-│   └── main.tsx            # React application entry point
-├── config.js               # External runtime JS config for quick non-recompile updates
-├── index.html              # HTML entry with OpenGraph meta & LocalBusiness JSON-LD schema
-├── package.json            # NPM scripts & dependencies
-└── vite.config.ts          # Vite build & development server config
+│   ├── components/            # Header, Footer, ContactBar, EnquiryForm,
+│   │                          # EnquiryModal, LangModal, CTASection, ErrorBoundary
+│   ├── context/               # Language, Theme, EnquiryModal providers
+│   ├── pages/                 # Home, Services, About, Area, FAQ, Contact,
+│   │                          # VinodSchedules (admin), NotFound
+│   ├── utils/                 # phone/message helpers, page meta, reveals, storage
+│   ├── config.ts              # Typed config defaults (+ VKV_CONFIG override)
+│   ├── index.css              # Design system and responsive styles
+│   ├── App.tsx                # Router and layout
+│   └── main.tsx               # Entry point
+├── index.html                 # HTML shell, base meta, JSON-LD, script loading
+├── package.json
+├── tsconfig.json
+├── vite.config.ts
+└── vercel.json                # SPA rewrite + security headers
 ```
 
 ---
 
-## ⚙️ Central Contact Configuration (`config.js` & `src/config.ts`)
+## Contact configuration
 
-Contact numbers, social links, and business parameters can be updated directly in `config.js` without recompiling the React source code:
+Edit **`public/config.js`** (runtime, no rebuild needed for a deploy) and keep the defaults in **`src/config.ts`** in sync:
 
 ```javascript
 window.VKV_CONFIG = {
-  // Electrician Details
   electricianDisplayName: "Vinod Kumar Vishwakarma",
-  electricianPhone: "9752399005",        // Format: 10 digits or 91XXXXXXXXXX
-  electricianWhatsApp: "9752399005",     // Direct WhatsApp contact
+  electricianPhone: "9752399005",
+  electricianWhatsApp: "9752399005",
 
-  // Enquiry Coordinator
   coordinatorDisplayName: "Vinod Kumar Vishwakarma",
   coordinatorPhone: "9752399005",
-  coordinatorWhatsApp: "9752399005",     // Enquiry form messages are routed here
+  coordinatorWhatsApp: "9752399005",
 
-  // Optional Social Profiles & Contact Channels
   businessEmail: "",
   instagramUrl: "https://www.instagram.com/vinod_kumar_vishwakarma_sdl/",
   linkedinUrl: "",
-
-  // Service Area Customization
-  serviceArea: "Shahdol, Madhya Pradesh and nearby areas"
+  serviceArea: "Shahdol, Madhya Pradesh and nearby areas",
+  emailFormEndpoint: ""
 };
 ```
 
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-- **Node.js**: v18.x or higher
-- **npm**: v9.x or higher
-
-### Local Installation & Development
-
-1. **Clone or navigate to the repository:**
-   ```bash
-   cd vinod-electrical-services
-   ```
-
-2. **Install dependencies:**
-   ```bash
-   npm install
-   ```
-
-3. **Start the Vite development server:**
-   ```bash
-   npm run dev
-   ```
-   The application will be accessible at `http://localhost:3000`.
-
-4. **Verify TypeScript & Code Integrity:**
-   ```bash
-   npm run lint
-   # Runs: tsc --noEmit
-   ```
-
-5. **Build for Production:**
-   ```bash
-   npm run build
-   ```
-   The output files will be generated in the `dist/` directory ready for deployment.
+A 10-digit Indian mobile is accepted; country code `91` is added for `tel:` and `wa.me` links. Empty optional values hide the related UI. Never put secrets in this public file.
 
 ---
 
-## 📱 WhatsApp Enquiry Routing Workflow
+## Getting started
 
-1. Customer fills out the Enquiry Form (Name, Phone, Service, Area, Urgency).
-2. The site validates inputs in the user's selected language (English or Hindi).
-3. Clicking **"Send via WhatsApp"** formats a structured message:
-   ```text
-   *New Electrical Enquiry — Vinod Electrical Services*
-   👤 Name: Rahul Sharma
-   📞 Phone: 9876543210
-   📍 Area: Burhar Road, Shahdol
-   🛠️ Service: Wiring & Repair
-   ⚡ Urgency: Normal
-   ----------------------------------------
-   Sent via Vinod Electrical Services Website
-   ```
-4. Opens WhatsApp (web or mobile app) addressed directly to the coordinator (`9752399005`).
-5. Customer clicks **Send** in WhatsApp to deliver the enquiry directly.
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run lint     # tsc --noEmit
+npm run build    # production build in dist/
+npm run preview  # preview the build on port 3000
+```
+
+Requires Node.js 18+ and npm 9+.
 
 ---
 
-## 🔍 SEO & Rich Snippets
+## WhatsApp enquiry flow
 
-The site includes Schema.org structured data out-of-the-box:
-
-- **LocalBusiness / Electrician Schema** (`index.html`): Defines business type, geographical area (Shahdol, MP), telephone, image, and `sameAs` array linking to social profiles (Instagram).
-- **FAQPage Schema** (`FAQPage.tsx`): Exposes standard FAQs in structured JSON-LD format so search engines can render direct Q&A rich accordion snippets in Google Search results.
-
----
-
-## 🎨 Design System Palette
-
-- **Primary Navy (`#0B1C2C`):** Professionalism, security, and trust.
-- **Electric Yellow (`#F4BD32`):** Energy, attention, and high visibility CTAs.
-- **Background Light (`#F8FAFC`):** Clean, legible reading surface in light mode.
-- **Background Dark (`#0B121B`):** OLED-friendly high contrast dark mode.
-- **Typography:** DM Sans, Manrope, Noto Sans Devanagari (Hindi).
+1. Visitor fills in name, work needed, mobile number, area/address, optional date and details.
+2. The form validates locally (name, 10-digit Indian mobile, work, area).
+3. The message is built with only the fields the visitor supplied.
+4. WhatsApp opens addressed to the coordinator number.
+5. The visitor presses **Send** in WhatsApp. The site does not send or store the enquiry.
 
 ---
 
-## 📄 License & Ownership
+## Admin schedule book (`/admin`)
 
-**© Vinod Electrical Services.** All rights reserved.  
-Maintained by **Vinod Kumar Vishwakarma**, Shahdol, Madhya Pradesh.
+- Protected by a local PIN (`localStorage`), with a 60-second inactivity lock.
+- Data is stored **only in that browser**; it is not synced and not sent anywhere.
+- The public forms do not write to it. Add bookings manually or reply to WhatsApp enquiries.
+- The route is `noindex, nofollow` and is disallowed in `robots.txt`.
+
+---
+
+## Deployment
+
+- Host: **Vercel**, auto-deploy from `main`.
+- `vercel.json` rewrites SPA routes to `index.html` and sets CSP/HSTS/frame/referrer headers.
+- `.vercelignore` keeps internal docs (`brain/`, `AGENTS.md`, READMEs) out of the deployed output.
+
+---
+
+**© Vinod Electrical Services — Shahdol, Madhya Pradesh.**

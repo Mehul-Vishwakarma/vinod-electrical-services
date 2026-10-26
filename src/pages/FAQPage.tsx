@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import { CTASection } from '../components/CTASection';
+import { config } from '../config';
 
 export const FAQPage: React.FC = () => {
   const { t } = useLanguage();
@@ -63,7 +64,7 @@ export const FAQPage: React.FC = () => {
     '@type': 'Electrician',
     'name': 'Vinod Electrical Services',
     'founder': 'Vinod Kumar Vishwakarma',
-    'telephone': '+919752399005',
+    'telephone': `+${config.electricianPhone.replace(/\D/g, '')}`,
     'description': 'Professional electrical services, fitting, repairs, and house wiring with 16 Years of Experience in Shahdol, Madhya Pradesh.',
     'address': {
       '@type': 'PostalAddress',
@@ -102,13 +103,13 @@ export const FAQPage: React.FC = () => {
             )}
           </p>
           <div className="hero-actions">
-            <Link className="button button-yellow" to="/contact">
+            <Link className="btn btn--yellow" to="/contact">
               <span>{t('Send an enquiry', 'enquiry भेजें')}</span>
               <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 <path d="M7 17 17 7M9 7h8v8" />
               </svg>
             </Link>
-            <Link className="button button-outline-light" to="/services">
+            <Link className="btn btn--outline-light" to="/services">
               <span>{t('See services', 'सेवाएँ देखें')}</span>
             </Link>
           </div>
@@ -141,7 +142,7 @@ export const FAQPage: React.FC = () => {
 
           <div className="faq-more">
             <p className="disclaimer">{t('Question not listed? Get in touch directly.', 'अपना सवाल नहीं मिला? सीधे संपर्क करें।')}</p>
-            <Link className="button button-outline" to="/contact">
+            <Link className="btn btn--outline" to="/contact">
               <span>{t('Contact us', 'संपर्क करें')}</span>
               <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 <path d="M7 17 17 7M9 7h8v8" />

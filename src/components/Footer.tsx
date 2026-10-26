@@ -40,7 +40,7 @@ export const Footer: React.FC = () => {
           <div className="footer-contact">
             <button
               type="button"
-              className="button button-yellow button-small"
+              className="btn btn--yellow btn--sm"
               onClick={() => openModal()}
               style={{ width: '100%', justifyContent: 'center', fontWeight: 800 }}
             >

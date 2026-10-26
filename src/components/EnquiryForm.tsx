@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { config } from '../config';
-import { digitsOnly, whatsappHref, buildWhatsAppMessage, EnquiryFormValues, telHref } from '../utils/phone';
-import { addSchedule } from '../utils/scheduleStorage';
+import { digitsOnly, whatsappHref, buildWhatsAppMessage, EnquiryFormValues, telHref, addDaysLocalISO, toLocalISODate } from '../utils/phone';
 
 export const EnquiryForm: React.FC = () => {
   const { language, t } = useLanguage();
@@ -11,12 +10,12 @@ export const EnquiryForm: React.FC = () => {
     name: '',
     phone: '',
     locality: '',
-    property: 'home',
+    property: '',
     service: '',
     details: '',
     contact: 'WhatsApp',
     preferredDate: '',
-    preferredTime: 'Morning (9 AM - 1 PM)'
+    preferredTime: ''
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -42,10 +41,7 @@ export const EnquiryForm: React.FC = () => {
   ];
 
   const handleQuickDateSelect = (daysAhead: number) => {
-    const date = new Date();
-    date.setDate(date.getDate() + daysAhead);
-    const dateStr = date.toISOString().split('T')[0];
-    setFormValues((prev) => ({ ...prev, preferredDate: dateStr }));
+    setFormValues((prev) => ({ ...prev, preferredDate: addDaysLocalISO(daysAhead) }));
   };
 
   const handleInputChange = (field: keyof EnquiryFormValues, value: string) => {
@@ -80,21 +76,10 @@ export const EnquiryForm: React.FC = () => {
 
   const handleWhatsAppSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    setNotice(null);
+    setFallbackUrl(null);
+    setCopied(false);
     if (!validate()) return;
-
-    addSchedule({
-      customerName: formValues.name,
-      phone: formValues.phone,
-      locality: formValues.locality,
-      propertyType: 'home',
-      service: formValues.service,
-      details: formValues.details,
-      preferredDate: formValues.preferredDate,
-      preferredTime: formValues.preferredTime,
-      preferredContact: 'WhatsApp',
-      status: 'Pending',
-      notes: 'Submitted from simplified enquiry form'
-    });
 
     const target = whatsappHref(config.coordinatorWhatsApp || config.electricianWhatsApp);
     const message = buildWhatsAppMessage(formValues, language);
@@ -141,6 +126,7 @@ export const EnquiryForm: React.FC = () => {
           <input
             id="f_customer_name"
             type="text"
+            autoComplete="name"
             className={`ios-input ${errors.name ? 'has-error' : ''}`}
             placeholder={t('Enter your name', 'अपना नाम लिखें')}
             value={formValues.name}
@@ -189,6 +175,7 @@ export const EnquiryForm: React.FC = () => {
             id="f_phone"
             type="tel"
             inputMode="tel"
+            autoComplete="tel"
             className={`ios-input ${errors.phone ? 'has-error' : ''}`}
             placeholder={t('10-digit mobile number', '10 अंकों का मोबाइल नंबर')}
             value={formValues.phone}
@@ -207,6 +194,7 @@ export const EnquiryForm: React.FC = () => {
           <input
             id="f_locality"
             type="text"
+            autoComplete="street-address"
             className={`ios-input ${errors.locality ? 'has-error' : ''}`}
             placeholder={t('e.g. Kotma Road, Gandhi Chowk', 'जैसे: कोटमा रोड, गांधी चौक')}
             value={formValues.locality}
@@ -237,7 +225,7 @@ export const EnquiryForm: React.FC = () => {
             id="f_date"
             type="date"
             className="ios-input"
-            min={new Date().toISOString().split('T')[0]}
+            min={toLocalISODate()}
             value={formValues.preferredDate || ''}
             onChange={(e) => handleInputChange('preferredDate', e.target.value)}
           />
@@ -259,19 +247,19 @@ export const EnquiryForm: React.FC = () => {
         </div>
 
         <div className="ios-actions-stack">
-          <button type="submit" className="ios-primary-btn">
+          <button type="submit" className="btn btn--wa">
             <span>💬 {t('Send on WhatsApp ↗', 'WhatsApp पर भेजें ↗')}</span>
           </button>
           {phoneCallHref && (
-            <a href={phoneCallHref} className="ios-secondary-btn">
-              <span>📞 {t('Or Call: 9752399005', 'या सीधे कॉल करें: 9752399005')}</span>
+            <a href={phoneCallHref} className="btn btn--outline">
+              <span>📞 {t('Or Call: ', 'या सीधे कॉल करें: ') + config.electricianPhone}</span>
             </a>
           )}
         </div>
 
         {notice && (
           <div className="ios-notice-box">
-            <p>{notice}</p>
+            <p aria-live="polite">{notice}</p>
             {fallbackUrl && (
               <div className="ios-fallback-actions">
                 <a href={fallbackUrl} target="_blank" rel="noopener noreferrer" className="ios-fallback-link">

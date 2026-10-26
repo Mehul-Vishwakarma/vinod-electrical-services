@@ -31,7 +31,7 @@ export const ContactBar: React.FC = () => {
       aria-label={t('Quick contact', 'त्वरित संपर्क')}
     >
       {hasCall && (
-        <a className="bar-call" href={barCallHref} title={t('Call Electrician', 'कॉल करें')}>
+        <a className="btn btn--outline bar-call" href={barCallHref} title={t('Call Electrician', 'कॉल करें')}>
           <svg className="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1.03-.24 11.4 11.4 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.57 1 1 0 0 1-.24 1.03z"/>
           </svg>
@@ -41,27 +41,16 @@ export const ContactBar: React.FC = () => {
 
       <button
         type="button"
-        className="bar-book"
+        className="btn btn--yellow bar-book"
         onClick={() => openModal()}
         title={t('Book Work Online', 'काम बुक करें')}
-        style={{
-          background: 'var(--yellow)',
-          color: 'var(--navy)',
-          fontWeight: 800,
-          border: 'none',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: '5px',
-          cursor: 'pointer'
-        }}
       >
         <span style={{ fontSize: '15px' }}>⚡</span>
         <span>{t('Book Work', 'काम बुक करें')}</span>
       </button>
 
       {hasWa && (
-        <a className="bar-wa" href={barWaHref} target="_blank" rel="noopener noreferrer" title="WhatsApp Chat">
+        <a className="btn btn--wa bar-wa" href={barWaHref} target="_blank" rel="noopener noreferrer" title="WhatsApp Chat">
           <svg className="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <path d="M4 4h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4v-4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1m2 4v1.5h12V8zm0 3.5V13h8v-1.5z"/>
           </svg>
@@ -71,7 +60,7 @@ export const ContactBar: React.FC = () => {
 
       {hasInsta && (
         <a
-          className="bar-insta"
+          className="btn btn--outline bar-insta"
           href={config.instagramUrl}
           target="_blank"
           rel="noopener noreferrer"

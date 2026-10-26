@@ -2,8 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { useEnquiryModal } from '../context/EnquiryModalContext';
 import { config } from '../config';
-import { digitsOnly, whatsappHref, buildWhatsAppMessage, EnquiryFormValues, telHref } from '../utils/phone';
-import { addSchedule } from '../utils/scheduleStorage';
+import { digitsOnly, whatsappHref, buildWhatsAppMessage, EnquiryFormValues, telHref, addDaysLocalISO, toLocalISODate } from '../utils/phone';
 
 export const EnquiryModal: React.FC = () => {
   const { language, t } = useLanguage();
@@ -13,12 +12,12 @@ export const EnquiryModal: React.FC = () => {
     name: '',
     phone: '',
     locality: '',
-    property: 'home',
+    property: '',
     service: '',
     details: '',
     contact: 'WhatsApp',
     preferredDate: '',
-    preferredTime: 'Morning (9 AM - 1 PM)'
+    preferredTime: ''
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -26,10 +25,15 @@ export const EnquiryModal: React.FC = () => {
   const [fallbackUrl, setFallbackUrl] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
-  // Sync prefilled service when modal opens
+  // Sync prefilled service and clear stale result notices when the modal opens
   useEffect(() => {
-    if (prefilledService) {
-      setFormValues((prev) => ({ ...prev, service: prefilledService }));
+    if (isOpen) {
+      setNotice(null);
+      setFallbackUrl(null);
+      setCopied(false);
+      if (prefilledService) {
+        setFormValues((prev) => ({ ...prev, service: prefilledService }));
+      }
     }
   }, [prefilledService, isOpen]);
 
@@ -64,10 +68,7 @@ export const EnquiryModal: React.FC = () => {
   ];
 
   const handleQuickDateSelect = (daysAhead: number) => {
-    const date = new Date();
-    date.setDate(date.getDate() + daysAhead);
-    const dateStr = date.toISOString().split('T')[0];
-    setFormValues((prev) => ({ ...prev, preferredDate: dateStr }));
+    setFormValues((prev) => ({ ...prev, preferredDate: addDaysLocalISO(daysAhead) }));
   };
 
   const handleInputChange = (field: keyof EnquiryFormValues, value: string) => {
@@ -103,22 +104,10 @@ export const EnquiryModal: React.FC = () => {
 
   const handleWhatsAppSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    setNotice(null);
+    setFallbackUrl(null);
+    setCopied(false);
     if (!validate()) return;
-
-    // Save locally to Vinod's schedule storage
-    addSchedule({
-      customerName: formValues.name,
-      phone: formValues.phone,
-      locality: formValues.locality,
-      propertyType: (formValues.property as 'home' | 'shop' | 'project') || 'home',
-      service: formValues.service,
-      details: formValues.details,
-      preferredDate: formValues.preferredDate,
-      preferredTime: formValues.preferredTime,
-      preferredContact: 'WhatsApp',
-      status: 'Pending',
-      notes: 'Submitted via Quick Booking Form'
-    });
 
     const target = whatsappHref(config.coordinatorWhatsApp || config.electricianWhatsApp);
     const message = buildWhatsAppMessage(formValues, language);
@@ -190,6 +179,7 @@ export const EnquiryModal: React.FC = () => {
             <input
               id="modal_name"
               type="text"
+              autoComplete="name"
               className={`ios-input ${errors.name ? 'has-error' : ''}`}
               placeholder={t('e.g. Ramesh Kumar', 'जैसे: रमेश कुमार')}
               value={formValues.name}
@@ -242,8 +232,9 @@ export const EnquiryModal: React.FC = () => {
               id="modal_phone"
               type="tel"
               inputMode="tel"
+              autoComplete="tel"
               className={`ios-input ${errors.phone ? 'has-error' : ''}`}
-              placeholder={t('10-digit phone number (e.g. 97523XXXXX)', '10 अंकों का नंबर (जैसे: 9752399005)')}
+              placeholder={t('10-digit phone number (e.g. 98765XXXXX)', '10 अंकों का नंबर (जैसे: 98765XXXXX)')}
               value={formValues.phone}
               onChange={(e) => handleInputChange('phone', e.target.value)}
               maxLength={15}
@@ -261,6 +252,7 @@ export const EnquiryModal: React.FC = () => {
             <input
               id="modal_locality"
               type="text"
+              autoComplete="street-address"
               className={`ios-input ${errors.locality ? 'has-error' : ''}`}
               placeholder={t('e.g. Kotma Road / Gandhi Chowk / Burhar', 'जैसे: कोटमा रोड, गांधी चौक, बुढ़ार')}
               value={formValues.locality}
@@ -295,7 +287,7 @@ export const EnquiryModal: React.FC = () => {
               id="modal_date"
               type="date"
               className="ios-input"
-              min={new Date().toISOString().split('T')[0]}
+              min={toLocalISODate()}
               value={formValues.preferredDate || ''}
               onChange={(e) => handleInputChange('preferredDate', e.target.value)}
             />
@@ -319,7 +311,7 @@ export const EnquiryModal: React.FC = () => {
 
           {/* Submit Action Buttons */}
           <div className="ios-actions-stack">
-            <button type="submit" className="ios-primary-btn">
+            <button type="submit" className="btn btn--wa">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
                 <path d="M12 2C6.48 2 2 6.48 2 12c0 2.17.69 4.19 1.86 5.86L2.5 21.5l3.78-1.32C7.88 21.28 9.87 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm5.13 14.12c-.22.62-1.28 1.18-1.78 1.23-.48.04-1.09.21-3.52-.77-2.91-1.18-4.78-4.13-4.93-4.32-.14-.2-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.27-.29.59-.36.79-.36.2 0 .4 0 .58.01.19.01.44-.07.69.53.25.6.86 2.09.93 2.24.07.15.12.33.02.53-.1.2-.15.32-.3.5-.15.18-.32.4-.46.54-.15.15-.3.31-.13.61.17.3 0.77 1.27 1.65 2.05 1.13.99 2.08 1.3 2.38 1.45.3.15.48.13.66-.08.18-.21.78-.91.99-1.22.21-.31.42-.26.71-.15.29.11 1.85.87 2.17 1.03.32.16.53.24.61.37.08.13.08.77-.14 1.39z" />
               </svg>
@@ -327,18 +319,18 @@ export const EnquiryModal: React.FC = () => {
             </button>
 
             {phoneCallHref && (
-              <a href={phoneCallHref} className="ios-secondary-btn">
+              <a href={phoneCallHref} className="btn btn--outline">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
                   <path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1.03-.24 11.4 11.4 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.57 1 1 0 0 1-.24 1.03z" />
                 </svg>
-                <span>{t('Or Call Directly: 9752399005', 'या सीधे फोन मिलाएँ: 9752399005')}</span>
+                <span>{t('Or Call Directly: ', 'या सीधे फोन मिलाएँ: ') + config.coordinatorPhone}</span>
               </a>
             )}
           </div>
 
           {notice && (
             <div className="ios-notice-box">
-              <p>{notice}</p>
+              <p aria-live="polite">{notice}</p>
               {fallbackUrl && (
                 <div className="ios-fallback-actions">
                   <a href={fallbackUrl} target="_blank" rel="noopener noreferrer" className="ios-fallback-link">

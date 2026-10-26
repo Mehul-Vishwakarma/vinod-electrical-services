@@ -22,13 +22,13 @@ export const AreaPage: React.FC = () => {
             )}
           </p>
           <div className="hero-actions">
-            <Link className="button button-yellow" to="/contact">
+            <Link className="btn btn--yellow" to="/contact">
               <span>{t('Share your location', 'अपनी लोकेशन भेजें')}</span>
               <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 <path d="M7 17 17 7M9 7h8v8" />
               </svg>
             </Link>
-            <Link className="button button-outline-light" to="/services">
+            <Link className="btn btn--outline-light" to="/services">
               <span>{t('See services', 'सेवाएँ देखें')}</span>
             </Link>
           </div>
@@ -66,10 +66,10 @@ export const AreaPage: React.FC = () => {
               <strong>{t('Share your location', 'अपनी लोकेशन भेजें')}</strong>
               <p>{t('Send the area, a landmark and the job details.', 'इलाका, लैंडमार्क और काम की जानकारी भेजें।')}</p>
               <div className="button-wrap">
-                <Link className="button button-yellow" to="/contact">
+                <Link className="btn btn--yellow" to="/contact">
                   <span>{t('Send the details', 'जानकारी भेजें')}</span>
                 </Link>
-                <Link className="button button-outline" to="/faq">
+                <Link className="btn btn--outline" to="/faq">
                   <span>{t('See FAQs', 'सवाल देखें')}</span>
                 </Link>
               </div>

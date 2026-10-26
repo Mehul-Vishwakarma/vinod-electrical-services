@@ -24,15 +24,15 @@ export const AboutPage: React.FC = () => {
       badgeHi: 'मकान व बिल्डिंग',
       titleEn: 'Complete House Wiring & Fitting',
       titleHi: 'नए मकानों और बिल्डिंग की संपूर्ण फिटिंग',
-      descEn: 'Completed full underground piping, wiring, MCB distribution boards, switchboards, fans and lighting for homes.',
-      descHi: 'सैकड़ों घरों में शुरू से अंत तक अंडरग्राउंड वायरिंग, मेन बोर्ड, स्विचबोर्ड और लाइट-पंखे की सुरक्षित फिटिंग।'
+      descEn: 'Full underground piping, wiring, MCB distribution boards, switchboards, fans and lighting work for homes.',
+      descHi: 'घरों में शुरू से अंत तक अंडरग्राउंड वायरिंग, मेन बोर्ड, स्विचबोर्ड और लाइट-पंखे की सुरक्षित फिटिंग।'
     },
     {
       badge: 'Shops & Projects',
       badgeHi: 'दुकान व प्रोजेक्ट',
       titleEn: 'Commercial Shops & Contract Work',
       titleHi: 'दुकानों, शोरूम और ऑफिस के बड़े ठेके',
-      descEn: 'Handled heavy load wiring, display lighting, inverter setups and regular maintenance for commercial spaces.',
+      descEn: 'Heavy load wiring, display lighting, inverter setups and maintenance for commercial spaces.',
       descHi: 'व्यापारिक दुकानों, गोदामों, दफ्तरों और कमर्शियल बिल्डिंग्स में इलेक्ट्रिकल फिटिंग और मेंटेनेंस कॉन्ट्रैक्ट।'
     },
     {
@@ -40,7 +40,7 @@ export const AboutPage: React.FC = () => {
       badgeHi: 'रिपेयर व फॉल्ट',
       titleEn: 'Fast Fault Finding & Appliance Repair',
       titleHi: 'शॉर्ट-सर्किट और उपकरण रिपेयर',
-      descEn: 'Thousands of quick repairs for ceiling fans, geysers, MCB trips, inverters, water motors and line faults.',
+      descEn: 'Quick fault finding and repair for ceiling fans, geysers, MCB trips, inverters, water motors and line faults.',
       descHi: 'सीलिंग फैन, गीज़र, इन्वर्टर, पानी की मोटर और बिजली लाइन के फॉल्ट को तुरंत पकड़कर ठीक करने का अनुभव।'
     }
   ];
@@ -78,18 +78,18 @@ export const AboutPage: React.FC = () => {
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
               <button
                 type="button"
-                className="button button-yellow"
+                className="btn btn--yellow"
                 onClick={() => openModal()}
               >
                 ⚡ {t('Book Work', 'काम बुक करें')}
               </button>
               {callHref && (
-                <a className="button button-outline" href={callHref}>
-                  📞 {t('Call: 9752399005', 'कॉल: 9752399005')}
+                <a className="btn btn--outline" href={callHref}>
+                  📞 {t('Call: ', 'कॉल: ') + config.electricianPhone}
                 </a>
               )}
               {waHref && (
-                <a className="button button-outline" href={waHref} target="_blank" rel="noopener noreferrer">
+                <a className="btn btn--outline" href={waHref} target="_blank" rel="noopener noreferrer">
                   💬 WhatsApp
                 </a>
               )}

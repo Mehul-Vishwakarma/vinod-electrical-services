@@ -21,7 +21,7 @@ Implementation: `config.js` (values) and `script.js` (behaviour). Do not hard-co
 
 Consequence: the electrician and coordinator cards show (both under the owner's name/number), the hero direct Call/WhatsApp actions and the mobile contact bar are active, and the form opens WhatsApp at the owner's number. **Live 2026-10-23:** the deployed release `edeb34e` serves this config; the real-phone enquiry test is still `PENDING`.
 
-Number-format note: the stored value is a bare 10-digit mobile. `whatsappHref()` adds `91` automatically, so WhatsApp links are correct. `telHref()` renders `tel:+9752399005` — a 10-digit string without the country code — which browsers generally dial with default region assumptions. If call-dial misbehaves on a real phone, change both fields to the 12-digit `919752399005` form ([10](./10-TESTING-CHECKLIST.md) real-phone check).
+Number-format note: the stored value is a bare 10-digit mobile. Both `whatsappHref()` and `telHref()` now add `91` automatically, so links resolve to `wa.me/919752399005` and `tel:+919752399005`. Still confirm dialling on a real phone ([10](./10-TESTING-CHECKLIST.md)).
 
 ## Number formats
 

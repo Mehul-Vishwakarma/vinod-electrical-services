@@ -145,7 +145,7 @@ export const HomePage: React.FC = () => {
       badgeHi: 'दुकान व प्रोजेक्ट',
       titleEn: 'Shops, Offices & Building Contracts',
       titleHi: 'दुकानों, दफ्तरों और बिल्डिंग के बड़े काम',
-      descEn: 'Completed heavy electrical setups, panel boards, display lighting and regular maintenance for local businesses.',
+      descEn: 'Heavy electrical setups, panel boards, display lighting and regular maintenance for local businesses.',
       descHi: 'शाहडोल की दुकानों, शोरूम और कमर्शियल बिल्डिंग्स में लोड सेटअप, लाइटिंग और मेंटेनेंस कॉन्ट्रैक्ट।'
     },
     {
@@ -203,7 +203,7 @@ export const HomePage: React.FC = () => {
                 <a className="ios-big-action-btn ios-btn-call" href={heroCallHref}>
                   <span className="ios-btn-emoji">📞</span>
                   <div className="ios-btn-text">
-                    <strong>{t('Call: 9752399005', 'सीधे कॉल करें: 9752399005')}</strong>
+                    <strong>{t('Call: ', 'सीधे कॉल करें: ') + config.electricianPhone}</strong>
                     <small>{t('Speak directly with Vinod Ji', 'सीधे विनोद जी से बात करें')}</small>
                   </div>
                 </a>
@@ -313,7 +313,7 @@ export const HomePage: React.FC = () => {
             </div>
             <button
               type="button"
-              className="button button-yellow"
+              className="btn btn--yellow"
               style={{ minHeight: '52px', padding: '14px 26px', fontSize: '15px', fontWeight: 800, borderRadius: '14px' }}
               onClick={() => openModal()}
             >

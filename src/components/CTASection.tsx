@@ -34,7 +34,7 @@ export const CTASection: React.FC<CTASectionProps> = ({
           <div className="cta-actions">
             <button
               type="button"
-              className="button button-dark"
+              className="btn btn--dark"
               onClick={() => openModal()}
             >
               <span>⚡ {t('Book Work (Quick Form)', '1-क्लिक बुकिंग फॉर्म')}</span>
@@ -42,7 +42,7 @@ export const CTASection: React.FC<CTASectionProps> = ({
                 <path d="M7 17 17 7M9 7h8v8"/>
               </svg>
             </button>
-            <Link className="button button-outline" to={secondaryTo}>
+            <Link className="btn btn--outline" to={secondaryTo}>
               <span>{t(secondaryEn, secondaryHi)}</span>
             </Link>
           </div>

@@ -1,6 +1,8 @@
 # 08 — Technical architecture
 
-All technical statements below were checked against the repository on 2026-10-23. Re-check after code changes.
+> **2026-10-26 reality check:** most of the static-era detail below is historical. The live app is **React 18 + TypeScript + Vite** (`src/`), with `public/config.js` as the runtime contact config and `vercel.json` rewriting SPA routes to `index.html`. Use [README.md](../README.md) and `AGENTS.md` for the current stack. The old `styles.css`, `script.js` and six static HTML pages are no longer the running app.
+
+All static-era statements below were checked against the repository on 2026-10-23. Re-check after code changes.
 
 ## Stack
 

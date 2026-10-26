@@ -1,6 +1,10 @@
 User-agent: *
 Allow: /
 
+Disallow: /admin
+Disallow: /admin.html
+Disallow: /schedules
+Disallow: /vinod-schedules
 Disallow: /brain/
 Disallow: /AGENTS.md
 Disallow: /README.md

@@ -117,16 +117,8 @@ export const Header: React.FC = () => {
 
             <button
               type="button"
-              className="button button-small button-yellow header-booking-btn"
+              className="btn btn--sm btn--yellow"
               onClick={() => openModal()}
-              style={{
-                fontWeight: 800,
-                whiteSpace: 'nowrap',
-                gap: '6px',
-                borderRadius: '12px',
-                padding: '9px 15px',
-                fontSize: '13px'
-              }}
             >
               <span>⚡</span>
               <span>{t('Book Work', 'काम बुक करें')}</span>

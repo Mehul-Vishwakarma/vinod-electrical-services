@@ -44,7 +44,7 @@ export const ContactPage: React.FC = () => {
                 <a className="ios-big-action-btn ios-btn-call" href={electricianCallHref}>
                   <span className="ios-btn-emoji">📞</span>
                   <div className="ios-btn-text">
-                    <strong>{t('Call: 9752399005', 'कॉल करें: 9752399005')}</strong>
+                    <strong>{t('Call: ', 'कॉल करें: ') + config.electricianPhone}</strong>
                     <small>{t('Tap to dial directly', 'सीधे बात करने के लिए दबाएँ')}</small>
                   </div>
                 </a>
@@ -59,7 +59,7 @@ export const ContactPage: React.FC = () => {
                 >
                   <span className="ios-btn-emoji">💬</span>
                   <div className="ios-btn-text">
-                    <strong>{t('Direct WhatsApp: 9752399005', 'WhatsApp करें: 9752399005')}</strong>
+                    <strong>{t('Direct WhatsApp: ', 'WhatsApp करें: ') + config.electricianWhatsApp}</strong>
                     <small>{t('Send photo or message on WhatsApp', 'WhatsApp पर फोटो या मैसेज भेजें')}</small>
                   </div>
                 </a>

@@ -2,25 +2,25 @@
 
 **Read this file before any significant coding, content, or deployment work.** It is the entry point to the project's persistent knowledge base ("the brain"). It is intentionally short.
 
-Last reviewed: 2026-10-23
+Last reviewed: 2026-10-26
 
 ## What this project is
 
-A six-page, static, English-first lead-generation website for **Vinod Electrical Services**, the electrical business of **Vinod Kumar Vishwakarma** in **Shahdol, Madhya Pradesh, India**. The pages are `index.html` (home), `services.html`, `about.html`, `area.html`, `faq.html`, and `contact.html`. English is the default; Hindi is available through a toggle, and a first-visit popup on the home page stores the visitor's choice. The site has no backend, database, or e-commerce. Its job is to help a visitor call, WhatsApp, or send an enquiry.
+A six-page, English-first lead-generation website for **Vinod Electrical Services**, the electrical business of **Vinod Kumar Vishwakarma** in **Shahdol, Madhya Pradesh, India**. It is a **React 18 + TypeScript + Vite** single-page app: routes `/`, `/services`, `/about`, `/area`, `/faq`, `/contact` (the old `*.html` URLs are aliases). English is the default; Hindi is available through a toggle, and a first-visit popup on the home page stores the visitor's choice. The site has no backend, database, or e-commerce. Its job is to help a visitor call, WhatsApp, or send an enquiry.
 
-Current reality: all six pages are **LIVE** at `https://vinod-electrical-services.vercel.app/` (release `edeb34e`, deployed 2026-10-23 with the owner's explicit approval; pushes to `main` auto-deploy). The live build includes the six-page split, "16 Years of Experience" highlight, first-visit language popup, service-area section, hero direct actions, responsive/motion polish, page-specific metadata, six-URL sitemap, the owner-supplied contact number in `config.js`, the no-rates pricing line on the contact page, and the real logo at `assets/logo.png`. Live HTTP checks passed (all pages, config, logo, sitemap, security headers). Still open: the **real-phone pass** (contact links, popup on a phone, one complete WhatsApp enquiry) and the published landmark is unverified. Do not describe the site as launch-complete or end-to-end verified until those pass.
+Current reality: the site is **LIVE** at `https://vinod-electrical-services.vercel.app/` and auto-deploys from `main`. The live build is the React/Vite app with the owner-supplied contact number, "16 Years of Experience" highlight, first-visit language popup, service-area section, hero direct actions, per-route metadata, six-URL sitemap and the real logo at `public/assets/logo.png`. Still open: the **real-phone pass** (contact links, popup on a phone, one complete WhatsApp enquiry) and the published landmark is unverified. Do not describe the site as launch-complete or end-to-end verified until those pass.
 
 ## Source-of-truth order
 
 When documents disagree, use this order for **intent**, and treat code as evidence of **current implementation**:
 
 1. **Owner-confirmed facts and decisions in this brain** — labelled `CONFIRMED`. This is what the site should be.
-2. **Verified code and live behaviour** — the six HTML pages, `styles.css`, `script.js`, `config.js`. This is what the site currently does. If it conflicts with a confirmed fact, treat the code as a bug or an open task, not as permission to rewrite the requirement.
+2. **Verified code and live behaviour** — `src/` (pages, components, contexts), `src/config.ts`, `public/config.js`, `public/sitemap.xml`. This is what the site currently does. If it conflicts with a confirmed fact, treat the code as a bug or an open task, not as permission to rewrite the requirement.
 3. **This brain's requirements and proposals** — labelled `PROPOSED` or `PENDING`.
 4. **`README-HI-EN.md`** — setup and deployment guide. Useful, but older than code changes; verify before relying on it.
 5. **`README.md`** — short project overview for humans.
 
-`config.js` is the runtime source of truth for contact values. Do not duplicate numbers elsewhere.
+`public/config.js` is the runtime source of truth for contact values; keep `src/config.ts` defaults in sync. Do not duplicate numbers elsewhere — derive display text from `config`.
 
 Never turn an assumption into a fact. Never invent phone numbers, addresses, prices, reviews, certificates, hours, staff, or URLs. If two documents conflict, write a `CONFLICT` note in [13-DECISIONS-LOG.md](./13-DECISIONS-LOG.md) and ask the owner; do not silently pick one.
 
@@ -62,7 +62,7 @@ Also read [`../README.md`](../README.md) for a human-facing overview and [`../RE
 2. When a decision changes, update the owning document **and** add an entry to [13-DECISIONS-LOG.md](./13-DECISIONS-LOG.md).
 3. When code changes behaviour, update the affected brain file(s) in the same work session.
 4. Update [14-TASKS-AND-PROGRESS.md](./14-TASKS-AND-PROGRESS.md) only at meaningful milestones, and never mark something complete without a test result or direct verification.
-5. Keep `config.js` as the single runtime source of contact values. Do not hard-code numbers in HTML or docs.
+5. Keep `public/config.js` as the single runtime source of contact values (`src/config.ts` mirrors the defaults). Do not hard-code numbers in components, HTML or docs.
 6. Never put passwords, tokens, API keys, private customer data, or full personal contact details in this brain or in Git.
 7. Record unknown values as `PENDING`, not as plausible placeholders.
 8. Keep the master short. Detailed tables belong in the specific document.
@@ -83,4 +83,5 @@ Also read [`../README.md`](../README.md) for a human-facing overview and [`../RE
 - The website does **not** save enquiries, send email silently, or confirm bookings. Never claim that it does.
 - Unconfigured contact actions stay hidden or show an honest setup message.
 - Placeholder panels are not proof of completed work. Only real, permission-cleared photos may be labelled as completed work.
-- `config.js` is public client-side code. No secrets belong there.
+- Do not add fake testimonials, ratings, sample customers or seeded demo bookings. The `/admin` schedule book is device-local, not a server database.
+- `public/config.js` is public client-side code. No secrets belong there.
