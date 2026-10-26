@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
+import { useEnquiryModal } from '../context/EnquiryModalContext';
 
 interface CTASectionProps {
   secondaryTo?: string;
@@ -14,6 +15,7 @@ export const CTASection: React.FC<CTASectionProps> = ({
   secondaryHi = 'सवाल देखें'
 }) => {
   const { t } = useLanguage();
+  const { openModal } = useEnquiryModal();
 
   return (
     <section className="section-cta">
@@ -24,18 +26,22 @@ export const CTASection: React.FC<CTASectionProps> = ({
             <h2>{t('Tell us about your job.', 'अपने काम के बारे में बताएँ।')}</h2>
             <p>
               {t(
-                'Reach out by call, WhatsApp or the enquiry form. Work is confirmed after availability and details are checked.',
-                'कॉल, WhatsApp या enquiry फॉर्म से संपर्क करें। काम उपलब्धता और जानकारी की पुष्टि के बाद तय होगा।'
+                'Reach out by call, WhatsApp or the quick enquiry form. Work is confirmed after availability and details are checked.',
+                'कॉल, WhatsApp या 1-क्लिक enquiry फॉर्म से संपर्क करें। काम उपलब्धता और जानकारी की पुष्टि के बाद तय होगा।'
               )}
             </p>
           </div>
           <div className="cta-actions">
-            <Link className="button button-dark" to="/contact">
-              <span>{t('Send an enquiry', 'enquiry भेजें')}</span>
+            <button
+              type="button"
+              className="button button-dark"
+              onClick={() => openModal()}
+            >
+              <span>⚡ {t('1-Click Enquiry Popup', '1-क्लिक बुकिंग फॉर्म')}</span>
               <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 <path d="M7 17 17 7M9 7h8v8"/>
               </svg>
-            </Link>
+            </button>
             <Link className="button button-outline" to={secondaryTo}>
               <span>{t(secondaryEn, secondaryHi)}</span>
             </Link>
@@ -45,3 +51,4 @@ export const CTASection: React.FC<CTASectionProps> = ({
     </section>
   );
 };
+

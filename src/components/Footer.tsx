@@ -1,11 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
+import { useEnquiryModal } from '../context/EnquiryModalContext';
 import { config } from '../config';
 import { telHref, whatsappHref } from '../utils/phone';
 
 export const Footer: React.FC = () => {
   const { t } = useLanguage();
+  const { openModal } = useEnquiryModal();
   const callHref = telHref(config.electricianPhone);
   const waHref = whatsappHref(config.electricianWhatsApp);
 
@@ -34,14 +36,17 @@ export const Footer: React.FC = () => {
         </div>
 
         <div className="footer-col">
-          <h3>{t('Pages', 'पेज')}</h3>
-          <nav className="footer-nav" aria-label={t('Footer navigation', 'फुटर नेविगेशन')}>
-            <Link to="/services">{t('Services', 'सेवाएँ')}</Link>
-            <Link to="/about">{t('About', 'हमारे बारे में')}</Link>
-            <Link to="/area">{t('Service Area', 'सेवा क्षेत्र')}</Link>
-            <Link to="/faq">{t('FAQ', 'सवाल-जवाब')}</Link>
-            <Link to="/contact">{t('Contact', 'संपर्क')}</Link>
-          </nav>
+          <h3>{t('Direct Actions', 'सीधा संपर्क व बुकिंग')}</h3>
+          <div className="footer-contact">
+            <button
+              type="button"
+              className="button button-yellow button-small"
+              onClick={() => openModal()}
+              style={{ width: '100%', justifyContent: 'center', fontWeight: 800 }}
+            >
+              ⚡ {t('Book Work (Popup Form)', 'काम बुक करें (पॉपअप)')}
+            </button>
+          </div>
         </div>
 
         <div className="footer-col">

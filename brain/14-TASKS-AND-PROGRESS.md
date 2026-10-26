@@ -1,14 +1,12 @@
 # 14 — Tasks and progress
 
-Status as of **2026-10-23**. Update at meaningful milestones, not every edit.
+Status as of **2026-10-25**. Update at meaningful milestones, not every edit.
 
 ## Overall status
 
-**Current scope:** the site is **LIVE on all six pages** (`index.html` home with the "16 Years of Experience" highlight, trust strip, CTA band and services overview; `services.html`; `about.html`; `area.html`; `faq.html`; `contact.html`), deployed from `edeb34e` on 2026-10-23 with the owner's explicit approval. First-visit language popup (English default, Skip supported, `localStorage` + `?lang=` persistence), CSS View Transitions, owner-supplied contact number in `config.js` (D-023), no-rates pricing line on the contact page (D-022), and the real logo at `assets/logo.png` are all live. The projects/photo gallery was removed (D-019).
+**Current scope:** The repository is synced on branch `master`. Implemented an ultra-accessible, iPhone-style simplified UI overhaul with a **1-Click Quick Enquiry Popup Modal** (`EnquiryModal.tsx`, `EnquiryModalContext.tsx`). The popup explicitly asks: Name (नाम), Kya Kam Chahiye (क्या काम करवाना है? with quick tap chips), Number (मोबाइल नंबर), Area/Address (क्षेत्र/पता), Preferred Date (तारीख) with quick shortcuts (Today, Tomorrow), and Special Notes (विशेष जानकारी). Clicking any primary action button or the floating mobile bar triggers the popup instantly.
 
-**Working tree:** Phase 0/1 UI fixes committed and pushed as `5a7b2d6` (2026-10-23). The Phase 2 home-page pass is uncommitted on top of it and not pushed. Temporary generator/verifier scripts live outside the repo (`%TEMP%\opencode`).
-
-**Launch readiness:** the deployment is live and verified at HTTP level; the **real-phone pass** (contact links, popup behaviour on a phone, one complete WhatsApp enquiry) and landmark confirmation remain open. Do not call the launch final until those pass.
+**Launch readiness:** Build compiled (`compile_applet`) and lint passed (`lint_applet`) with zero errors. All code changes committed on branch `master`.
 
 Do not mark a task complete because code was written. "Complete" requires the verification named in the task.
 

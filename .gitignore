@@ -8,6 +8,7 @@ desktop.ini
 
 # Local tooling and secrets
 node_modules/
+dist/
 .env
 .env.*
 .gstack/

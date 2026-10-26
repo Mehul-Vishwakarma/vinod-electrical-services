@@ -1,216 +1,148 @@
 import React, { useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
-import { config } from '../config';
-import { telHref } from '../utils/phone';
-import { CTASection } from '../components/CTASection';
+import { useEnquiryModal } from '../context/EnquiryModalContext';
+
+// Custom SVG icons matching HomePage
+const HomeWiringIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M3 9.5 12 3l9 7.5v9a1.5 1.5 0 0 1-1.5 1.5H4.5A1.5 1.5 0 0 1 3 19.5z" />
+    <path d="M12.5 7.5 9 12.5h4.5l-2 5" strokeWidth="2.2" stroke="var(--navy)" fill="var(--yellow)" />
+  </svg>
+);
+
+const FanRepairIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="3" fill="var(--yellow)" fillOpacity="0.4" />
+    <path d="M12 9V2.5a2.5 2.5 0 0 1 5 0c0 2.2-2.2 4.3-5 6.5" />
+    <path d="M9.4 13.5 3.8 17a2.5 2.5 0 0 1-2.5-4.3c1.9-1.1 4.7-1 8.1.8" />
+    <path d="M14.6 13.5 20.2 17a2.5 2.5 0 0 0 2.5-4.3c-1.9-1.1-4.7-1-8.1.8" />
+    <circle cx="12" cy="12" r="1.2" fill="currentColor" />
+  </svg>
+);
+
+const SwitchboardIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="3" y="3" width="18" height="18" rx="4" />
+    <rect x="6" y="7" width="4.5" height="10" rx="1.5" fill="var(--yellow)" fillOpacity="0.35" strokeWidth="1.7" />
+    <line x1="6" y1="12" x2="10.5" y2="12" strokeWidth="1.7" />
+    <circle cx="15.5" cy="8.5" r="1.5" fill="currentColor" />
+    <circle cx="15.5" cy="14.5" r="1.5" fill="currentColor" />
+    <path d="M14 11.5h3" strokeWidth="1.7" />
+  </svg>
+);
+
+const MCBIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="4" y="2.5" width="16" height="19" rx="3" />
+    <line x1="4" y1="8" x2="20" y2="8" strokeWidth="1.6" />
+    <rect x="7" y="11" width="3.5" height="7" rx="1.2" fill="var(--yellow)" strokeWidth="1.6" />
+    <rect x="13.5" y="11" width="3.5" height="7" rx="1.2" strokeWidth="1.6" />
+    <path d="M11.5 4.5 10 6.5h2l-1 1.5" strokeWidth="1.5" fill="currentColor" />
+  </svg>
+);
+
+const CommercialIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M3 21h18" strokeWidth="2" />
+    <path d="M4.5 21V7l1.5-3.5h12L19.5 7v14" />
+    <path d="M3 7.5h18" strokeWidth="1.8" />
+    <path d="M8.5 7.5v2.5a1.75 1.75 0 0 1-3.5 0V7.5" />
+    <path d="M13.75 7.5v2.5a1.75 1.75 0 0 1-3.5 0V7.5" />
+    <path d="M19 7.5v2.5a1.75 1.75 0 0 1-3.5 0V7.5" />
+    <rect x="8.5" y="14" width="7" height="7" rx="1" fill="var(--yellow)" fillOpacity="0.3" />
+  </svg>
+);
 
 export const ServicesPage: React.FC = () => {
-  const { t } = useLanguage();
-  const heroCallHref = telHref(config.electricianPhone);
+  const { language, t } = useLanguage();
+  const { openModal } = useEnquiryModal();
   const location = useLocation();
 
   useEffect(() => {
     if (location.hash) {
       const el = document.getElementById(location.hash.replace('#', ''));
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
-      }
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
     } else {
       window.scrollTo(0, 0);
     }
   }, [location]);
 
+  const servicesList = [
+    {
+      id: 'residential',
+      Icon: HomeWiringIcon,
+      titleEn: 'Home & Building Wiring',
+      titleHi: 'घर और बिल्डिंग की पूरी वायरिंग',
+      descEn: 'New house concealed/underground wiring, room points, main boards & complete electrical fitting.',
+      descHi: 'नए मकान की अंडरग्राउंड वायरिंग, रूम पॉइंट्स, मेन बोर्ड और पूरी इलेक्ट्रिकल फिटिंग।'
+    },
+    {
+      id: 'repair',
+      Icon: FanRepairIcon,
+      titleEn: 'Fan, Geyser & Appliance Repair',
+      titleHi: 'पंखा, गीज़र और उपकरण रिपेयर',
+      descEn: 'Ceiling/wall/table fans, capacitors, geyser installation & repair, cooler & iron repair.',
+      descHi: 'सीलिंग/वॉल फैन, कैपेसिटर, गीज़र फिटिंग व रिपेयर, कूलर और प्रेस रिपेयर।'
+    },
+    {
+      id: 'switches',
+      Icon: SwitchboardIcon,
+      titleEn: 'Switchboards, LED & Sensor Lights',
+      titleHi: 'स्विचबोर्ड, LED और सेंसर लाइट',
+      descEn: 'Modular switchboard installation, socket replacement, profile/sensor lights & decorative lighting.',
+      descHi: 'मॉड्यूलर स्विचबोर्ड, सॉकेट बदलना, सेंसर लाइट और फैंसी LED लाइट फिटिंग।'
+    },
+    {
+      id: 'wiring',
+      Icon: MCBIcon,
+      titleEn: 'MCB, Fuse, Inverter & Motor',
+      titleHi: 'MCB, फ्यूज़, इन्वर्टर और मोटर',
+      descEn: 'Short-circuit fault repair, MCB distribution box, inverter-battery setup & water pump connection.',
+      descHi: 'शॉर्ट-सर्किट ठीक करना, MCB बॉक्स, इन्वर्टर-बैटरी कनेक्शन और पानी की मोटर।'
+    },
+    {
+      id: 'commercial',
+      Icon: CommercialIcon,
+      titleEn: 'Shop, Office & Commercial Contracts',
+      titleHi: 'दुकान, ऑफिस और कॉन्ट्रैक्ट प्रोजेक्ट',
+      descEn: 'Complete electrical setup, load wiring and maintenance contracts for shops, offices and buildings.',
+      descHi: 'दुकानों, शोरूम, ऑफिस और बड़ी बिल्डिंग के इलेक्ट्रिकल ठेके (Contract) और मेंटेनेंस।'
+    }
+  ];
+
   return (
-    <main id="main" tabIndex={-1}>
-      <section className="page-hero">
-        <div className="container page-hero-inner">
-          <p className="eyebrow">{t('Services', 'सेवाएँ')}</p>
-          <h1>
-            {t('Electrical services, ', 'इलेक्ट्रिकल सेवाएँ, ')}
-            <em>{t('clearly explained.', 'साफ़ भाषा में।')}</em>
-          </h1>
-          <p>
-            {t(
-              'From a single switch to complete wiring and commercial work — send the job details first. Availability and scope are confirmed before work is scheduled.',
-              'एक स्विच से लेकर पूरी वायरिंग और कमर्शियल काम तक — पहले काम की जानकारी भेजें। उपलब्धता और दायरा तय होने के बाद ही काम का समय तय होता है।'
-            )}
-          </p>
-          <div className="hero-actions">
-            <Link className="button button-yellow" to="/contact">
-              <span>{t('Discuss your work', 'काम के बारे में बात करें')}</span>
-              <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <path d="M7 17 17 7M9 7h8v8" />
-              </svg>
-            </Link>
-            {heroCallHref ? (
-              <a className="button button-outline-light" href={heroCallHref}>
-                <span>{t('Call for service', 'सेवा के लिए कॉल करें')}</span>
-              </a>
-            ) : (
-              <Link className="button button-outline-light" to="/contact">
-                <span>{t('Call for service', 'सेवा के लिए कॉल करें')}</span>
-              </Link>
-            )}
-          </div>
-        </div>
-      </section>
-
-      <section className="section section--paper" id="services">
+    <main id="main" tabIndex={-1} className="ios-clean-main">
+      <section className="section section--paper ios-section-compact">
         <div className="container">
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow">{t('Service categories', 'सेवा की श्रेणियाँ')}</p>
-              <h2>
-                {t('Find the ', 'काम के हिसाब से ')}
-                <em>{t('right service.', 'सही सेवा चुनें।')}</em>
-              </h2>
-            </div>
-            <p>
-              {t(
-                'Every job is different — review what fits and include the details in your enquiry.',
-                'हर काम की जानकारी अलग है — नीचे अपनी ज़रूरत देखें और enquiry में काम का विवरण भेजें।'
-              )}
-            </p>
+          <div className="ios-section-header">
+            <span className="ios-kicker">{t('WHAT WE DO', 'हम क्या-क्या काम करते हैं')}</span>
+            <h1>{t('All Electrical Services', 'हमारे मुख्य इलेक्ट्रिकल काम')}</h1>
+            <p>{t('Tap on any work below to book in 1 click:', 'नीचे किसी भी काम पर टैप करके तुरंत बुक करें:')}</p>
           </div>
 
-          <div className="service-grid">
-            <article className="service-card" id="residential">
-              <div className="service-card-top">
-                <span className="service-icon" aria-hidden="true">
-                  <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                    <path d="M3 10.5 12 3l9 7.5M5 9.5V21h14V9.5M9 21v-6h6v6" />
-                  </svg>
-                </span>
-                <span className="service-number" aria-hidden="true">01</span>
-              </div>
-              <h3>{t('Residential electrical', 'घर की इलेक्ट्रिकल सेवाएँ')}</h3>
-              <p>
-                {t(
-                  'Switchboards and switch replacement, sockets, LED and sensor lighting, fan installation, complete electrical fitting for a new home or building, and general issues.',
-                  'स्विचबोर्ड और स्विच बदलना, सॉकेट, LED और सेंसर लाइट, फैन फिटिंग, नए घर या बिल्डिंग की पूरी इलेक्ट्रिकल फिटिंग और सामान्य समस्याएँ।'
-                )}
-              </p>
-              <Link to="/contact">
-                <span>{t('Enquire about this work', 'इस काम के लिए पूछें')}</span>
-                <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                  <path d="M7 17 17 7M9 7h8v8" />
-                </svg>
-              </Link>
-            </article>
-
-            <article className="service-card" id="repair">
-              <div className="service-card-top">
-                <span className="service-icon" aria-hidden="true">
-                  <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                    <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4l-6 6a1.5 1.5 0 0 0 2.1 2.1l6-6a4 4 0 0 0 5.4-5.4l-2.1 2.1-2.1-2.1z" />
-                  </svg>
-                </span>
-                <span className="service-number" aria-hidden="true">02</span>
-              </div>
-              <h3>{t('Repair & maintenance', 'रिपेयर और मेंटेनेंस')}</h3>
-              <p>
-                {t(
-                  'Ceiling, wall and table fans, capacitors, geyser installation and repair, electric irons and other small household appliances.',
-                  'सीलिंग, वॉल और टेबल फैन, कैपेसिटर, गीजर की फिटिंग और रिपेयर, प्रेस और अन्य छोटे घरेलू उपकरणों का काम।'
-                )}
-              </p>
-              <Link to="/contact">
-                <span>{t('Enquire about this work', 'इस काम के लिए पूछें')}</span>
-                <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                  <path d="M7 17 17 7M9 7h8v8" />
-                </svg>
-              </Link>
-            </article>
-
-            <article className="service-card" id="wiring">
-              <div className="service-card-top">
-                <span className="service-icon" aria-hidden="true">
-                  <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                    <path d="M9 2v6m6-6v6M7 8h10v4a5 5 0 0 1-5 5v5" />
-                  </svg>
-                </span>
-                <span className="service-number" aria-hidden="true">03</span>
-              </div>
-              <h3>{t('Wiring & electrical systems', 'वायरिंग और इलेक्ट्रिकल सिस्टम')}</h3>
-              <p>
-                {t(
-                  'New wiring, MCBs, fuses, distribution boards, inverter-battery and water pump or motor work.',
-                  'नई वायरिंग, MCB, फ्यूज, डिस्ट्रीब्यूशन बोर्ड, इन्वर्टर-बैटरी और पानी की मोटर या पंप का काम।'
-                )}
-              </p>
-              <Link to="/contact">
-                <span>{t('Enquire about this work', 'इस काम के लिए पूछें')}</span>
-                <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                  <path d="M7 17 17 7M9 7h8v8" />
-                </svg>
-              </Link>
-            </article>
-
-            <article className="service-card" id="commercial">
-              <div className="service-card-top">
-                <span className="service-icon" aria-hidden="true">
-                  <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-                    <path d="M3 21h18M5 21V5h9v16M14 9h5v12M8 9h3M8 13h3M8 17h3" />
-                  </svg>
-                </span>
-                <span className="service-number" aria-hidden="true">04</span>
-              </div>
-              <h3>{t('Commercial & contract work', 'दुकान और कमर्शियल प्रोजेक्ट्स')}</h3>
-              <p>
-                {t(
-                  'Fitting, project work and electrical maintenance contracts for shops, offices, buildings and commercial spaces.',
-                  'दुकानों, दफ्तरों, बिल्डिंगों और अन्य कमर्शियल जगहों पर फिटिंग, प्रोजेक्ट वर्क और इलेक्ट्रिकल मेंटेनेंस कॉन्ट्रैक्ट।'
-                )}
-              </p>
-              <Link to="/contact">
-                <span>{t('Discuss a project', 'प्रोजेक्ट पर बात करें')}</span>
-                <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                  <path d="M7 17 17 7M9 7h8v8" />
-                </svg>
-              </Link>
-            </article>
+          <div className="ios-simple-grid">
+            {servicesList.map((srv) => (
+              <button
+                key={srv.id}
+                id={srv.id}
+                type="button"
+                className="ios-work-card"
+                onClick={() => openModal(language === 'hi' ? srv.titleHi : srv.titleEn)}
+              >
+                <div className="ios-work-card-head">
+                  <span className="ios-work-icon" aria-hidden="true">
+                    <srv.Icon />
+                  </span>
+                  <span className="ios-tap-label">{t('Tap to Book →', 'बुक करें →')}</span>
+                </div>
+                <h3>{t(srv.titleEn, srv.titleHi)}</h3>
+                <p>{t(srv.descEn, srv.descHi)}</p>
+              </button>
+            ))}
           </div>
-
-          <p className="disclaimer">
-            {t(
-              'Services depend on job type and availability. Site visits, materials and pricing are confirmed separately.',
-              'सेवाएँ काम के प्रकार और उपलब्धता के अनुसार होंगी। साइट विज़िट, सामग्री और लागत की पुष्टि अलग से की जाएगी।'
-            )}
-          </p>
         </div>
       </section>
-
-      <section className="section section--white">
-        <div className="container split-layout">
-          <div className="prose">
-            <h2>{t('What to include in your enquiry', 'enquiry में क्या लिखें')}</h2>
-            <p>{t('The clearer the details you share, the easier it is to understand the work.', 'जितनी साफ़ जानकारी देंगे, काम को समझना उतना आसान होगा।')}</p>
-            <ul>
-              <li>{t('The type of work — for example a fan, switchboard, wiring or a full project', 'काम का प्रकार — जैसे फैन, स्विचबोर्ड, वायरिंग या पूरा प्रोजेक्ट')}</li>
-              <li>{t('The area or location', 'इलाका या लोकेशन')}</li>
-              <li>{t('A photo or short video of the problem, if available', 'समस्या की फोटो या छोटा वीडियो, अगर उपलब्ध हो')}</li>
-              <li>{t('Your preferred contact method — call or WhatsApp', 'संपर्क का पसंदीदा तरीका — कॉल या WhatsApp')}</li>
-            </ul>
-            <p>{t('Submitting the form does not book the work automatically. Availability and scope are confirmed first.', 'फॉर्म भेजने से काम अपने-आप बुक नहीं होता। पहले उपलब्धता और दायरे की पुष्टि की जाती है।')}</p>
-          </div>
-
-          <aside className="side-panel">
-            <h3>{t('Not sure which service?', 'कौन-सी सेवा चुनें, समझ नहीं आ रहा?')}</h3>
-            <p>
-              {t(
-                'Describe the problem or work in your own words. A photo or short video on WhatsApp can help explain it.',
-                'अपनी भाषा में समस्या या काम लिखें। WhatsApp पर फोटो या छोटा वीडियो भेजने से काम समझने में मदद मिलती है।'
-              )}
-            </p>
-            <Link className="button button-yellow" to="/contact">
-              <span>{t('Send the details', 'जानकारी भेजें')}</span>
-            </Link>
-          </aside>
-        </div>
-      </section>
-
-      <CTASection secondaryTo="/faq" secondaryEn="See FAQs" secondaryHi="सवाल देखें" />
     </main>
   );
 };
