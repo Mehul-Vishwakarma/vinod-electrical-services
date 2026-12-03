@@ -10,7 +10,6 @@ export const AreaPage: React.FC = () => {
     <main id="main" tabIndex={-1}>
       <section className="page-hero">
         <div className="container page-hero-inner">
-          <p className="eyebrow">{t('Service area', 'सेवा क्षेत्र')}</p>
           <h1>
             {t('Shahdol and ', 'शाहडोल और ')}
             <em>{t('nearby areas.', 'आसपास के क्षेत्र।')}</em>
@@ -126,7 +125,6 @@ export const AreaPage: React.FC = () => {
         <div className="container">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">{t('Where we work', 'काम के स्थान')}</p>
               <h2>
                 {t('Homes, shops and ', 'घर, दुकान और ')}
                 <em>{t('project sites.', 'प्रोजेक्ट साइट।')}</em>

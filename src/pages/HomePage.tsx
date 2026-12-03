@@ -185,64 +185,62 @@ export const HomePage: React.FC = () => {
               )}
             </p>
 
-            {/* Big All-Age Friendly Action Buttons: Call, Book Form, WhatsApp, Instagram */}
-            <div className="ios-hero-cta-grid">
+            {/* Clear action hierarchy: primary booking, compact contact pair, subtle Instagram link */}
+            <div className="ios-hero-cta">
               <button
                 type="button"
-                className="ios-big-action-btn ios-btn-book"
+                className="ios-big-action-btn ios-btn-book ios-hero-primary"
                 onClick={() => openModal()}
               >
-                <span className="ios-btn-emoji">⚡</span>
+                <span className="ios-btn-emoji" aria-hidden="true">⚡</span>
                 <div className="ios-btn-text">
                   <strong>{t('Book Work Online', 'काम बुक करें (आसान फॉर्म)')}</strong>
-                  <small>{t('Tap to enter name, work & area', 'नाम और काम लिखकर भेजें')}</small>
+                  <small>{t('Name, work & area — simple form', 'नाम, काम और इलाका — आसान फॉर्म')}</small>
                 </div>
               </button>
 
-              {heroCallHref && (
-                <a className="ios-big-action-btn ios-btn-call" href={heroCallHref}>
-                  <span className="ios-btn-emoji">📞</span>
-                  <div className="ios-btn-text">
-                    <strong>{t('Call: ', 'सीधे कॉल करें: ') + config.electricianPhone}</strong>
-                    <small>{t('Speak directly with Ravi Ji', 'सीधे रवि जी से बात करें')}</small>
-                  </div>
-                </a>
-              )}
+              <div className="ios-hero-secondary">
+                {heroCallHref && (
+                  <a className="ios-contact-btn ios-btn-call" href={heroCallHref}>
+                    <span className="ios-contact-emoji" aria-hidden="true">📞</span>
+                    <span className="ios-contact-copy">
+                      <strong>{t('Call Now', 'सीधे कॉल करें')}</strong>
+                      <small>{config.electricianPhone}</small>
+                    </span>
+                  </a>
+                )}
 
-              {heroWaHref && (
-                <a
-                  className="ios-big-action-btn ios-btn-wa"
-                  href={heroWaHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span className="ios-btn-emoji">💬</span>
-                  <div className="ios-btn-text">
-                    <strong>{t('Direct WhatsApp Chat', 'WhatsApp पर बात करें')}</strong>
-                    <small>{t('Send photo or message directly', 'फोटो या मैसेज भेजें')}</small>
-                  </div>
-                </a>
-              )}
+                {heroWaHref && (
+                  <a
+                    className="ios-contact-btn ios-btn-wa"
+                    href={heroWaHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span className="ios-contact-emoji" aria-hidden="true">💬</span>
+                    <span className="ios-contact-copy">
+                      <strong>WhatsApp</strong>
+                      <small>{t('Send photo or message', 'फोटो या मैसेज भेजें')}</small>
+                    </span>
+                  </a>
+                )}
+              </div>
 
               {config.instagramUrl && (
                 <a
-                  className="ios-big-action-btn ios-btn-insta"
+                  className="ios-insta-link"
                   href={config.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram @vinod_kumar_vishwakarma_sdl"
                 >
-                  <span className="ios-btn-emoji" aria-hidden="true">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-                      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
-                    </svg>
-                  </span>
-                  <div className="ios-btn-text">
-                    <strong>{t('Instagram Profile', 'इंस्टाग्राम प्रोफाइल')}</strong>
-                    <small>@vinod_kumar_vishwakarma_sdl</small>
-                  </div>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                  </svg>
+                  {t('Instagram profile', 'इंस्टाग्राम प्रोफाइल')}
+                  <span aria-hidden="true">→</span>
                 </a>
               )}
             </div>
@@ -254,7 +252,6 @@ export const HomePage: React.FC = () => {
       <section className="section section--paper ios-section-compact" id="services">
         <div className="container">
           <div className="ios-section-header">
-            <span className="ios-kicker">{t('OUR SERVICES', 'हमारा काम')}</span>
             <h2>{t('All Electrical Work in Shahdol', 'बिजली का हर काम')}</h2>
             <p>{t('Tap any service below to open the booking form:', 'जिस काम की जरूरत हो, उस पर टैप करके तुरंत बताएं:')}</p>
           </div>
@@ -285,7 +282,6 @@ export const HomePage: React.FC = () => {
       <section className="section section--white ios-section-compact" id="experience">
         <div className="container">
           <div className="ios-section-header">
-            <span className="ios-kicker">{t('EXPERIENCE & TRUST', '16 साल का अनुभव')}</span>
             <h2>{t('16 Years of Direct Service in Shahdol', 'शाहडोल में 16 वर्षों से लगातार सेवा')}</h2>
             <p>
               {t(

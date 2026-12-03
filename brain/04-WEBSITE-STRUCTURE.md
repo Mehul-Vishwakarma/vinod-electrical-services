@@ -45,6 +45,11 @@ The former `#projects` "Our Work" section and its photo placeholders were remove
 - Header CTA: "Book Work" opens the enquiry modal. It becomes an icon-only button between 901px and 1060px and is hidden below 900px, where the mobile panel carries Book / Call / WhatsApp.
 - Skip link: jumps to `#main` for keyboard users. The brand links to `/`; footer links use React Router `Link`.
 - The fixed mobile contact bar is wired from the runtime config and hidden entirely when no valid number exists. It prefers the coordinator, then the electrician. It shows Call / Book Work / WhatsApp (Instagram lives in the footer), appears only after 360px of scroll on public routes, and does not render on `/admin` or `/schedules`.
+- Home hero CTA hierarchy: one full-width primary "Book Work Online" button, then Call and WhatsApp as a compact two-up pair, then Instagram as a subtle text link (`.ios-hero-cta`, `.ios-hero-primary`, `.ios-hero-secondary`, `.ios-contact-btn`, `.ios-insta-link`). The pair stacks only below 360px; the old four-equal-button grid (`.ios-hero-cta-grid`) is retired on the home page.
+- Section headings carry no decorative uppercase "kicker"/"eyebrow" labels: the page `h1`/`h2` leads directly. The old `.eyebrow`, `.ios-kicker` and `.not-found-kicker` styling was removed along with the labels in the page components.
+- The mobile header exposes only the alternate language button and the menu button below 560px. Both are 44×44px touch targets; the brand truncates safely instead of overflowing at 320–390px.
+- WhatsApp actions use a darker green (`#0f7a3d`–`#0f7f3f`) rather than `#25D366` so white button text keeps readable contrast. The navy surfaces use explicit `#fff` text so dark-mode token overrides cannot hide headings.
+- Side-stripe accent borders (left/top colored bars on cards and notices) are retired; highlights now use a full border or a soft tinted background.
 
 ## Layout and motion
 

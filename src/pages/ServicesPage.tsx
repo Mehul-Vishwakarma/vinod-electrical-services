@@ -120,7 +120,6 @@ export const ServicesPage: React.FC = () => {
       <section className="section section--paper ios-section-compact">
         <div className="container">
           <div className="ios-section-header">
-            <span className="ios-kicker">{t('WHAT WE DO', 'हम क्या-क्या काम करते हैं')}</span>
             <h1>{t('All Electrical Services', 'हमारे मुख्य इलेक्ट्रिकल काम')}</h1>
             <p>{t('Tap on any work below to book in 1 click:', 'नीचे किसी भी काम पर टैप करके तुरंत बुक करें:')}</p>
           </div>

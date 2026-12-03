@@ -16,7 +16,6 @@ export const ContactPage: React.FC = () => {
       <section className="contact-section ios-section-compact" id="contact">
         <div className="container contact-layout">
           <div className="contact-copy">
-            <span className="ios-kicker">{t('DIRECT CONTACT', 'सीधा संपर्क')}</span>
             <h1 style={{ fontSize: 'clamp(26px, 4vw, 38px)', marginBottom: '12px', color: 'var(--navy)' }}>
               {t('Book or Call Directly', 'सीधे कॉल करें या काम बुक करें')}
             </h1>
@@ -33,7 +32,7 @@ export const ContactPage: React.FC = () => {
                 className="ios-big-action-btn ios-btn-book"
                 onClick={() => openModal()}
               >
-                <span className="ios-btn-emoji">⚡</span>
+                <span className="ios-btn-emoji" aria-hidden="true">⚡</span>
                 <div className="ios-btn-text">
                   <strong>{t('Book Work Online', 'ऑनलाइन काम बुक करें')}</strong>
                   <small>{t('Simple 1-click booking form', 'आसान 1-क्लिक बुकिंग फॉर्म')}</small>
@@ -42,7 +41,7 @@ export const ContactPage: React.FC = () => {
 
               {electricianCallHref && (
                 <a className="ios-big-action-btn ios-btn-call" href={electricianCallHref}>
-                  <span className="ios-btn-emoji">📞</span>
+                  <span className="ios-btn-emoji" aria-hidden="true">📞</span>
                   <div className="ios-btn-text">
                     <strong>{t('Call: ', 'कॉल करें: ') + config.electricianPhone}</strong>
                     <small>{t('Tap to dial directly', 'सीधे बात करने के लिए दबाएँ')}</small>
@@ -57,7 +56,7 @@ export const ContactPage: React.FC = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <span className="ios-btn-emoji">💬</span>
+                  <span className="ios-btn-emoji" aria-hidden="true">💬</span>
                   <div className="ios-btn-text">
                     <strong>{t('Direct WhatsApp: ', 'WhatsApp करें: ') + config.electricianWhatsApp}</strong>
                     <small>{t('Send photo or message on WhatsApp', 'WhatsApp पर फोटो या मैसेज भेजें')}</small>

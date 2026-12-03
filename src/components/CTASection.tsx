@@ -22,7 +22,6 @@ export const CTASection: React.FC<CTASectionProps> = ({
       <div className="container cta-wrap">
         <div className="cta-inner">
           <div>
-            <p className="eyebrow">{t('Next step', 'अगला कदम')}</p>
             <h2>{t('Tell us about your job.', 'अपने काम के बारे में बताएँ।')}</h2>
             <p>
               {t(

@@ -200,6 +200,28 @@ Evidence: `npm run lint` pass; `npm test` 90/90 pass (87 existing + 3 header-nav
 
 Not verified: physical-device visual check of the new header at 320–430px, and the iPhone Safari safe-area behaviour. Both remain `PENDING`.
 
+## 2026-12-03 - Home hero CTA hierarchy
+
+- `src/pages/HomePage.tsx`: replaced the four equal hero buttons (Book / Call / WhatsApp / Instagram) with a clear hierarchy: one full-width primary "Book Work Online" button, a compact Call + WhatsApp pair, and Instagram as a subtle text link. Call shows the real configured number; WhatsApp keeps the "send photo or message" hint.
+- `src/index.css`: added `.ios-hero-cta`, `.ios-hero-primary`, `.ios-hero-secondary`, `.ios-contact-btn` / `.ios-contact-emoji` / `.ios-contact-copy`, and `.ios-insta-link`, including dark-theme call styling. Removed the dead `.ios-hero-cta-grid` rules; the Call/WhatsApp pair stacks only below 360px.
+- `brain/04-WEBSITE-STRUCTURE.md`: documented the new hero CTA hierarchy and retired grid class.
+
+Evidence: `npm run lint` pass; `npm test` 90/90 pass; `npm run build` pass (CSS 65.16 KB / 12.51 KB gzip after the polish pass).
+
+Not verified: visual check of the new hierarchy on a real phone; Instagram link placement depends on `config.instagramUrl` being set. Both remain `PENDING` for owner review.
+
+## 2026-12-03 - Impeccable design/UX polish pass
+
+- Removed decorative uppercase kickers/eyebrows from Home, Services, About, Contact, FAQ, Area, 404 and the CTA section. Headings now lead directly; dead `.eyebrow`, `.ios-kicker` and `.not-found-kicker` styles were deleted.
+- Fixed the 390px/320px header: language and menu controls are 44×44px, the language segment loses its pill-in-pill wrapper, and the brand truncates instead of pushing content off-screen. Confirmed `scrollWidth === innerWidth` at 320, 390, 768 and 1440px.
+- Replaced `#25D366` WhatsApp surfaces with darker greens (`#0f7a3d` / `#0f7f3f`) so white text clears contrast; navy/page-hero/footer text now uses explicit `#fff` so dark-mode token overrides cannot hide headings.
+- Removed side-stripe accent borders from `.trust-item.is-highlight`, `.inline-cta`, `.contact-prep`, `.ios-notice-box`, `.beginner-guide-banner::before` and `.service-card::before`; highlights use a full border or tinted background.
+- Home hero CTA hierarchy retained: one primary Book button, a Call/WhatsApp pair, and a subtle Instagram link.
+
+Evidence: `npm run lint` pass; `npm test` 90/90 pass; `npm run build` pass (CSS 65.16 KB / 12.51 KB gzip). Renders verified at 390px (Home, Services, Contact, FAQ, light + dark) and 1440px. Impeccable detector returns `[]` for the changed files.
+
+Not verified: real-phone visual/WhatsApp pass remains `PENDING` for the owner.
+
 ## Next action
 
 **Exact next step:** owner review of the 2026-12-03 navigation/mobile/SEO pass. The local working tree already contained a large uncommitted Phase 2 change set before this pass; review both together before deciding what to commit. Do not push until the owner approves; a push to `main` auto-deploys. The real-phone pass (live URL, language toggle, every contact link, one complete WhatsApp enquiry) remains the launch gate and is still `PENDING`.

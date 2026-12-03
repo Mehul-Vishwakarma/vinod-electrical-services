@@ -50,7 +50,6 @@ export const AboutPage: React.FC = () => {
       <section className="section section--white ios-section-compact">
         <div className="container">
           <div className="ios-section-header">
-            <span className="ios-kicker">{t('16 YEARS TRACK RECORD', '16 वर्षों का काम और अनुभव')}</span>
             <h1>{t('Ravi Kumar Vishwakarma', 'रवि कुमार विश्वकर्मा')}</h1>
             <p>
               {t(

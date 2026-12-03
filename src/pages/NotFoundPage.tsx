@@ -27,10 +27,6 @@ export const NotFoundPage: React.FC = () => {
           </svg>
         </div>
 
-        <p className="eyebrow" style={{ justifyContent: 'center' }}>
-          <span>404 · {t('Page Not Found', 'पेज नहीं मिला')}</span>
-        </p>
-
         <h1 style={{ fontSize: 'clamp(28px, 4vw, 40px)', margin: '0 0 16px', color: 'var(--navy)' }}>
           {t('Page link not found', 'पेज का लिंक नहीं मिला')}
         </h1>

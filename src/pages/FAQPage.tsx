@@ -91,7 +91,6 @@ export const FAQPage: React.FC = () => {
 
       <section className="page-hero">
         <div className="container page-hero-inner">
-          <p className="eyebrow">{t('FAQ', 'सवाल-जवाब')}</p>
           <h1>
             {t('Questions, ', 'सवाल, ')}
             <em>{t('answered directly.', 'सीधे जवाब।')}</em>
@@ -120,7 +119,6 @@ export const FAQPage: React.FC = () => {
         <div className="container">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">{t('Answers', 'जवाब')}</p>
               <h2>
                 {t('Frequently asked ', 'अक्सर पूछे जाने वाले ')}
                 <em>{t('questions.', 'सवाल।')}</em>
