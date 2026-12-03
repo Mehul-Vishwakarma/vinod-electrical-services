@@ -1,5 +1,5 @@
 /*
-  Ravi Electrical Services — Shahdol, Madhya Pradesh
+  Vinod Electrical Services — Shahdol, Madhya Pradesh
   CENTRAL CONTACT CONFIGURATION
 */
 
@@ -24,10 +24,10 @@ declare global {
 }
 
 const defaultConfig: RKVConfig = {
-  electricianDisplayName: "Ravi Kumar Vishwakarma",
+  electricianDisplayName: "Vinod Kumar Vishwakarma",
   electricianPhone: "9752399005",
   electricianWhatsApp: "9752399005",
-  coordinatorDisplayName: "Ravi Kumar Vishwakarma",
+  coordinatorDisplayName: "Vinod Kumar Vishwakarma",
   coordinatorPhone: "9752399005",
   coordinatorWhatsApp: "9752399005",
   businessEmail: "",
