@@ -14,7 +14,7 @@ import {
 import { telHref, whatsappHref } from '../utils/phone';
 import { config } from '../config';
 
-export const VinodSchedulesPage: React.FC = () => {
+export const RaviSchedulesPage: React.FC = () => {
   const { t } = useLanguage();
   const [schedules, setSchedules] = useState<ScheduleItem[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
@@ -24,7 +24,7 @@ export const VinodSchedulesPage: React.FC = () => {
 
   // Security Auth State
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => {
-    return sessionStorage.getItem('vkv_admin_auth') === 'true';
+    return sessionStorage.getItem('rkv_admin_auth') === 'true';
   });
   const [pinInput, setPinInput] = useState('');
   const [pinError, setPinError] = useState('');
@@ -39,11 +39,11 @@ export const VinodSchedulesPage: React.FC = () => {
 
   // Helper to get stored PIN (default 1616)
   const getStoredPin = (): string => {
-    return localStorage.getItem('vkv_admin_pin') || '1616';
+    return localStorage.getItem('rkv_admin_pin') || '1616';
   };
 
   const handleLock = () => {
-    sessionStorage.removeItem('vkv_admin_auth');
+    sessionStorage.removeItem('rkv_admin_auth');
     setIsAuthenticated(false);
     setTimeLeft(60);
   };
@@ -78,7 +78,7 @@ export const VinodSchedulesPage: React.FC = () => {
     e.preventDefault();
     const correctPin = getStoredPin();
     if (pinInput.trim() === correctPin) {
-      sessionStorage.setItem('vkv_admin_auth', 'true');
+      sessionStorage.setItem('rkv_admin_auth', 'true');
       setIsAuthenticated(true);
       setTimeLeft(60);
       setPinError('');
@@ -104,7 +104,7 @@ export const VinodSchedulesPage: React.FC = () => {
       return;
     }
 
-    localStorage.setItem('vkv_admin_pin', newPinInput.trim());
+    localStorage.setItem('rkv_admin_pin', newPinInput.trim());
     setChangePinMsg({ type: 'success', text: t('PIN updated successfully!', 'पिन सफलतापूर्वक बदल दिया गया!') });
     setTimeout(() => {
       setShowChangePinModal(false);
@@ -235,7 +235,7 @@ export const VinodSchedulesPage: React.FC = () => {
             {t('Admin Access Protection', 'एडमिन सुरक्षा लॉक')}
           </h1>
           <p style={{ color: '#475569', fontSize: '14px', lineHeight: '1.5', margin: '0 0 8px' }}>
-            {t('This schedule book belongs to Vinod Kumar Vishwakarma. It is stored only in this browser — nothing is sent to a server.', 'यह शेड्यूल बुक विनोद कुमार विश्वकर्मा जी की है। यह केवल इसी ब्राउज़र में सेव होती है — किसी सर्वर पर नहीं भेजी जाती।')}
+            {t('This schedule book belongs to Ravi Kumar Vishwakarma. It is stored only in this browser — nothing is sent to a server.', 'यह शेड्यूल बुक रवि कुमार विश्वकर्मा जी की है। यह केवल इसी ब्राउज़र में सेव होती है — किसी सर्वर पर नहीं भेजी जाती।')}
           </p>
           <p style={{ color: '#64748b', fontSize: '12px', lineHeight: '1.5', margin: '0 0 24px' }}>
             {t('New website enquiries arrive on the owner\'s WhatsApp, not in this list.', 'वेबसाइट से नई enquiry मालिक के WhatsApp पर आती है, इस सूची में नहीं।')}
@@ -310,7 +310,7 @@ export const VinodSchedulesPage: React.FC = () => {
                 </span>
               </div>
               <h1 style={{ color: '#ffffff', margin: 0, fontSize: '28px', fontWeight: 800 }}>
-                {t('Vinod Schedules & Customer Bookings', 'विनोद शेड्यूल्स और ग्राहक बुकिंग्स')}
+                {t('Ravi Schedules & Customer Bookings', 'रवि शेड्यूल्स और ग्राहक बुकिंग्स')}
               </h1>
               <p style={{ color: 'rgba(255,255,255,0.8)', margin: '6px 0 0', fontSize: '14px' }}>
                 {t('Device-local schedule book: add bookings, call clients and track job status. Data stays in this browser.', 'डिवाइस-लोकल शेड्यूल बुक: बुकिंग जोड़ें, ग्राहकों को कॉल करें और काम का स्टेटस अपडेट करें। डेटा इसी ब्राउज़र में रहता है।')}
@@ -528,7 +528,7 @@ export const VinodSchedulesPage: React.FC = () => {
                       )}
                       {wHref && (
                         <a
-                          href={`${wHref}?text=${encodeURIComponent('Hello ' + item.customerName + ', Vinod Electrical Services here regarding your enquiry for ' + item.service + '.')}`}
+                          href={`${wHref}?text=${encodeURIComponent('Hello ' + item.customerName + ', Ravi Electrical Services here regarding your enquiry for ' + item.service + '.')}`}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="btn btn--sm btn--outline"
@@ -542,7 +542,7 @@ export const VinodSchedulesPage: React.FC = () => {
                     {/* Owner Notes Section */}
                     <div style={{ marginTop: '12px', paddingTop: '10px', borderTop: '1px solid #e2e8f0' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                        <small style={{ fontWeight: 700, color: '#64748b' }}>📝 Vinod Notes:</small>
+                        <small style={{ fontWeight: 700, color: '#64748b' }}>📝 Ravi Notes:</small>
                         {editingNotesId !== item.id && (
                           <button
                             onClick={() => handleStartEditNotes(item)}
@@ -733,4 +733,4 @@ export const VinodSchedulesPage: React.FC = () => {
   );
 };
 
-export default VinodSchedulesPage;
+export default RaviSchedulesPage;

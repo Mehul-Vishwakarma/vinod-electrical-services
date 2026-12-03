@@ -6,10 +6,10 @@ Before any significant coding, content, SEO or deployment work, read [`brain/00-
 
 ## Project invariants
 
-- Public brand: **Vinod Electrical Services**; owner: **Vinod Kumar Vishwakarma**; location: **Shahdol, Madhya Pradesh**.
+- Public brand: **Ravi Electrical Services**; owner: **Ravi Kumar Vishwakarma**; location: **Shahdol, Madhya Pradesh**.
 - Stack: **React 18 + TypeScript + Vite + React Router v6**, deployed on Vercel. There is a build step (`npm run build`). Routes are `/`, `/services`, `/about`, `/area`, `/faq`, `/contact`; the old `*.html` URLs are kept as aliases in `src/App.tsx`.
-- `src/config.ts` holds typed defaults; `public/config.js` sets `window.VKV_CONFIG` at runtime and is loaded from `index.html`. Contact values live **only** in those two files (keep them in sync). Never add secrets, tokens, passwords or private customer data.
-- English is the default language. Hindi is toggled in the UI; the choice is persisted in `localStorage` under `vkv-lang` and can be set with `?lang=hi` / `?lang=en`. Every new visible string needs both an English and a Hindi version unless it is a proper noun.
+- `src/config.ts` holds typed defaults; `public/config.js` sets `window.RKV_CONFIG` at runtime and is loaded from `index.html`. Contact values live **only** in those two files (keep them in sync). Never add secrets, tokens, passwords or private customer data.
+- English is the default language. Hindi is toggled in the UI; the choice is persisted in `localStorage` under `rkv-lang` and can be set with `?lang=hi` / `?lang=en`. Every new visible string needs both an English and a Hindi version unless it is a proper noun.
 - **"16 Years of Experience"** is the owner-confirmed experience claim (no "+").
 - The enquiry forms prepare a WhatsApp message for the enquiry coordinator; the visitor must press **Send** in WhatsApp. The site does **not** send, email, save or book anything server-side.
 - **Do not invent phone numbers, addresses, prices, hours, reviews, ratings, certifications, sample customers, completed-job counts or testimonials.** The old fake testimonial carousel and seeded sample schedules were removed for this reason; do not re-add them without real, permission-cleared data.
@@ -33,6 +33,7 @@ Before any significant coding, content, SEO or deployment work, read [`brain/00-
 ```powershell
 npm install
 npm run lint    # tsc --noEmit
+npm test        # vitest run (tests/ folder)
 npm run build   # tsc && vite build
 ```
 

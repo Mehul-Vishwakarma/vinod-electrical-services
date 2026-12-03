@@ -15,7 +15,7 @@ All static-era statements below were checked against the repository on 2026-10-2
 ## Directory layout
 
 ```text
-vkv-electrical services/
+ravi-electrical services/
 ├── index.html              # Home page
 ├── services.html           # Services listing page
 ├── about.html              # Process ("how it works") page
@@ -45,18 +45,18 @@ The six pages share the same header, contact bar, footer, and script tags, **dup
 
 1. Google Fonts preconnect + stylesheet, then `styles.css` in `<head>`.
 2. Body markup.
-3. `config.js` — defines `window.VKV_CONFIG`; deferred at the end of `<body>`.
+3. `config.js` — defines `window.RKV_CONFIG`; deferred at the end of `<body>`.
 4. `script.js` — reads the config and wires the page; deferred after `config.js`, so execution order is preserved.
 
-`script.js` uses `window.VKV_CONFIG || {}`, so a missing or broken config does not crash the page; contact actions simply stay hidden. Deferring avoids blocking HTML parsing.
+`script.js` uses `window.RKV_CONFIG || {}`, so a missing or broken config does not crash the page; contact actions simply stay hidden. Deferring avoids blocking HTML parsing.
 
 ## Configuration contract
 
 `config.js` exports a single global object. See [05-CONTACT-AND-LEADS.md](./05-CONTACT-AND-LEADS.md) for field semantics.
 
 ```js
-window.VKV_CONFIG = {
-  electricianDisplayName: "Vinod Kumar Vishwakarma",
+window.RKV_CONFIG = {
+  electricianDisplayName: "Ravi Kumar Vishwakarma",
   electricianPhone: "",
   electricianWhatsApp: "",
   coordinatorDisplayName: "",
@@ -91,7 +91,7 @@ An IIFE with `"use strict"`, about 480 lines:
 10. **Form validation** (contact page only, null-guarded) — required fields, Indian mobile pattern, inline errors, focus management.
 11. **WhatsApp message** — builds a localized multi-line message and opens `wa.me` with encoded text.
 12. **Optional email** — native POST to FormSubmit when configured.
-13. **Language persistence + toggle** — `savedLanguage()` reads `?lang=` then `localStorage` (`vkv-lang`); `rememberLanguage()` stores the choice; `applyLanguage(initialLanguage || "en")` runs on load (English default), swaps `[data-hi][data-en]` via `innerHTML`, and updates `<html lang>`, ARIA labels, and notices. `#langModal` on the home page shows the first-visit popup (English / हिंदी / Skip (English), Escape or backdrop = Skip) whenever no choice is stored; Escape also unlocks scroll via `body.modal-open`.
+13. **Language persistence + toggle** — `savedLanguage()` reads `?lang=` then `localStorage` (`rkv-lang`); `rememberLanguage()` stores the choice; `applyLanguage(initialLanguage || "en")` runs on load (English default), swaps `[data-hi][data-en]` via `innerHTML`, and updates `<html lang>`, ARIA labels, and notices. `#langModal` on the home page shows the first-visit popup (English / हिंदी / Skip (English), Escape or backdrop = Skip) whenever no choice is stored; Escape also unlocks scroll via `body.modal-open`.
 14. **Progressive reveals** — `IntersectionObserver` on `[data-reveal]`; only below-fold sections are hidden first, reduced motion is skipped, and a 5-second fallback reveals everything.
 15. **Footer year** — current year at runtime.
 
@@ -109,8 +109,9 @@ An IIFE with `"use strict"`, about 480 lines:
 Use a local HTTP server rather than opening the file directly, so relative asset probing and fonts behave like production.
 
 ```powershell
-python -m http.server 8000
-# then open http://localhost:8000
+npm install
+npm run dev     # Vite on http://localhost:3000
+npm test        # Vitest suite
 ```
 
 Alternatives: VS Code Live Server, or any static file server. `file://` mostly works but is not representative.
@@ -124,12 +125,12 @@ Before changing contact behaviour, set test values in `config.js`, run the serve
 - **The optional email path is untested** and shares the WhatsApp setup notice on an invalid submit; see [05-CONTACT-AND-LEADS.md](./05-CONTACT-AND-LEADS.md).
 - **`innerHTML` is used for language switching.** Safe today because only static `data-*` copy is injected. Never put user input or remote content into those attributes.
 - **Shared markup is duplicated by hand across six pages.** Any header/footer/nav/contact-bar edit must be repeated on every page or navigation diverges silently.
-- **Language persistence relies on `localStorage`** (`vkv-lang`); private/incognito modes that clear storage re-show the popup, which is acceptable. `?lang=` overrides are remembered on next visit through the same key.
+- **Language persistence relies on `localStorage`** (`rkv-lang`); private/incognito modes that clear storage re-show the popup, which is acceptable. `?lang=` overrides are remembered on next visit through the same key.
 - **No cache busting/versioning.** Static hosts may cache `styles.css`/`script.js`; use a hard refresh or invalidate the deployment after changes. A stale CSS cache caused a false mobile-menu failure during headless testing; disabling cache confirmed the rule was correct.
 - **Security headers and CSP are in `vercel.json` and `_headers`** and were `VERIFIED` live on 2026-10-23; see [09-SECURITY-AND-PRIVACY.md](./09-SECURITY-AND-PRIVACY.md).
 - **No service worker/PWA, no offline support.**
 - **JavaScript is required for mobile navigation, contact actions, and the language toggle.** Without JS every page still displays English content and page links work, but the hamburger, popup/toggle, config-gated actions, and form do nothing. Reveals are not applied without JS, so content stays visible.
-- **No dedicated tests or lint config.** `node --check script.js` and `node --check config.js` catch syntax errors; use the temporary static verifier for anchors/bilingual/local references across all six pages.
+- **Tests:** a Vitest + Testing Library suite lives in `tests/` (outside `src`, so `tsc --noEmit` and `vite build` ignore it). Run `npm test` or `npm run test:watch`; `npm run lint` is `tsc --noEmit`. The suite mocks Storage because Node 26 ships an experimental `localStorage` global that shadows jsdom's.
 
 ## Change impact map
 

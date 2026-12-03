@@ -1,6 +1,6 @@
 # 04 — Website structure
 
-The site is six static pages sharing hand-duplicated header, contact-bar and footer markup (still no build step or templating): `index.html` (home), `services.html`, `about.html`, `area.html`, `faq.html`, and `contact.html`. Navigation between pages uses regular links, not anchors. See [08-TECH-ARCHITECTURE.md](./08-TECH-ARCHITECTURE.md) for file ownership.
+The site is a React 18 + TypeScript + Vite SPA (`src/`), with routes `/`, `/services`, `/about`, `/area`, `/faq`, `/contact`; the legacy `*.html` URLs are aliases in `src/App.tsx`. Header, contact bar and footer are shared components, not duplicated markup. See [08-TECH-ARCHITECTURE.md](./08-TECH-ARCHITECTURE.md) for file ownership.
 
 ## Page map
 
@@ -13,7 +13,7 @@ The site is six static pages sharing hand-duplicated header, contact-bar and foo
 | `faq.html` | Practical pre-enquiry answers | Page intro + six-question FAQ; carries the `FAQPage` JSON-LD |
 | `contact.html` | Contact and enquiry | Page intro + contact methods, checklist, contact-person cards, enquiry form |
 
-Every page repeats: header, language toggle, mobile nav, contact bar, footer, script tags, `<body id="top">` and `<main id="main" tabindex="-1">`. Shared-markup edits must be applied to all six files.
+Every route renders the same app shell: Header, routed page content, Footer and ContactBar (`src/App.tsx`). Shared-layout edits happen once in those components.
 
 The former `#projects` "Our Work" section and its photo placeholders were removed; the site has no project/photo gallery.
 
@@ -31,21 +31,20 @@ The former `#projects` "Our Work" section and its photo placeholders were remove
 | 8 | Service area | `area.html` | Location context, directions landmark, Google Maps search link |
 | 9 | FAQ | `faq.html` | Six honest questions; `FAQPage` JSON-LD in this page's head |
 | 10 | Contact | `contact.html` | Contact methods, checklist, two contact-person cards, enquiry form |
-| 11 | Mobile contact bar | every page | Fixed bottom Call / WhatsApp bar on small screens (when configured) |
+| 11 | Mobile contact bar | every page except /admin | Fixed bottom Call / Book Work / WhatsApp bar on small screens (when configured), revealed after 360px of scroll; hidden from 761px up |
 | 12 | Footer | every page | Brand, nav (Services, About, Service Area, FAQ, Contact), back-to-top, category line, year |
 
 `#about` is a **process** section, not an owner biography. Do not add personal history unless the owner supplies it. The nav label is "About" in English and "हमारे बारे में" in Hindi.
 
 ## Navigation
 
-- Desktop nav: Services, About, Service Area, FAQ, Contact; `aria-current="page"` marks the current page.
-- Mobile nav: same links in a slide-down panel, toggled by the hamburger. The desktop nav is hidden at ≤900px.
-- Language toggle: `#langToggle`, switches all `[data-hi][data-en]` content, updates `<html lang>`, and persists the choice in `localStorage` (`vkv-lang`).
-- First-visit popup: on `index.html` only, `#langModal` offers English / हिंदी / "Skip (English)"; Escape or the backdrop also skips to English; the choice is stored under `vkv-lang` and is also honoured from `?lang=hi` / `?lang=en`. Subpages apply the stored choice and show no popup.
-- Header CTA: "Request Service" links to `contact.html`.
-- Skip link: jumps to `#main` for keyboard users. The brand links to `index.html`; footer "Back to top" jumps to `#top`.
-- Mobile menu closes on link click, `Escape`, an outside click, or a resize above 900px; `aria-expanded` is maintained.
-- The fixed mobile contact bar is wired from `config.js` and hidden entirely when no valid number exists. It prefers the coordinator, then the electrician.
+- Desktop nav: Services, About, Area, FAQ, Contact (`NavLink` active state, `aria-current="page"`); the desktop nav is hidden at ≤900px.
+- Mobile nav: same links in a panel toggled by the hamburger; `aria-expanded` is maintained and the panel closes on link click, `Escape`, or a route change. The theme toggle moves into the mobile panel at ≤560px, and the header Book button becomes icon-only at ≤1060px to keep the header on one line.
+- Language toggle: segmented English/हिंदी control, switches all `t(en, hi)` strings, updates `<html lang>`, and persists the choice in `localStorage` (`rkv-lang`). At ≤560px only the language the visitor can switch to is shown.
+- First-visit popup: on the home route only, the language modal offers English / हिंदी / "Skip (English)"; Escape or the backdrop also skips to English; the choice is stored under `rkv-lang` and is also honoured from `?lang=hi` / `?lang=en`.
+- Header CTA: "Book Work" opens the enquiry modal. It becomes an icon-only button between 901px and 1060px and is hidden below 900px, where the mobile panel carries Book / Call / WhatsApp.
+- Skip link: jumps to `#main` for keyboard users. The brand links to `/`; footer links use React Router `Link`.
+- The fixed mobile contact bar is wired from the runtime config and hidden entirely when no valid number exists. It prefers the coordinator, then the electrician. It shows Call / Book Work / WhatsApp (Instagram lives in the footer), appears only after 360px of scroll on public routes, and does not render on `/admin` or `/schedules`.
 
 ## Layout and motion
 

@@ -1,4 +1,5 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import { useEnquiryModal } from '../context/EnquiryModalContext';
 import { config } from '../config';
@@ -7,26 +8,40 @@ import { telHref, whatsappHref } from '../utils/phone';
 export const ContactBar: React.FC = () => {
   const { t } = useLanguage();
   const { openModal } = useEnquiryModal();
+  const { pathname } = useLocation();
+  const isAdmin = /admin|schedule/i.test(pathname);
   const barCallHref = telHref(config.coordinatorPhone) || telHref(config.electricianPhone);
   const barWaHref = whatsappHref(config.coordinatorWhatsApp) || whatsappHref(config.electricianWhatsApp);
 
   const hasCall = Boolean(barCallHref);
   const hasWa = Boolean(barWaHref);
-  const hasInsta = Boolean(config.instagramUrl);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    if (isAdmin) return;
     document.body.classList.add('has-bar');
     return () => {
       document.body.classList.remove('has-bar');
     };
-  }, []);
+  }, [isAdmin]);
+
+  useEffect(() => {
+    if (isAdmin) return;
+    const onScroll = () => setVisible(window.scrollY > 360);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [isAdmin]);
+
+  if (isAdmin) return null;
 
   return (
     <nav
       className="contact-bar"
       id="contactBar"
+      hidden={!visible}
       style={{
-        gridTemplateColumns: `repeat(${[hasCall, true, hasWa, hasInsta].filter(Boolean).length}, 1fr)`
+        gridTemplateColumns: `repeat(${[hasCall, true, hasWa].filter(Boolean).length}, 1fr)`
       }}
       aria-label={t('Quick contact', 'त्वरित संपर्क')}
     >
@@ -58,25 +73,6 @@ export const ContactBar: React.FC = () => {
         </a>
       )}
 
-      {hasInsta && (
-        <a
-          className="btn btn--outline bar-insta"
-          href={config.instagramUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          title="Instagram @vinod_kumar_vishwakarma_sdl"
-          aria-label="Instagram"
-        >
-          <span className="insta-icon-badge" aria-hidden="true">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
-            </svg>
-          </span>
-          <span>{t('Insta', 'इंस्टा')}</span>
-        </a>
-      )}
     </nav>
   );
 };

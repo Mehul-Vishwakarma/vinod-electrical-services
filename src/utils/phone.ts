@@ -37,7 +37,10 @@ export function whatsappHref(value: string | null | undefined): string {
 export function telHref(value: string | null | undefined): string {
   let d = digitsOnly(value);
   if (/^[6-9]\d{9}$/.test(d)) d = '91' + d;
-  return /^\d{8,15}$/.test(d) ? `tel:+${d}` : '';
+  // A leading zero is never a valid country code, so "0712..." and "000..."
+  // must not become tel:+0... links.
+  if (d.startsWith('0') || !/^\d{8,15}$/.test(d)) return '';
+  return `tel:+${d}`;
 }
 
 // Local (not UTC) date helpers — toISOString() can return yesterday's date in
@@ -79,7 +82,7 @@ export function buildWhatsAppMessage(v: EnquiryFormValues, language: 'en' | 'hi'
 
   const labels = hi
     ? {
-        header: 'नई enquiry — Vinod Electrical Services',
+        header: 'नई enquiry — Ravi Electrical Services',
         name: 'नाम',
         phone: 'मोबाइल नंबर',
         locality: 'इलाका / लोकेशन',
@@ -92,7 +95,7 @@ export function buildWhatsAppMessage(v: EnquiryFormValues, language: 'en' | 'hi'
         contactCall: 'कॉल'
       }
     : {
-        header: 'New enquiry — Vinod Electrical Services',
+        header: 'New enquiry — Ravi Electrical Services',
         name: 'Name',
         phone: 'Phone number',
         locality: 'Area / locality',

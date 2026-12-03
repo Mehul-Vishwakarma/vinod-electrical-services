@@ -1,5 +1,5 @@
 /*
-  Vinod Electrical Services — Shahdol, Madhya Pradesh
+  Ravi Electrical Services — Shahdol, Madhya Pradesh
   ───────────────────────────────────────────────────
   CENTRAL RUNTIME CONTACT CONFIGURATION.
 
@@ -11,12 +11,12 @@
   · This file is PUBLIC. Never put API keys, passwords or secrets here.
 */
 
-window.VKV_CONFIG = {
-  electricianDisplayName: "Vinod Kumar Vishwakarma",
+window.RKV_CONFIG = {
+  electricianDisplayName: "Ravi Kumar Vishwakarma",
   electricianPhone: "9752399005",
   electricianWhatsApp: "9752399005",
 
-  coordinatorDisplayName: "Vinod Kumar Vishwakarma",
+  coordinatorDisplayName: "Ravi Kumar Vishwakarma",
   coordinatorPhone: "9752399005",
   coordinatorWhatsApp: "9752399005",
 

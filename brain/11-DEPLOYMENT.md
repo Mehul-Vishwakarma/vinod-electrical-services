@@ -4,14 +4,14 @@
 
 **The current six-page release is LIVE** (owner-approved and deployed 2026-10-23):
 
-- **URL:** `https://vinod-electrical-services.vercel.app/` (Vercel free subdomain).
+- **URL:** `https://ravi-electrical-services.vercel.app/` (Vercel free subdomain).
 - **Deployed release:** `edeb34e` — six pages, "16 Years of Experience" highlight, first-visit language popup, owner-supplied contact number in `config.js`, pricing line on the contact page, `assets/logo.png`, six-URL sitemap.
 - **Live checks `VERIFIED` 2026-10-23:** all six pages return HTTP `200` with their own titles/H1s; `config.js` serves the owner number (`9752399005`); `assets/logo.png` and `assets/og-image.png` return `200`; `sitemap.xml` lists all six URLs; `robots.txt` present. Security headers confirmed live: HSTS `max-age=63072000; includeSubDomains; preload` and CSP active.
 - The real-phone pass (contact links, popup, one complete WhatsApp enquiry) is still `PENDING` — do not claim end-to-end launch readiness.
 
 Git state (`VERIFIED` 2026-10-23):
 
-- Local branch: `main`; remote `origin` = `https://github.com/Mehul-Vishwakarma/vkv-electrical-services.git`.
+- Local branch: `main`; remote `origin` = `https://github.com/Mehul-Vishwakarma/ravi-electrical-services.git`.
 - Commits `1395045`…`edeb34e` pushed; pushes auto-deploy to Vercel (`c811bd9..edeb34e` deploy confirmed by the live checks above — Git-integration trigger now `CONFIRMED` in practice).
 
 `HOLD` lifted: the owner approved the deploy on 2026-10-23 ("kro"). Future pushes to `main` will deploy again — still confirm before pushing anything new.
@@ -25,7 +25,7 @@ Git state (`VERIFIED` 2026-10-23):
 
 ## GitHub repository — `DONE`
 
-The repository already exists at `https://github.com/Mehul-Vishwakarma/vkv-electrical-services.git`, branch `main`, with `origin` configured. Future release sequence (only with owner approval):
+The repository already exists at `https://github.com/Mehul-Vishwakarma/ravi-electrical-services.git`, branch `main`, with `origin` configured. Future release sequence (only with owner approval):
 
 ```powershell
 git status
@@ -61,7 +61,7 @@ If the dashboard requires a different output setting for a root-level static sit
 
 `CONFIRMED` for first release:
 
-- The canonical URL is `https://vinod-electrical-services.vercel.app/` (owner-confirmed 2026-10-23). Canonical, `og:url`, `og:image`, Twitter image, `robots.txt`, and `sitemap.xml` all point there ([07](./07-SEO-AND-LOCAL.md)).
+- The canonical URL is `https://ravi-electrical-services.vercel.app/` (owner-confirmed 2026-10-23). Canonical, `og:url`, `og:image`, Twitter image, `robots.txt`, and `sitemap.xml` all point there ([07](./07-SEO-AND-LOCAL.md)).
 - The site is live and serves the old release with empty config, so live contact actions stay hidden. The committed config has the owner-supplied number; release it only after the real-phone tests in [10](./10-TESTING-CHECKLIST.md).
 - A custom domain is optional and `PENDING`; if added, update all URL references together and keep exactly one canonical host.
 

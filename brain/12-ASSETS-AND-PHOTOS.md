@@ -17,7 +17,7 @@ There are no real photographs in the repository. Never describe a placeholder or
 
 ## Logo
 
-- The real circular logo is in place at `assets/logo.png` (owner-supplied file `Vinod-Electrical-Services-logo.png`, 1254×1254 original kept outside the repo; web copy resized to 320×320 PNG, ~129 KB, added 2026-10-23).
+- The real circular logo is in place at `assets/logo.png` (owner-supplied file `Ravi-Electrical-Services-logo.png`, 1254×1254 original kept outside the repo; web copy resized to 320×320 PNG, ~129 KB, added 2026-10-23).
 - `script.js` probes that path on load. When it loads, it replaces the `V ⚡ K` badge in the header/footer and sets the favicon to the same file.
 - CSS renders the badge as a circle and crops the image with `object-fit: cover`.
 - To swap it later, replace `assets/logo.png` (square PNG, circular-safe composition, optimised well under ~150 KB). Do not rename the path unless you also update `script.js`.
@@ -37,7 +37,7 @@ The hero uses a deliberate navy/yellow graphic (grid, overlay, bolt SVG) rather 
 
 ## Required qualities
 
-- **Genuine work only.** Photos of real jobs by Vinod Electrical Services, taken or used with permission.
+- **Genuine work only.** Photos of real jobs by Ravi Electrical Services, taken or used with permission.
 - **No identifiable customer details** without consent: house numbers, nameplates, faces, documents, or personal belongings.
 - **Strip EXIF/GPS metadata** before publishing (especially from phone photos).
 - **Compress** to a sensible size; aim for well under ~300 KB per card image and under ~500 KB for the hero.

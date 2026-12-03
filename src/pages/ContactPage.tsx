@@ -22,8 +22,8 @@ export const ContactPage: React.FC = () => {
             </h1>
             <p>
               {t(
-                'Vinod Kumar Vishwakarma — Shahdol, Madhya Pradesh (16 Years of Experience).',
-                'विनोद कुमार विश्वकर्मा — शाहडोल, मध्य प्रदेश (16 वर्षों का अनुभव)।'
+                'Ravi Kumar Vishwakarma — Shahdol, Madhya Pradesh (16 Years of Experience).',
+                'रवि कुमार विश्वकर्मा — शाहडोल, मध्य प्रदेश (16 वर्षों का अनुभव)।'
               )}
             </p>
 

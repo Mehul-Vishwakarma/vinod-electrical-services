@@ -1,4 +1,4 @@
-# 10 — Testing checklist
+# 10 â€” Testing checklist
 
 **Do not mark the site launch-ready because code exists.** Record actual results. Use a real phone for contact and WhatsApp tests.
 
@@ -9,16 +9,17 @@
 | 2026-10-23 | Repository inspection; JS syntax (`node --check`); all in-page anchor targets; bilingual attribute counts; local asset references; contact config values; deployment state | `VERIFIED` for static checks. |
 | 2026-10-23 | Headless Chrome smoke test on a temporary copy with fake test numbers | `VERIFIED` at code level: contact buttons/links, coordinator routing, mobile-bar priority, language toggle, empty/invalid validation, WhatsApp URL and message encoding, setup/sent notices, `serviceArea` override. **No real phone, screen reader, or end-to-end WhatsApp send has been tested.** |
 | 2026-10-23 | Final static check after upgrade | `VERIFIED`: JS syntax passes; 27 in-page links / 50 unique IDs; 141 matching bilingual pairs; no missing local references; CSS braces 384/384; `og-image.png` and all local assets resolve. |
-| 2026-10-23 | Responsive headless pass at 320/360/390/430/768/1440 | `VERIFIED`: no horizontal overflow; header fits; six-link menu opens at ≤900px; mobile links ~53px high; contact layout stacks at ≤700px. Screenshots captured at 320, 390, 768, and 1440. |
+| 2026-10-23 | Responsive headless pass at 320/360/390/430/768/1440 | `VERIFIED`: no horizontal overflow; header fits; six-link menu opens at â‰¤900px; mobile links ~53px high; contact layout stacks at â‰¤700px. Screenshots captured at 320, 390, 768, and 1440. |
 | 2026-10-23 | Empty-config and fake-config behavior | `VERIFIED` at code level: contact UI hidden with empty config; hero direct, coordinator bar priority, call/WhatsApp URLs, form target, fallback, language ARIA, and setup/validation notices work with fake numbers. |
 | 2026-10-23 | Motion and no-JS safety | `VERIFIED`: reduced motion leaves zero pending reveals; reveal fallback completes; no reveal classes are applied without JS, so content stays visible. |
-| 2026-10-23 | Live deployment check (post-push) | `VERIFIED`: the six-page release `edeb34e` is deployed — all pages HTTP `200` with correct titles/H1s; `config.js` serves the owner number; logo/og-image return `200`; sitemap lists six URLs; HSTS and CSP headers active. **Real-phone pass still `PENDING`.** |
-| 2026-10-23 | Multi-page split verification | `VERIFIED` statically: all six pages pass — one `h1` each; `data-hi`/`data-en` counts equal per page (home 62, services 39, about 32, area 34, faq 38, contact 67); no dead in-page anchors; every internal `*.html` link target exists; no page references the removed `#projects`. `node --check` passes for `script.js` and `config.js`. **Browser/device testing of the six pages is still `PENDING`.** |
+| 2026-10-23 | Live deployment check (post-push) | `VERIFIED`: the six-page release `edeb34e` is deployed â€” all pages HTTP `200` with correct titles/H1s; `config.js` serves the owner number; logo/og-image return `200`; sitemap lists six URLs; HSTS and CSP headers active. **Real-phone pass still `PENDING`.** |
+| 2026-11-15 | Automated Vitest + Testing Library suite (`npm test`): 87 tests in 12 files - phone/sanitisation, schedule storage, config merge, language/theme contexts, per-route meta, section reveals, enquiry form validation/handoff/copy, plus 5 regression tests (setup notice, focus, aria, `?lang=` persistence, invalid `tel:`). `npm run lint` and `npm run build` pass. | `VERIFIED` at code level. Real-phone WhatsApp/enquiry pass still `PENDING`. |
+| 2026-10-23 | Multi-page split verification | `VERIFIED` statically: all six pages pass â€” one `h1` each; `data-hi`/`data-en` counts equal per page (home 62, services 39, about 32, area 34, faq 38, contact 67); no dead in-page anchors; every internal `*.html` link target exists; no page references the removed `#projects`. `node --check` passes for `script.js` and `config.js`. **Browser/device testing of the six pages is still `PENDING`.** |
 
 Known expected failures before configuration:
 
-- With `assets/logo.png` present (owner logo, added 2026-10-23), the header/footer badge and favicon swap to the file on every page — confirm visually on a device. If the path ever breaks, the inline badge returns.
-- With the committed config (owner-supplied number, D-023): contact cards, hero direct actions, and the mobile bar are active, and the form opens WhatsApp at the owner's number — verify these on a real phone before launch. Call buttons now render `tel:+919752399005`.
+- With `assets/logo.png` present (owner logo, added 2026-10-23), the header/footer badge and favicon swap to the file on every page â€” confirm visually on a device. If the path ever breaks, the inline badge returns.
+- With the committed config (owner-supplied number, D-023): contact cards, hero direct actions, and the mobile bar are active, and the form opens WhatsApp at the owner's number â€” verify these on a real phone before launch. Call buttons now render `tel:+919752399005`.
 
 ## 1. Static and structure checks
 
@@ -40,8 +41,8 @@ Known expected failures before configuration:
 ### Language popup and toggle
 
 - [ ] Home loads in English; `<html lang="en">`; the static HTML text is English before JS runs.
-- [ ] First visit to `index.html` shows the language popup: English / हिंदी / "Skip (English)".
-- [ ] Choosing हिंदी applies Hindi immediately and persists to other pages.
+- [ ] First visit to `index.html` shows the language popup: English / à¤¹à¤¿à¤‚à¤¦à¥€ / "Skip (English)".
+- [ ] Choosing à¤¹à¤¿à¤‚à¤¦à¥€ applies Hindi immediately and persists to other pages.
 - [ ] Choosing English or Skip keeps English and remembers the choice (popup does not return).
 - [ ] `Escape` and clicking the backdrop both skip to English.
 - [ ] With a stored choice or `?lang=hi`, the popup does not appear and the language is applied on every page.
@@ -79,7 +80,7 @@ Configure test values first, then re-test with real values.
 ### Enquiry form
 
 - [ ] Submitting empty required fields shows inline errors and focuses the first invalid field.
-- [ ] Invalid phone (letters, 9 digits, starting 0–5) is rejected with a clear message.
+- [ ] Invalid phone (letters, 9 digits, starting 0â€“5) is rejected with a clear message.
 - [ ] Valid 10-digit and `91` + 10-digit numbers pass.
 - [ ] Errors clear as the visitor edits the field.
 - [ ] Optional details can be left blank.
@@ -111,8 +112,8 @@ Test at minimum: 320px, 375px, 414px, 768px, 900px (nav breakpoint), 1024px, 144
 - [ ] No horizontal scrolling at any width.
 - [ ] Header, brand, language toggle, and hamburger fit without overlap.
 - [ ] Hero stacks cleanly on mobile; headline remains readable.
-- [ ] Service cards go 4 → 2 → 1 column.
-- [ ] Project cards go 3 → 1 column.
+- [ ] Service cards go 4 â†’ 2 â†’ 1 column.
+- [ ] Project cards go 3 â†’ 1 column.
 - [ ] Contact layout stacks correctly; form remains usable.
 - [ ] Mobile contact bar does not cover the footer or form controls (`body.has-bar` padding).
 - [ ] Tap targets are comfortably sized (roughly 44px).
@@ -121,7 +122,7 @@ Test at minimum: 320px, 375px, 414px, 768px, 900px (nav breakpoint), 1024px, 144
 
 ## 5. Accessibility checks
 
-- [ ] Keyboard-only journey: skip link → nav → hero CTAs → services → form → footer.
+- [ ] Keyboard-only journey: skip link â†’ nav â†’ hero CTAs â†’ services â†’ form â†’ footer.
 - [ ] Visible focus ring on all interactive elements.
 - [ ] Form labels are programmatically associated; required fields are announced.
 - [ ] Errors are announced via `aria-live` and linked with `aria-describedby`.
@@ -168,7 +169,7 @@ Launch only when **all** are true:
 
 - [ ] Real electrician and coordinator details are configured and tested on a real phone.
 - [ ] One complete test enquiry arrives at the coordinator via WhatsApp.
-- [ ] Logo and at least the hero photo are real, permission-cleared assets — or the honest placeholders are intentionally retained.
+- [ ] Logo and at least the hero photo are real, permission-cleared assets â€” or the honest placeholders are intentionally retained.
 - [ ] Every advertised service is accurate.
 - [ ] No fake claims or invented details.
 - [ ] Mobile, desktop, keyboard, and screen-reader checks pass.

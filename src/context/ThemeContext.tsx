@@ -2,7 +2,7 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 
 export type Theme = 'light' | 'dark';
 
-const THEME_KEY = 'vkv-theme';
+const THEME_KEY = 'rkv-theme';
 
 interface ThemeContextType {
   theme: Theme;

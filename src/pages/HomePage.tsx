@@ -129,8 +129,8 @@ export const HomePage: React.FC = () => {
       badgeHi: '16 साल',
       titleEn: '16 Years of Hands-On Work in Shahdol',
       titleHi: 'शाहडोल में 16 वर्षों का लगातार अनुभव',
-      descEn: 'Trusted local electrical service handled directly by Vinod Kumar Vishwakarma without any middleman.',
-      descHi: 'विनोद कुमार विश्वकर्मा जी द्वारा बिना किसी बिचौलिए के सीधे और भरोसेमंद इलेक्ट्रिकल काम।'
+      descEn: 'Trusted local electrical service handled directly by Ravi Kumar Vishwakarma without any middleman.',
+      descHi: 'रवि कुमार विश्वकर्मा जी द्वारा बिना किसी बिचौलिए के सीधे और भरोसेमंद इलेक्ट्रिकल काम।'
     },
     {
       badge: 'Homes',
@@ -175,13 +175,13 @@ export const HomePage: React.FC = () => {
             </div>
 
             <h1 className="ios-hero-title">
-              {t('Vinod Electrical Services', 'विनोद इलेक्ट्रिकल सर्विसेज')}
+              {t('Ravi Electrical Services', 'रवि इलेक्ट्रिकल सर्विसेज')}
             </h1>
 
             <p className="ios-hero-owner">
               {t(
-                'Vinod Kumar Vishwakarma — Direct Electrician for Home, Shop & Project Work',
-                'विनोद कुमार विश्वकर्मा — घर, दुकान और बिल्डिंग के हर इलेक्ट्रिकल काम के लिए सीधा संपर्क'
+                'Ravi Kumar Vishwakarma — Direct Electrician for Home, Shop & Project Work',
+                'रवि कुमार विश्वकर्मा — घर, दुकान और बिल्डिंग के हर इलेक्ट्रिकल काम के लिए सीधा संपर्क'
               )}
             </p>
 
@@ -204,7 +204,7 @@ export const HomePage: React.FC = () => {
                   <span className="ios-btn-emoji">📞</span>
                   <div className="ios-btn-text">
                     <strong>{t('Call: ', 'सीधे कॉल करें: ') + config.electricianPhone}</strong>
-                    <small>{t('Speak directly with Vinod Ji', 'सीधे विनोद जी से बात करें')}</small>
+                    <small>{t('Speak directly with Ravi Ji', 'सीधे रवि जी से बात करें')}</small>
                   </div>
                 </a>
               )}
@@ -289,8 +289,8 @@ export const HomePage: React.FC = () => {
             <h2>{t('16 Years of Direct Service in Shahdol', 'शाहडोल में 16 वर्षों से लगातार सेवा')}</h2>
             <p>
               {t(
-                'Direct work by Vinod Kumar Vishwakarma with honest rates and on-time service:',
-                'विनोद कुमार विश्वकर्मा द्वारा बिना बिचौलिए के सीधा, पक्का और भरोसेमंद काम:'
+                'Direct work by Ravi Kumar Vishwakarma with honest rates and on-time service:',
+                'रवि कुमार विश्वकर्मा द्वारा बिना बिचौलिए के सीधा, पक्का और भरोसेमंद काम:'
               )}
             </p>
           </div>

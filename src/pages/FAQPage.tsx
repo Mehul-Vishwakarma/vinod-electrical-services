@@ -62,8 +62,8 @@ export const FAQPage: React.FC = () => {
   const businessLdJson = {
     '@context': 'https://schema.org',
     '@type': 'Electrician',
-    'name': 'Vinod Electrical Services',
-    'founder': 'Vinod Kumar Vishwakarma',
+    'name': 'Ravi Electrical Services',
+    'founder': 'Ravi Kumar Vishwakarma',
     'telephone': `+${config.electricianPhone.replace(/\D/g, '')}`,
     'description': 'Professional electrical services, fitting, repairs, and house wiring with 16 Years of Experience in Shahdol, Madhya Pradesh.',
     'address': {

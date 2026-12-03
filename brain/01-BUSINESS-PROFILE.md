@@ -6,8 +6,8 @@ Sources: owner brief (2026-10-23), `index.html`, `config.js`. See [00-START-HERE
 
 | Field | Value | Status |
 |---|---|---|
-| Public brand name | Vinod Electrical Services | `CONFIRMED` |
-| Owner / electrician | Vinod Kumar Vishwakarma | `CONFIRMED` |
+| Public brand name | Ravi Electrical Services | `CONFIRMED` |
+| Owner / electrician | Ravi Kumar Vishwakarma | `CONFIRMED` |
 | Business type | Electrical installation, repair, and maintenance service | `CONFIRMED` |
 | Location | Shahdol, Madhya Pradesh, India | `CONFIRMED` |
 | Service area | Shahdol and nearby areas (current default copy) | `CONFIRMED` as default; exact radius `PENDING` |
@@ -15,7 +15,7 @@ Sources: owner brief (2026-10-23), `index.html`, `config.js`. See [00-START-HERE
 | Website language | English default (first-visit popup on home), Hindi toggle | `CONFIRMED` |
 | Business model | Lead generation, not e-commerce | `CONFIRMED` |
 | Experience claim | **Exactly “16 Years of Experience”** (“16 वर्षों का अनुभव”) | `CONFIRMED` owner-stated 2026-10-23; D-018. Never write “16+”, never extend the claim |
-| Hosting | Live on Vercel at `https://vinod-electrical-services.vercel.app/` | `VERIFIED` 2026-10-23; Cloudflare Pages remains a fallback option |
+| Hosting | Live on Vercel at `https://ravi-electrical-services.vercel.app/` | `VERIFIED` 2026-10-23; Cloudflare Pages remains a fallback option |
 
 ## Services offered
 

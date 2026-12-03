@@ -1,5 +1,5 @@
 /*
-  Vinod Electrical Services — Local Schedule Storage Management Utility
+  Ravi Electrical Services — Local Schedule Storage Management Utility
   Device-local schedule book. Data stays in this browser's localStorage and is
   never sent to a server. Do not seed it with sample customers or fake jobs.
 */
@@ -22,8 +22,8 @@ export interface ScheduleItem {
   notes?: string;
 }
 
-const STORAGE_KEY = 'vkv_schedules_v1';
-export const SCHEDULE_EVENT = 'vkv-schedules-updated';
+const STORAGE_KEY = 'rkv_schedules_v1';
+export const SCHEDULE_EVENT = 'rkv-schedules-updated';
 
 const isScheduleItem = (value: unknown): value is ScheduleItem => {
   if (!value || typeof value !== 'object') return false;

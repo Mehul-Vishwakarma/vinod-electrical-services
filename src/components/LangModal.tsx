@@ -12,7 +12,7 @@ export const LangModal: React.FC = () => {
     // Only show on root "/" if no language was explicitly saved yet
     if (location.pathname === '/' || location.pathname === '') {
       try {
-        const stored = window.localStorage.getItem('vkv-lang');
+        const stored = window.localStorage.getItem('rkv-lang');
         const fromUrl = new URLSearchParams(window.location.search).get('lang');
         if (!stored && !fromUrl) {
           setIsOpen(true);

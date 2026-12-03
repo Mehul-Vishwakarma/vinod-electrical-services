@@ -8,10 +8,10 @@ Implementation: `config.js` (values) and `script.js` (behaviour). Do not hard-co
 
 | Key | Purpose | Current value |
 |---|---|---|
-| `electricianDisplayName` | Name shown on the electrician card | `"Vinod Kumar Vishwakarma"` (`CONFIRMED`) |
+| `electricianDisplayName` | Name shown on the electrician card | `"Ravi Kumar Vishwakarma"` (`CONFIRMED`) |
 | `electricianPhone` | Electrician "Call" button | Owner-supplied mobile, 10-digit form (`CONFIRMED` 2026-10-23) |
 | `electricianWhatsApp` | Electrician WhatsApp button | Same number (`CONFIRMED` 2026-10-23) |
-| `coordinatorDisplayName` | Name shown on the coordinator card | `"Vinod Kumar Vishwakarma"` — no separate coordinator; enquiries go to the owner |
+| `coordinatorDisplayName` | Name shown on the coordinator card | `"Ravi Kumar Vishwakarma"` — no separate coordinator; enquiries go to the owner |
 | `coordinatorPhone` | Coordinator "Call" button | Same owner-supplied number |
 | `coordinatorWhatsApp` | **Target of the enquiry form** | Same owner-supplied number |
 | `businessEmail` | Optional mailto link | `""` — `PENDING` |
@@ -68,7 +68,9 @@ Validation is client-side only. Messages appear inline, the first invalid field 
 5. A notice tells the visitor that the message is ready and they must press **Send** in WhatsApp.
 6. **Nothing is stored, emailed, or confirmed by the website.** The notice says this explicitly. Do not change that wording to imply otherwise.
 
-If the coordinator WhatsApp is empty, no URL is opened; a plain-language setup message is shown. The form does not silently fall back to the electrician's number.
+If the coordinator WhatsApp is empty, no URL is opened; a plain-language setup message is shown. The form does not silently fall back to the electrician's number. `VERIFIED` 2026-11-15 by automated test (`tests/enquiryFormSetupNotice.test.tsx`); the previous build failed silently and showed nothing.
+
+Validation now focuses the first invalid field in visual order (name, service, phone, locality) and each message has an `id` plus `role="alert"`, with `aria-invalid`/`aria-describedby` on the input. `VERIFIED` 2026-11-15 (`tests/enquiryFormFocus.test.tsx`, `tests/enquiryFormAria.test.tsx`).
 
 ### Optional email path
 

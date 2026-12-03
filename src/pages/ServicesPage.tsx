@@ -2,6 +2,8 @@ import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import { useEnquiryModal } from '../context/EnquiryModalContext';
+import { config } from '../config';
+import { telHref, whatsappHref } from '../utils/phone';
 
 // Custom SVG icons matching HomePage
 const HomeWiringIcon = () => (
@@ -58,6 +60,8 @@ export const ServicesPage: React.FC = () => {
   const { language, t } = useLanguage();
   const { openModal } = useEnquiryModal();
   const location = useLocation();
+  const callHref = telHref(config.electricianPhone);
+  const waHref = whatsappHref(config.electricianWhatsApp);
 
   useEffect(() => {
     if (location.hash) {
@@ -140,6 +144,34 @@ export const ServicesPage: React.FC = () => {
                 <p>{t(srv.descEn, srv.descHi)}</p>
               </button>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--white ios-section-compact">
+        <div className="container">
+          <div className="ios-bottom-banner">
+            <div>
+              <h3>{t('Not sure which work you need?', 'समझ नहीं आ रहा कौन-सा काम करवाना है?')}</h3>
+              <p>
+                {t(
+                  'Send a photo or message on WhatsApp with your area in Shahdol, or call directly.',
+                  'अपने इलाके के साथ WhatsApp पर फोटो या मैसेज भेजें, या सीधे कॉल करें।'
+                )}
+              </p>
+            </div>
+            <div className="ios-banner-actions">
+              {callHref && (
+                <a className="btn btn--outline" href={callHref}>
+                  📞 {t('Call', 'कॉल करें')}
+                </a>
+              )}
+              {waHref && (
+                <a className="btn btn--wa" href={waHref} target="_blank" rel="noopener noreferrer">
+                  💬 WhatsApp
+                </a>
+              )}
+            </div>
           </div>
         </div>
       </section>

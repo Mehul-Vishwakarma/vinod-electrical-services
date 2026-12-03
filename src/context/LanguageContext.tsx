@@ -2,7 +2,7 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 
 export type Language = 'en' | 'hi';
 
-const LANG_KEY = 'vkv-lang';
+const LANG_KEY = 'rkv-lang';
 
 interface LanguageContextType {
   language: Language;
@@ -38,6 +38,17 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     try {
       window.localStorage.setItem(LANG_KEY, lang);
       document.documentElement.lang = lang;
+      // A shared ?lang=hi link must not permanently override the visitor's
+      // later choice on reload, so keep the URL parameter in sync.
+      const url = new URL(window.location.href);
+      if (url.searchParams.has('lang')) {
+        url.searchParams.set('lang', lang);
+        window.history.replaceState(
+          window.history.state,
+          '',
+          `${url.pathname}${url.search}${url.hash}`
+        );
+      }
     } catch {
       // ignore
     }

@@ -4,7 +4,7 @@ See [01-BUSINESS-PROFILE.md](./01-BUSINESS-PROFILE.md) for the business and [04-
 
 ## Website goals
 
-1. Give Vinod Electrical Services a credible, mobile-first presence for Shahdol customers.
+1. Give Ravi Electrical Services a credible, mobile-first presence for Shahdol customers.
 2. Make direct contact effortless: call or WhatsApp the electrician in one tap.
 3. Give visitors a second route through an enquiry coordinator via a prepared WhatsApp message.
 4. Explain the service range in plain Hindi, with an English option.
@@ -39,7 +39,7 @@ No conversion may depend on a feature that does not exist (booking, payment, aut
 
 - `config.js` is public. It may hold business contact details, never secrets.
 - A website cannot send WhatsApp messages by itself; the visitor must press Send.
-- The site is live on Vercel at `https://vinod-electrical-services.vercel.app/`; deployment details are in [11-DEPLOYMENT.md](./11-DEPLOYMENT.md).
+- The site is live on Vercel at `https://ravi-electrical-services.vercel.app/`; deployment details are in [11-DEPLOYMENT.md](./11-DEPLOYMENT.md).
 - Owner-supplied content and assets are prerequisites for launch.
 - Google Fonts are loaded from a third party; this is an external dependency and a privacy consideration ([09-SECURITY-AND-PRIVACY.md](./09-SECURITY-AND-PRIVACY.md)).
 

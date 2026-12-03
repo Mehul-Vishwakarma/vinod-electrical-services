@@ -13,14 +13,13 @@ import { LoadingFallback } from './components/LoadingFallback';
 import { usePageMeta } from './utils/usePageMeta';
 import { useSectionReveals } from './utils/useSectionReveals';
 
-// Lazy loaded route components for optimal performance & smooth page transitions
 const HomePage = lazy(() => import('./pages/HomePage').then(m => ({ default: m.HomePage })));
 const ServicesPage = lazy(() => import('./pages/ServicesPage').then(m => ({ default: m.ServicesPage })));
 const AboutPage = lazy(() => import('./pages/AboutPage').then(m => ({ default: m.AboutPage })));
 const AreaPage = lazy(() => import('./pages/AreaPage').then(m => ({ default: m.AreaPage })));
 const FAQPage = lazy(() => import('./pages/FAQPage').then(m => ({ default: m.FAQPage })));
 const ContactPage = lazy(() => import('./pages/ContactPage').then(m => ({ default: m.ContactPage })));
-const VinodSchedulesPage = lazy(() => import('./pages/VinodSchedulesPage'));
+const RaviSchedulesPage = lazy(() => import('./pages/RaviSchedulesPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
 const AppEffects: React.FC = () => {
@@ -33,17 +32,44 @@ const AppEffects: React.FC = () => {
       const targetId = hash.replace('#', '');
       const timer = setTimeout(() => {
         const el = document.getElementById(targetId);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth' });
-        }
-      }, 120);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 140);
       return () => clearTimeout(timer);
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+    window.scrollTo({ top: 0, behavior: 'auto' });
   }, [pathname, hash]);
 
   return null;
+};
+
+const AnimatedRoutes: React.FC = () => {
+  const location = useLocation();
+  return (
+    <div key={location.pathname} className="route-transition">
+      <Suspense fallback={<LoadingFallback />}>
+        <Routes location={location}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/index.html" element={<HomePage />} />
+          <Route path="/services" element={<ServicesPage />} />
+          <Route path="/services.html" element={<ServicesPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/about.html" element={<AboutPage />} />
+          <Route path="/area" element={<AreaPage />} />
+          <Route path="/area.html" element={<AreaPage />} />
+          <Route path="/faq" element={<FAQPage />} />
+          <Route path="/faq.html" element={<FAQPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/contact.html" element={<ContactPage />} />
+          <Route path="/admin" element={<RaviSchedulesPage />} />
+          <Route path="/admin.html" element={<RaviSchedulesPage />} />
+          <Route path="/schedules" element={<RaviSchedulesPage />} />
+          <Route path="/schedules.html" element={<RaviSchedulesPage />} />
+          <Route path="/ravi-schedules" element={<RaviSchedulesPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </Suspense>
+    </div>
+  );
 };
 
 export const App: React.FC = () => {
@@ -58,28 +84,7 @@ export const App: React.FC = () => {
               <ContactBar />
               <LangModal />
               <EnquiryModal />
-              <Suspense fallback={<LoadingFallback />}>
-                <Routes>
-                  <Route path="/" element={<HomePage />} />
-                  <Route path="/index.html" element={<HomePage />} />
-                  <Route path="/services" element={<ServicesPage />} />
-                  <Route path="/services.html" element={<ServicesPage />} />
-                  <Route path="/about" element={<AboutPage />} />
-                  <Route path="/about.html" element={<AboutPage />} />
-                  <Route path="/area" element={<AreaPage />} />
-                  <Route path="/area.html" element={<AreaPage />} />
-                  <Route path="/faq" element={<FAQPage />} />
-                  <Route path="/faq.html" element={<FAQPage />} />
-                  <Route path="/contact" element={<ContactPage />} />
-                  <Route path="/contact.html" element={<ContactPage />} />
-                  <Route path="/admin" element={<VinodSchedulesPage />} />
-                  <Route path="/admin.html" element={<VinodSchedulesPage />} />
-                  <Route path="/schedules" element={<VinodSchedulesPage />} />
-                  <Route path="/schedules.html" element={<VinodSchedulesPage />} />
-                  <Route path="/vinod-schedules" element={<VinodSchedulesPage />} />
-                  <Route path="*" element={<NotFoundPage />} />
-                </Routes>
-              </Suspense>
+              <AnimatedRoutes />
               <Footer />
             </BrowserRouter>
           </EnquiryModalProvider>

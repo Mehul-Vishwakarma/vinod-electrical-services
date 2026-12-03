@@ -20,10 +20,10 @@ export const Footer: React.FC = () => {
     <footer className="site-footer">
       <div className="container footer-main">
         <div className="footer-brand-col">
-          <Link className="brand footer-brand" to="/" aria-label="Vinod Electrical Services home">
-            <img className="brand-logo" src="/assets/logo.png" alt="" width={48} height={48} />
+          <Link className="brand footer-brand" to="/" aria-label="Ravi Electrical Services home">
+            <img className="brand-logo" src="/assets/logo.png" alt="" width={48} height={48} loading="lazy" decoding="async" />
             <span className="brand-copy">
-              <strong>Vinod Electrical Services</strong>
+              <strong>Ravi Electrical Services</strong>
               <small>SHAHDOL · MADHYA PRADESH</small>
             </span>
           </Link>
@@ -107,7 +107,7 @@ export const Footer: React.FC = () => {
 
       <div className="container footer-meta">
         <span>
-          © {new Date().getFullYear()} Vinod Electrical Services
+          © {new Date().getFullYear()} Ravi Electrical Services
           <Link
             to="/admin"
             aria-label="Admin"

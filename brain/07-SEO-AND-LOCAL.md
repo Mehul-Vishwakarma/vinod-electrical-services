@@ -1,17 +1,17 @@
 # 07 — SEO and local discovery
 
-Deployment URL (owner-confirmed, 2026-10-23): **https://vinod-electrical-services.vercel.app/** — live. The six-page release `edeb34e` is deployed (2026-10-23) with per-page titles, descriptions, canonicals, and the six-URL sitemap; post-push live checks passed. All absolute URLs use exactly this host; if the site ever moves to a custom domain, update canonical, `og:url`, `og:image`, Twitter image, `robots.txt`, and `sitemap.xml` together.
+Deployment URL (owner-confirmed, 2026-10-23): **https://ravi-electrical-services.vercel.app/** — live. The six-page release `edeb34e` is deployed (2026-10-23) with per-page titles, descriptions, canonicals, and the six-URL sitemap; post-push live checks passed. All absolute URLs use exactly this host; if the site ever moves to a custom domain, update canonical, `og:url`, `og:image`, Twitter image, `robots.txt`, and `sitemap.xml` together.
 
 | Item | Value / status |
 |---|---|
 | `<html lang>` | `en` by default; changes to `hi` via the toggle or stored choice |
-| Page titles | Per page: home `Electrician in Shahdol | 16 Years Experience | Vinod Electrical Services`; `services.html`, `about.html`, `area.html`, `faq.html`, `contact.html` carry their own titles |
+| Page titles | Per page: home `Electrician in Shahdol | 16 Years Experience | Ravi Electrical Services`; `services.html`, `about.html`, `area.html`, `faq.html`, `contact.html` carry their own titles |
 | Meta descriptions | Per page, English, each naming Shahdol/MP; OG/Twitter use the same page description |
 | Viewport | Present, responsive |
 | Theme colour | `#0b1c2c` on every page |
-| Canonical | One per page: `https://vinod-electrical-services.vercel.app/` for home; `/services.html` etc. for subpages |
+| Canonical | One per page: `https://ravi-electrical-services.vercel.app/` for home; `/services.html` etc. for subpages |
 | `og:url` | Same as canonical per page |
-| `og:image` | `https://vinod-electrical-services.vercel.app/assets/og-image.png` (1200×630 branded card) with width/height/alt, on every page |
+| `og:image` | `https://ravi-electrical-services.vercel.app/assets/og-image.png` (1200×630 branded card) with width/height/alt, on every page |
 | Open Graph | `og:type`, `og:site_name`, `og:title`, `og:description`, `og:locale` (`en_IN`), `og:locale:alternate` (`hi_IN`) |
 | Twitter card | `summary_large_image` with image + title + description on every page |
 | Structured data (JSON-LD) | `FAQPage` with the 6 visible Hindi FAQ Q&As lives on `faq.html` (moved off the old single page); answers are byte-identical to the visible `data-hi` copy |

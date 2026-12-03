@@ -1,4 +1,4 @@
-# START HERE — Vinod Electrical Services knowledge base
+# START HERE — Ravi Electrical Services knowledge base
 
 **Read this file before any significant coding, content, or deployment work.** It is the entry point to the project's persistent knowledge base ("the brain"). It is intentionally short.
 
@@ -6,9 +6,9 @@ Last reviewed: 2026-10-26
 
 ## What this project is
 
-A six-page, English-first lead-generation website for **Vinod Electrical Services**, the electrical business of **Vinod Kumar Vishwakarma** in **Shahdol, Madhya Pradesh, India**. It is a **React 18 + TypeScript + Vite** single-page app: routes `/`, `/services`, `/about`, `/area`, `/faq`, `/contact` (the old `*.html` URLs are aliases). English is the default; Hindi is available through a toggle, and a first-visit popup on the home page stores the visitor's choice. The site has no backend, database, or e-commerce. Its job is to help a visitor call, WhatsApp, or send an enquiry.
+A six-page, English-first lead-generation website for **Ravi Electrical Services**, the electrical business of **Ravi Kumar Vishwakarma** in **Shahdol, Madhya Pradesh, India**. It is a **React 18 + TypeScript + Vite** single-page app: routes `/`, `/services`, `/about`, `/area`, `/faq`, `/contact` (the old `*.html` URLs are aliases). English is the default; Hindi is available through a toggle, and a first-visit popup on the home page stores the visitor's choice. The site has no backend, database, or e-commerce. Its job is to help a visitor call, WhatsApp, or send an enquiry.
 
-Current reality: the site is **LIVE** at `https://vinod-electrical-services.vercel.app/` and auto-deploys from `main`. The live build is the React/Vite app with the owner-supplied contact number, "16 Years of Experience" highlight, first-visit language popup, service-area section, hero direct actions, per-route metadata, six-URL sitemap and the real logo at `public/assets/logo.png`. Still open: the **real-phone pass** (contact links, popup on a phone, one complete WhatsApp enquiry) and the published landmark is unverified. Do not describe the site as launch-complete or end-to-end verified until those pass.
+Current reality: the site is **LIVE** at `https://ravi-electrical-services.vercel.app/` and auto-deploys from `main`. The live build is the React/Vite app with the owner-supplied contact number, "16 Years of Experience" highlight, first-visit language popup, service-area section, hero direct actions, per-route metadata, six-URL sitemap and the real logo at `public/assets/logo.png`. Still open: the **real-phone pass** (contact links, popup on a phone, one complete WhatsApp enquiry) and the published landmark is unverified. Do not describe the site as launch-complete or end-to-end verified until those pass.
 
 ## Source-of-truth order
 

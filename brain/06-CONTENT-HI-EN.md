@@ -103,7 +103,7 @@ Each section page opens with a dark `.page-hero` intro (eyebrow / H1 with yellow
 | Secondary button | — (button text is "हिंदी") | हिंदी |
 | Skip | छोड़ें (अंग्रेज़ी) | Skip (English) |
 
-English is the default. Escape or clicking the backdrop behaves like Skip. The choice is stored under `localStorage` key `vkv-lang` (also settable via `?lang=hi` / `?lang=en`) and the popup appears on `index.html` only.
+English is the default. Escape or clicking the backdrop behaves like Skip. The choice is stored under `localStorage` key `rkv-lang` (also settable via `?lang=hi` / `?lang=en`) and the popup appears on `index.html` only.
 
 ## Process section (`about.html`)
 
@@ -192,11 +192,11 @@ When editing, keep both languages in sync and keep the "you must press Send" mea
 
 ## Brand and footer
 
-- Brand: Vinod Electrical Services
+- Brand: Ravi Electrical Services
 - Sub-line: SHAHDOL · MADHYA PRADESH
 - Footer nav: Services, About, Service Area, FAQ, Contact, Back to top
 - Footer category: Residential · Commercial · Electrical Projects
-- Copyright: © {current year} Vinod Electrical Services
+- Copyright: © {current year} Ravi Electrical Services
 
 ## Terminology
 

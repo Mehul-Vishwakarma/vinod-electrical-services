@@ -1,15 +1,29 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
 import { useTheme } from '../context/ThemeContext';
 import { useEnquiryModal } from '../context/EnquiryModalContext';
 import { config } from '../config';
+import { telHref, whatsappHref } from '../utils/phone';
+
+const NAV_ITEMS = [
+  { to: '/services', en: 'Services', hi: 'सेवाएँ' },
+  { to: '/about', en: 'About', hi: 'परिचय' },
+  { to: '/area', en: 'Area', hi: 'इलाका' },
+  { to: '/faq', en: 'FAQ', hi: 'सवाल-जवाब' },
+  { to: '/contact', en: 'Contact', hi: 'संपर्क' }
+];
 
 export const Header: React.FC = () => {
   const { language, setLanguage, t } = useLanguage();
   const { theme, toggleTheme } = useTheme();
   const { openModal } = useEnquiryModal();
+  const { pathname } = useLocation();
   const [isScrolled, setIsScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const callHref = telHref(config.electricianPhone) || telHref(config.coordinatorPhone);
+  const waHref = whatsappHref(config.electricianWhatsApp) || whatsappHref(config.coordinatorWhatsApp);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -21,28 +35,54 @@ export const Header: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [menuOpen]);
+
   return (
     <>
       <a className="skip-link" href="#main">
         {t('Skip to content', 'मुख्य सामग्री पर जाएँ')}
       </a>
 
-      <header className={`site-header ${isScrolled ? 'is-scrolled' : ''}`}>
+      <header className={`site-header ${isScrolled ? 'is-scrolled' : ''} ${menuOpen ? 'is-menu-open' : ''}`}>
         <div className="container header-inner" style={{ justifyContent: 'space-between', gap: '16px' }}>
-          <Link to="/" className="brand" aria-label="Vinod Electrical Services home">
+          <Link to="/" className="brand" aria-label="Ravi Electrical Services home">
             <img
               className="brand-logo"
               src="/assets/logo.png"
-              alt="Vinod Electrical Services"
+              alt="Ravi Electrical Services"
               width={44}
               height={44}
               loading="eager"
+              decoding="async"
             />
             <span className="brand-copy">
-              <strong>Vinod Electrical Services</strong>
+              <strong>Ravi Electrical Services</strong>
               <small>SHAHDOL · MADHYA PRADESH</small>
             </span>
           </Link>
+
+          <nav className="desktop-nav" aria-label={t('Primary navigation', 'मुख्य नेविगेशन')}>
+            {NAV_ITEMS.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                className={({ isActive }) => (isActive ? 'is-active' : undefined)}
+              >
+                {t(item.en, item.hi)}
+              </NavLink>
+            ))}
+          </nav>
 
           <div className="header-actions" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             {/* Prominent, Clean Language Switcher */}
@@ -95,7 +135,7 @@ export const Header: React.FC = () => {
             )}
 
             <button
-              className="theme-toggle"
+              className="theme-toggle header-theme-toggle"
               id="themeToggle"
               type="button"
               onClick={toggleTheme}
@@ -117,11 +157,77 @@ export const Header: React.FC = () => {
 
             <button
               type="button"
-              className="btn btn--sm btn--yellow"
+              className="btn btn--sm btn--yellow header-book-btn"
               onClick={() => openModal()}
+              aria-label={t('Book Work', 'काम बुक करें')}
             >
               <span>⚡</span>
               <span>{t('Book Work', 'काम बुक करें')}</span>
+            </button>
+
+            <button
+              type="button"
+              className="nav-toggle"
+              aria-expanded={menuOpen}
+              aria-controls="primary-mobile-nav"
+              aria-label={menuOpen ? t('Close menu', 'मेन्यू बंद करें') : t('Open menu', 'मेन्यू खोलें')}
+              onClick={() => setMenuOpen((open) => !open)}
+            >
+              {menuOpen ? (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+              ) : (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+                  <path d="M4 7h16M4 12h16M4 17h16" />
+                </svg>
+              )}
+            </button>
+          </div>
+        </div>
+
+        <div className={`mobile-nav ${menuOpen ? 'is-open' : ''}`} id="primary-mobile-nav">
+          <nav className="mobile-nav-links" aria-label={t('Mobile navigation', 'मोबाइल नेविगेशन')}>
+            {NAV_ITEMS.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                className={({ isActive }) => (isActive ? 'is-active' : undefined)}
+              >
+                {t(item.en, item.hi)}
+              </NavLink>
+            ))}
+          </nav>
+
+          <div className="mobile-nav-actions">
+            <button
+              type="button"
+              className="btn btn--yellow"
+              onClick={() => {
+                setMenuOpen(false);
+                openModal();
+              }}
+            >
+              ⚡ {t('Book Work Online', 'काम बुक करें')}
+            </button>
+            {callHref && (
+              <a className="btn btn--outline" href={callHref}>
+                📞 {t('Call', 'कॉल करें')}
+              </a>
+            )}
+            {waHref && (
+              <a className="btn btn--wa" href={waHref} target="_blank" rel="noopener noreferrer">
+                💬 WhatsApp
+              </a>
+            )}
+            <button
+              type="button"
+              className="btn btn--outline mobile-nav-theme"
+              onClick={toggleTheme}
+            >
+              {theme === 'dark'
+                ? t('☀️ Switch to light mode', '☀️ लाइट मोड चुनें')
+                : t('🌙 Switch to dark mode', '🌙 डार्क मोड चुनें')}
             </button>
           </div>
         </div>

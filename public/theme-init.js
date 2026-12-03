@@ -1,6 +1,6 @@
 (function () {
   try {
-    var theme = window.localStorage.getItem('vkv-theme');
+    var theme = window.localStorage.getItem('rkv-theme');
     if (theme === 'dark' || theme === 'light') {
       document.documentElement.setAttribute('data-theme', theme);
       document.documentElement.classList.toggle('dark', theme === 'dark');

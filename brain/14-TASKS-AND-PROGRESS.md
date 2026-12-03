@@ -19,7 +19,7 @@ Status as of **2026-10-26**. Update at meaningful milestones, not every edit.
 
 **Current stack:** React 18 + TypeScript + Vite + React Router v6, deployed on Vercel. Routes are `/`, `/services`, `/about`, `/area`, `/faq`, `/contact`, `/admin`; old `*.html` URLs remain aliases. The public enquiry flow is an iPhone-style quick form plus `EnquiryModal` (Name, service, phone, area, date, notes) that opens a prefilled WhatsApp message.
 
-**Admin:** `/admin` (`VinodSchedulesPage`) is a **device-local** schedule book stored in `localStorage`. It does not receive website enquiries and is not a server dashboard.
+**Admin:** `/admin` (`RaviSchedulesPage`) is a **device-local** schedule book stored in `localStorage`. It does not receive website enquiries and is not a server dashboard.
 
 **Launch readiness (2026-10-26):** `npm run lint` and `npm run build` pass. `vite preview` returned HTTP 200 for `/`, `/services`, `/about`, `/admin`, `/config.js`, `/theme-init.js`, `/sitemap.xml` and `/robots.txt`. Real-phone call/WhatsApp send, visual QA and production deploy remain `PENDING`. This audit is **not committed or pushed**.
 
@@ -33,12 +33,12 @@ Do not mark a task complete because code was written. "Complete" requires the ve
 |---|---|---|
 | Six-page static site: `index.html` (home), `services.html`, `about.html`, `area.html`, `faq.html`, `contact.html` | All six files; per-page title/description/canonical/OG/Twitter heads; `.page-hero` intros | `VERIFIED` structurally 2026-10-23; real-visual/device pass `PENDING` |
 | "16 Years of Experience" highlight (owner-confirmed wording, no "+") | `.hero-badge` in home hero + `.trust-strip` highlighted item | `IMPLEMENTED`; re-check copy in `06`, D-018 |
-| Language popup (English / हिंदी / Skip), first visit, home page only, persisted choice | `#langModal`, `#langChooseEn/Hi/Skip` in `index.html`; `script.js` `savedLanguage()`/`rememberLanguage()`, `localStorage` key `vkv-lang`, `?lang=hi|en` support | `IMPLEMENTED`; browser test `PENDING` |
+| Language popup (English / हिंदी / Skip), first visit, home page only, persisted choice | `#langModal`, `#langChooseEn/Hi/Skip` in `index.html`; `script.js` `savedLanguage()`/`rememberLanguage()`, `localStorage` key `rkv-lang`, `?lang=hi|en` support | `IMPLEMENTED`; browser test `PENDING` |
 | Cross-document View Transitions (smoother page change) | `@view-transition { navigation: auto; }` + 0.24s root transition in `styles.css` | `IMPLEMENTED`; graceful no-op in unsupported browsers |
 | Projects/photo gallery section removed | No `#projects`, no `Our Work` links, no `project-*.jpg` references in any page | `VERIFIED` 2026-10-23 via page scan |
 | Hero, services overview, process, service-area section, FAQ, contact section, footer | Respective pages | `IMPLEMENTED` |
 | Navy/yellow/white visual system and responsive layout | `styles.css` | `VERIFIED` at headless widths 320/360/390/430/768/1440 (single-page era); six-page device check `PENDING` |
-| English default + Hindi toggle (now with popup persistence) | `data-hi` / `data-en`; `script.js` `applyLanguage("en")`; `vkv-lang` | `VERIFIED` statically (per-page `data-hi`/`data-en` counts equal); screen-reader test `PENDING` |
+| English default + Hindi toggle (now with popup persistence) | `data-hi` / `data-en`; `script.js` `applyLanguage("en")`; `rkv-lang` | `VERIFIED` statically (per-page `data-hi`/`data-en` counts equal); screen-reader test `PENDING` |
 | Contact configuration gating | `script.js` `setLink()`; electrician + coordinator = owner-supplied number | `VERIFIED` in code and headless tests; gating verified by `whatsappHref` producing `wa.me/919752399005` |
 | Enquiry form validation and WhatsApp message builder | `contact.html` + `script.js` | `VERIFIED` at code level; real end-to-end send `PENDING` |
 | Hero direct electrician Call/WhatsApp | `#heroDirect`, `#heroCall`, `#heroWhatsApp` | `VERIFIED` hidden with empty config and visible with fake config |
@@ -55,7 +55,7 @@ Do not mark a task complete because code was written. "Complete" requires the ve
 | `FAQPage` JSON-LD — 6 visible Hindi Q&As, answers byte-identical to `data-hi` copy | `faq.html` schema + automated comparison (6/6 MATCH, single-page era) | `VERIFIED` 2026-10-23 |
 | `sitemap.xml` with six URLs for the Vercel URL + `robots.txt` | repo root files; live single-URL version | `VERIFIED` in repo (lastmod 2026-10-23) |
 | Security headers and CSP | `vercel.json`, `_headers`; live header check | `VERIFIED` 2026-10-23 |
-| Live deployment exists and serves the page | `https://vinod-electrical-services.vercel.app/` — HTTP 200 | `VERIFIED` 2026-10-23 (live build is the old single page) |
+| Live deployment exists and serves the page | `https://ravi-electrical-services.vercel.app/` — HTTP 200 | `VERIFIED` 2026-10-23 (live build is the old single page) |
 | Live `config.js` presence | served HTTP 200 with the owner-supplied electrician/coordinator number; contact actions visible live | `VERIFIED` 2026-10-23 |
 | Phase 0 blockers + Phase 1 design-system pass | `script.js`, all six pages, `styles.css`, `.vercelignore`; headless harnesses; see "Phase 0/1 milestone" below | `VERIFIED` at code/headless level 2026-10-23; real-device pass `PENDING` |
 | Phase 2 home-page pass | `index.html` hero label; `styles.css` mobile hero/trust/CTA/service-card rules; see "Phase 2 milestone" below | `IMPLEMENTED` 2026-10-23; owner visual review `PENDING` |
@@ -142,7 +142,7 @@ Evidence (headless Edge, local `python -m http.server`):
 - Link/anchor check passes on all six pages: one `h1` each, balanced `data-hi`/`data-en` tags, no dead anchors, all internal page targets exist, balanced CSS braces.
 - 390 px iframe scan: no horizontal overflow on any of the six pages; brand subtitle `display:none`; form input `16px`; language toggle `44px`; mobile bar `role="navigation"`.
 - Functional harness: hero arrow present in EN and HI; `#heroCall` target `null`; `#heroWhatsApp` target `_blank`; coordinator hidden, electrician visible; empty form shows 5 field errors; valid form builds `https://wa.me/919752399005?text=...`; email submit shows the "not set up" notice.
-- Before/after screenshots for home and contact at 390 px and 1440 px in `%TEMP%\opencode\vkv-shots`.
+- Before/after screenshots for home and contact at 390 px and 1440 px in `%TEMP%\opencode\rkv-shots`.
 
 Not verified yet: real-phone dial/WhatsApp send, screen-reader pass, and visual review on physical devices.
 
@@ -161,13 +161,48 @@ Evidence (headless Edge, local server):
 - 320/360/390/1440 px: one `h1`, no horizontal overflow, no dead links; home body height 3525 → 3101 px at 390 px.
 - `hero-visual` computes `display:none` at 320/360/390 and `block` at 1440.
 - Trust strip computes 3 columns at 360/390 and 1 column at 320; CTA top margin 24 px mobile / 28 px desktop.
-- Full-page screenshots in `%TEMP%\opencode\vkv-shots` (`home-p2-390.png`, `home-p2-1440.png`).
+- Full-page screenshots in `%TEMP%\opencode\rkv-shots` (`home-p2-390.png`, `home-p2-1440.png`).
 
 Not verified yet: owner visual review and real-device check.
 
+## 2026-11-15 - Automated tests and defect fixes
+
+- Added a Vitest + Testing Library suite (`tests/`, `npm test`): 87 tests covering phone helpers, schedule storage, config merge, language/theme contexts, per-route meta, section reveals, and the enquiry form. Test files live outside `src`, so `tsc --noEmit` and `vite build` are unaffected.
+- Fixed five reproduced defects: silent submit with no WhatsApp configured (now an honest setup notice), validation focus, error ARIA semantics, stale `?lang=` overriding the saved language, and invalid `tel:+0...` links.
+- Finished the earlier motion wiring: `route-transition`, hero stagger, loading-fallback styles, FAQ open animation in `src/index.css`, and `<ScrollReveal />` mounted in the portfolio layout.
+
+Evidence: `npm test` 87/87 pass; `npm run lint` pass; `npm run build` pass (Ravi + portfolio); dev server `http://127.0.0.1:8000/` serves the new CSS (`route-transition`, `loading-fallback` present).
+
+Not verified: real-phone WhatsApp enquiry, visual review of the new motion on a device. Both remain `PENDING`.
+
+## Quick-contact bar placement + Apple-style controls (2026-11-15)
+
+- `src/components/ContactBar.tsx`: three actions only (Call / Book Work / WhatsApp); bar stays hidden until `window.scrollY > 360`; not rendered on `/admin*` or `/schedules*`; `has-bar` body padding still applied on public routes.
+- `src/index.css`: quick bar is mobile-only (`@media(min-width:761px)` hides it), 56px rows, 3 equal columns, safe-area padding, dark `bar-call` text fixed to white; removed unused `bar-insta` / `insta-icon-badge` rules.
+- Apple-style control block appended to `src/index.css`: `.btn` 48px / 14px radius / spring press / 3px focus ring; `.ios-big-action-btn` 78px / 20px radius with 2-column hero grid at ≥700px; pill `.ios-chip` at 44px; `.ios-date-chip` 44px; `.ios-actions-stack .btn` 52px full width; segmented `.ios-lang-btn`; 40px `.theme-toggle` / `.nav-toggle`; dark variants for outline, call, insta, chip, date chip, segment.
+- Contact page already carries the static 4-action card (Book / Call / WhatsApp / Instagram), so no markup change was needed there.
+
+Evidence: `npx vitest run` 87/87; `npm run lint` pass; `npm run build` pass; computed targets at 390px: big action 78px tall / 20px radius, chip 44px, date chip 44px, header CTA 40px; desktop 1440px shows no fixed bar.
+
+Not verified: real-phone bottom-bar safe-area on iOS/Android (still `PENDING`).
+
+## 2026-12-03 - Navigation, mobile hero, SEO integrity and logo weight
+
+- `src/components/Header.tsx`: restored primary navigation (Services / About / Area / FAQ / Contact) with `NavLink` active state and `aria-current`; added a hamburger panel below 900px with Book Work / Call / WhatsApp / theme actions; menu closes on route change and `Escape`.
+- `src/index.css`: added the header-nav styles, sticky-header scroll offset (92px), compact language control and theme placement at ≤560px, icon-only Book button at ≤1060px, and a tighter mobile hero (smaller action buttons, padding and gaps) so the services section arrives sooner.
+- `src/pages/ServicesPage.tsx`: added a bottom Call / WhatsApp strip for visitors who cannot choose a service card.
+- `index.html`: removed the invented `priceRange: "$$"` from the `Electrician` JSON-LD (claim integrity) and added `@id` / `url`.
+- `public/assets/logo.png`: resized 320×320 → 128×128, 126.3 KB → 25.1 KB (displayed at 36–48px). Footer logo is now lazy-loaded.
+- `public/sitemap.xml` + root `sitemap.xml`: canonical clean routes, `lastmod` 2026-12-03.
+- `tests/headerNav.test.tsx`: new coverage for link rendering, toggle `aria-expanded`, and close-on-navigation.
+
+Evidence: `npm run lint` pass; `npm test` 90/90 pass (87 existing + 3 header-nav); `npm run build` pass (CSS 63.60 KB / 12.37 KB gzip, main JS 210.37 KB / 67.53 KB gzip).
+
+Not verified: physical-device visual check of the new header at 320–430px, and the iPhone Safari safe-area behaviour. Both remain `PENDING`.
+
 ## Next action
 
-**Exact next step:** owner review of the uncommitted Phase 2 home-page pass. If approved, commit and push it, then start Phase 3 (contact page and form UX, including the duplicated heading task 20). Do not push Phase 2 until the owner approves; a push to `main` auto-deploys. The real-phone pass (live URL, language popup, every contact link, one complete WhatsApp enquiry) remains the launch gate and is still `PENDING`.
+**Exact next step:** owner review of the 2026-12-03 navigation/mobile/SEO pass. The local working tree already contained a large uncommitted Phase 2 change set before this pass; review both together before deciding what to commit. Do not push until the owner approves; a push to `main` auto-deploys. The real-phone pass (live URL, language toggle, every contact link, one complete WhatsApp enquiry) remains the launch gate and is still `PENDING`.
 
 Remaining owner inputs: landmark confirmation, optional email/Instagram (contact number and logo done 2026-10-23).
 

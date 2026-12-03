@@ -1,9 +1,9 @@
 /*
-  Vinod Electrical Services — Shahdol, Madhya Pradesh
+  Ravi Electrical Services — Shahdol, Madhya Pradesh
   CENTRAL CONTACT CONFIGURATION
 */
 
-export interface VKVConfig {
+export interface RKVConfig {
   electricianDisplayName: string;
   electricianPhone: string;
   electricianWhatsApp: string;
@@ -19,15 +19,15 @@ export interface VKVConfig {
 
 declare global {
   interface Window {
-    VKV_CONFIG?: Partial<VKVConfig>;
+    RKV_CONFIG?: Partial<RKVConfig>;
   }
 }
 
-const defaultConfig: VKVConfig = {
-  electricianDisplayName: "Vinod Kumar Vishwakarma",
+const defaultConfig: RKVConfig = {
+  electricianDisplayName: "Ravi Kumar Vishwakarma",
   electricianPhone: "9752399005",
   electricianWhatsApp: "9752399005",
-  coordinatorDisplayName: "Vinod Kumar Vishwakarma",
+  coordinatorDisplayName: "Ravi Kumar Vishwakarma",
   coordinatorPhone: "9752399005",
   coordinatorWhatsApp: "9752399005",
   businessEmail: "",
@@ -37,9 +37,9 @@ const defaultConfig: VKVConfig = {
   emailFormEndpoint: ""
 };
 
-const runtimeConfig = typeof window !== 'undefined' ? window.VKV_CONFIG : undefined;
+const runtimeConfig = typeof window !== 'undefined' ? window.RKV_CONFIG : undefined;
 
-export const config: VKVConfig = {
+export const config: RKVConfig = {
   ...defaultConfig,
   ...(runtimeConfig || {}),
   // An empty serviceArea in the runtime file should not erase the default.

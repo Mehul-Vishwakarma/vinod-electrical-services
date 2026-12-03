@@ -1,6 +1,6 @@
-# ⚡ Vinod Electrical Services (विनोद इलेक्ट्रिकल सर्विसेज) — Shahdol, MP
+# ⚡ Ravi Electrical Services (रवि इलेक्ट्रिकल सर्विसेज) — Shahdol, MP
 
-A mobile-first **React 18 + TypeScript + Vite** website for **Vinod Electrical Services**, run by **Vinod Kumar Vishwakarma** in **Shahdol, Madhya Pradesh, India**.
+A mobile-first **React 18 + TypeScript + Vite** website for **Ravi Electrical Services**, run by **Ravi Kumar Vishwakarma** in **Shahdol, Madhya Pradesh, India**.
 
 The site is a lead-generation tool: visitors can call, open WhatsApp, or fill a short form that prepares a WhatsApp message. There is no backend, database, login or online payment.
 
@@ -9,8 +9,8 @@ The site is a lead-generation tool: visitors can call, open WhatsApp, or fill a 
 ## Key features
 
 - **Owner-confirmed experience claim:** “16 Years of Experience” (no “+”).
-- **Bilingual UI:** English default, Hindi toggle, persisted in `localStorage` (`vkv-lang`); `?lang=hi` / `?lang=en` supported.
-- **Light / dark theme:** persisted in `localStorage` (`vkv-theme`), applied before paint by `public/theme-init.js`.
+- **Bilingual UI:** English default, Hindi toggle, persisted in `localStorage` (`rkv-lang`); `?lang=hi` / `?lang=en` supported.
+- **Light / dark theme:** persisted in `localStorage` (`rkv-theme`), applied before paint by `public/theme-init.js`.
 - **WhatsApp enquiry form:** validates in the selected language, builds a structured message, opens WhatsApp, and shows a manual fallback link. The visitor must press **Send**.
 - **Direct contact actions:** Call, WhatsApp and Instagram links are rendered from central config; unconfigured channels stay hidden.
 - **Per-route SEO:** title, description, canonical, Open Graph, Twitter and robots are updated by `src/utils/usePageMeta.ts`.
@@ -35,11 +35,11 @@ No icon library is bundled; icons are inline SVG.
 ## Project architecture
 
 ```text
-vinod-electrical-services/
+ravi-electrical-services/
 ├── public/
 │   ├── assets/logo.png        # Brand logo + favicon
 │   ├── assets/og-image.png    # 1200×630 social image
-│   ├── config.js              # Runtime contact config (window.VKV_CONFIG)
+│   ├── config.js              # Runtime contact config (window.RKV_CONFIG)
 │   ├── theme-init.js          # Pre-paint theme application (no flash)
 │   ├── robots.txt
 │   └── sitemap.xml
@@ -48,9 +48,9 @@ vinod-electrical-services/
 │   │                          # EnquiryModal, LangModal, CTASection, ErrorBoundary
 │   ├── context/               # Language, Theme, EnquiryModal providers
 │   ├── pages/                 # Home, Services, About, Area, FAQ, Contact,
-│   │                          # VinodSchedules (admin), NotFound
+│   │                          # RaviSchedules (admin), NotFound
 │   ├── utils/                 # phone/message helpers, page meta, reveals, storage
-│   ├── config.ts              # Typed config defaults (+ VKV_CONFIG override)
+│   ├── config.ts              # Typed config defaults (+ RKV_CONFIG override)
 │   ├── index.css              # Design system and responsive styles
 │   ├── App.tsx                # Router and layout
 │   └── main.tsx               # Entry point
@@ -68,12 +68,12 @@ vinod-electrical-services/
 Edit **`public/config.js`** (runtime, no rebuild needed for a deploy) and keep the defaults in **`src/config.ts`** in sync:
 
 ```javascript
-window.VKV_CONFIG = {
-  electricianDisplayName: "Vinod Kumar Vishwakarma",
+window.RKV_CONFIG = {
+  electricianDisplayName: "Ravi Kumar Vishwakarma",
   electricianPhone: "9752399005",
   electricianWhatsApp: "9752399005",
 
-  coordinatorDisplayName: "Vinod Kumar Vishwakarma",
+  coordinatorDisplayName: "Ravi Kumar Vishwakarma",
   coordinatorPhone: "9752399005",
   coordinatorWhatsApp: "9752399005",
 
@@ -130,4 +130,4 @@ Requires Node.js 18+ and npm 9+.
 
 ---
 
-**© Vinod Electrical Services — Shahdol, Madhya Pradesh.**
+**© Ravi Electrical Services — Shahdol, Madhya Pradesh.**

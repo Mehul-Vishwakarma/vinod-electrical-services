@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { config } from '../config';
 import { digitsOnly, whatsappHref, buildWhatsAppMessage, EnquiryFormValues, telHref, addDaysLocalISO, toLocalISODate } from '../utils/phone';
@@ -22,6 +22,14 @@ export const EnquiryForm: React.FC = () => {
   const [notice, setNotice] = useState<string | null>(null);
   const [fallbackUrl, setFallbackUrl] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+
+  const fieldRefs = {
+    name: useRef<HTMLInputElement>(null),
+    service: useRef<HTMLInputElement>(null),
+    phone: useRef<HTMLInputElement>(null),
+    locality: useRef<HTMLInputElement>(null)
+  };
+  const FIELD_ORDER = ['name', 'service', 'phone', 'locality'] as const;
 
   const quickServices = [
     { id: 'Fan repair', hi: '⚡ पंखा रिपेयर', en: 'Fan repair' },
@@ -71,6 +79,8 @@ export const EnquiryForm: React.FC = () => {
       newErrors.locality = language === 'hi' ? 'इलाका या पता लिखें' : 'Please enter area or address';
     }
     setErrors(newErrors);
+    const firstInvalid = FIELD_ORDER.find((field) => newErrors[field]);
+    if (firstInvalid) fieldRefs[firstInvalid].current?.focus();
     return Object.keys(newErrors).length === 0;
   };
 
@@ -96,6 +106,18 @@ export const EnquiryForm: React.FC = () => {
       if (typeof window !== 'undefined') {
         window.open(url, '_blank', 'noopener,noreferrer');
       }
+    } else {
+      setNotice(
+        phoneCallHref
+          ? t(
+              'WhatsApp booking is not set up yet. Please call us directly.',
+              'WhatsApp बुकिंग अभी सेट नहीं है। कृपया सीधे कॉल करें।'
+            )
+          : t(
+              'Contact details are not set up yet. Please try again later.',
+              'संपर्क विवरण अभी सेट नहीं हैं। कृपया बाद में प्रयास करें।'
+            )
+      );
     }
   };
 
@@ -125,15 +147,22 @@ export const EnquiryForm: React.FC = () => {
           </label>
           <input
             id="f_customer_name"
+            ref={fieldRefs.name}
             type="text"
             autoComplete="name"
             className={`ios-input ${errors.name ? 'has-error' : ''}`}
+            aria-invalid={errors.name ? 'true' : undefined}
+            aria-describedby={errors.name ? 'f_customer_name_error' : undefined}
             placeholder={t('Enter your name', 'अपना नाम लिखें')}
             value={formValues.name}
             onChange={(e) => handleInputChange('name', e.target.value)}
             required
           />
-          {errors.name && <span className="ios-field-error">{errors.name}</span>}
+          {errors.name && (
+            <span className="ios-field-error" id="f_customer_name_error" role="alert">
+              {errors.name}
+            </span>
+          )}
         </div>
 
         <div className="ios-field-group">
@@ -155,15 +184,22 @@ export const EnquiryForm: React.FC = () => {
           </div>
           <input
             id="f_service"
+            ref={fieldRefs.service}
             type="text"
             className={`ios-input ${errors.service ? 'has-error' : ''}`}
+            aria-invalid={errors.service ? 'true' : undefined}
+            aria-describedby={errors.service ? 'f_service_error' : undefined}
             style={{ marginTop: '6px' }}
             placeholder={t('Or write work here...', 'या यहाँ काम लिखें...')}
             value={formValues.service}
             onChange={(e) => handleInputChange('service', e.target.value)}
             required
           />
-          {errors.service && <span className="ios-field-error">{errors.service}</span>}
+          {errors.service && (
+            <span className="ios-field-error" id="f_service_error" role="alert">
+              {errors.service}
+            </span>
+          )}
         </div>
 
         <div className="ios-field-group">
@@ -173,17 +209,24 @@ export const EnquiryForm: React.FC = () => {
           </label>
           <input
             id="f_phone"
+            ref={fieldRefs.phone}
             type="tel"
             inputMode="tel"
             autoComplete="tel"
             className={`ios-input ${errors.phone ? 'has-error' : ''}`}
+            aria-invalid={errors.phone ? 'true' : undefined}
+            aria-describedby={errors.phone ? 'f_phone_error' : undefined}
             placeholder={t('10-digit mobile number', '10 अंकों का मोबाइल नंबर')}
             value={formValues.phone}
             onChange={(e) => handleInputChange('phone', e.target.value)}
             maxLength={15}
             required
           />
-          {errors.phone && <span className="ios-field-error">{errors.phone}</span>}
+          {errors.phone && (
+            <span className="ios-field-error" id="f_phone_error" role="alert">
+              {errors.phone}
+            </span>
+          )}
         </div>
 
         <div className="ios-field-group">
@@ -193,15 +236,22 @@ export const EnquiryForm: React.FC = () => {
           </label>
           <input
             id="f_locality"
+            ref={fieldRefs.locality}
             type="text"
             autoComplete="street-address"
             className={`ios-input ${errors.locality ? 'has-error' : ''}`}
+            aria-invalid={errors.locality ? 'true' : undefined}
+            aria-describedby={errors.locality ? 'f_locality_error' : undefined}
             placeholder={t('e.g. Kotma Road, Gandhi Chowk', 'जैसे: कोटमा रोड, गांधी चौक')}
             value={formValues.locality}
             onChange={(e) => handleInputChange('locality', e.target.value)}
             required
           />
-          {errors.locality && <span className="ios-field-error">{errors.locality}</span>}
+          {errors.locality && (
+            <span className="ios-field-error" id="f_locality_error" role="alert">
+              {errors.locality}
+            </span>
+          )}
         </div>
 
         <div className="ios-field-group">

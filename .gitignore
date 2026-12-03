@@ -12,3 +12,6 @@ dist/
 .env
 .env.*
 .gstack/
+
+# Large source artwork kept outside the deployed site
+assets/Ravi-Electrical-Services-logo-original.png
