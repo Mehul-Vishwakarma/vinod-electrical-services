@@ -56,18 +56,18 @@ export const Header: React.FC = () => {
 
       <header className={`site-header ${isScrolled ? 'is-scrolled' : ''} ${menuOpen ? 'is-menu-open' : ''}`}>
         <div className="container header-inner" style={{ justifyContent: 'space-between', gap: '16px' }}>
-          <Link to="/" className="brand" aria-label="Ravi Electrical Services home">
+          <Link to="/" className="brand" aria-label="Vinod Electrical Services home">
             <img
               className="brand-logo"
               src="/assets/logo.png"
-              alt="Ravi Electrical Services"
+              alt="Vinod Electrical Services"
               width={44}
               height={44}
               loading="eager"
               decoding="async"
             />
             <span className="brand-copy">
-              <strong>Ravi Electrical Services</strong>
+              <strong>Vinod Electrical Services</strong>
               <small>SHAHDOL · MADHYA PRADESH</small>
             </span>
           </Link>
