@@ -1032,7 +1032,29 @@ html[data-theme="dark"] .ios-lang-btn.is-active {
 
 /* ── iPhone-Style Ultra-Simple Layout (What We Do & 16 Yrs Experience) ── */
 .ios-hero-compact {
-  padding-block: clamp(48px, 7vw, 84px);
+  position: relative;
+  padding-block: clamp(36px, 5vw, 64px) clamp(40px, 5.5vw, 64px);
+}
+
+/* Soft amber + blue glow with a 3.5% electrical grid — depth without clutter. */
+.ios-hero-compact::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 16%, rgba(244, 189, 50, 0.13), transparent 70%),
+    radial-gradient(ellipse 45% 42% at 15% 70%, rgba(86, 164, 220, 0.1), transparent 70%),
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: auto, auto, 44px 44px, 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse 78% 72% at 50% 35%, #000 18%, transparent 88%);
+  mask-image: radial-gradient(ellipse 78% 72% at 50% 35%, #000 18%, transparent 88%);
+}
+
+.ios-hero-compact > .container {
+  position: relative;
+  z-index: 1;
 }
 
 .ios-hero-box {
@@ -1042,7 +1064,7 @@ html[data-theme="dark"] .ios-lang-btn.is-active {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 22px;
+  gap: 14px;
 }
 
 .ios-hero-top-pills {
@@ -1078,123 +1100,106 @@ html[data-theme="dark"] .ios-lang-btn.is-active {
   font-size: clamp(15.5px, 1.8vw, 19px);
   color: #d6e2eb;
   max-width: 58ch;
-  line-height: 1.65;
+  line-height: 1.5;
 }
 
-/* Hero CTA hierarchy: one primary booking action, two compact contact actions, a subtle Instagram link. */
+/* Compact pill hero actions: short labels, helper copy underneath, inline icons. */
 .ios-hero-cta {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  width: 100%;
-  margin-top: 20px;
-}
-
-.ios-hero-primary {
-  width: 100%;
-  min-height: 84px;
-  padding: 18px 22px;
-  gap: 16px;
-  border-radius: 20px;
-}
-
-.ios-hero-primary .ios-btn-emoji {
-  width: 50px;
-  height: 50px;
-  border-radius: 14px;
-  font-size: 24px;
-}
-
-.ios-hero-primary .ios-btn-text strong {
-  font-size: 17px;
-}
-
-.ios-hero-primary .ios-btn-text small {
-  font-size: 12.5px;
-}
-
-.ios-hero-secondary {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.ios-contact-btn {
-  display: flex;
   align-items: center;
-  gap: 12px;
-  min-height: 68px;
-  padding: 12px 16px;
-  border-radius: 16px;
-  border: 1.5px solid transparent;
+  gap: 6px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.ios-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.ios-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 8px 22px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 14.5px;
+  font-weight: 800;
+  line-height: 1.1;
   text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
-  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.ios-pill-btn svg {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
 }
 
 @media (hover: hover) {
-  .ios-contact-btn:hover {
+  .ios-pill-btn:hover {
     transform: translateY(-2px);
   }
 }
 
-.ios-contact-btn:active {
-  transform: scale(0.975);
+.ios-pill-btn:active {
+  transform: scale(0.96);
 }
 
-.ios-contact-emoji {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  flex-shrink: 0;
-  border-radius: 12px;
-  font-size: 20px;
+.ios-pill-btn:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 3px;
 }
 
-.ios-contact-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  min-width: 0;
-}
-
-.ios-contact-copy strong {
-  font-size: 14.5px;
-  font-weight: 800;
-  line-height: 1.2;
-}
-
-.ios-contact-copy small {
-  font-size: 11.5px;
-  line-height: 1.25;
-  opacity: 0.82;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.ios-contact-btn.ios-btn-call {
-  background: #ffffff;
+.ios-pill-primary {
+  background: linear-gradient(180deg, #ffd568, #f4bd32);
   color: var(--navy);
-  border-color: var(--line-strong);
-  box-shadow: 0 1px 2px rgba(11, 28, 44, 0.05), 0 10px 22px -14px rgba(11, 28, 44, 0.4);
+  box-shadow: 0 1px 1px rgba(11, 28, 44, 0.08), 0 10px 22px -10px rgba(244, 189, 50, 0.75);
 }
 
-.ios-contact-btn.ios-btn-call .ios-contact-emoji {
-  background: var(--yellow-soft);
-}
-
-.ios-contact-btn.ios-btn-wa {
-  background-image: linear-gradient(180deg, #0f7f3f, #0a6a34);
+.ios-pill-call {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.45);
   color: #ffffff;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 10px 22px -14px rgba(15, 127, 63, 0.55);
+  backdrop-filter: blur(8px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
-.ios-contact-btn.ios-btn-wa .ios-contact-emoji {
-  background: rgba(255, 255, 255, 0.24);
+.ios-pill-wa {
+  background: #0f7f3f;
+  color: #ffffff;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08), 0 8px 18px -10px rgba(15, 127, 63, 0.7);
+}
+
+@media (hover: hover) {
+  .ios-pill-call:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.7);
+  }
+
+  .ios-pill-wa:hover {
+    background: #12914a;
+  }
+}
+
+.ios-hero-helper {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 12.5px;
+  line-height: 1.5;
+  text-align: center;
 }
 
 .ios-insta-link {
@@ -1202,10 +1207,9 @@ html[data-theme="dark"] .ios-lang-btn.is-active {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin-top: 2px;
-  padding: 6px 4px;
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 12.5px;
+  padding: 4px;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 12px;
   font-weight: 600;
   text-decoration: none;
   border-radius: 8px;
@@ -1219,16 +1223,6 @@ html[data-theme="dark"] .ios-lang-btn.is-active {
 .ios-insta-link:focus-visible {
   outline: 2px solid var(--yellow);
   outline-offset: 2px;
-}
-
-html[data-theme="dark"] .ios-contact-btn.ios-btn-call {
-  background-image: linear-gradient(180deg, #1c354d, #12263a);
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.14);
-}
-
-html[data-theme="dark"] .ios-contact-btn.ios-btn-call .ios-contact-emoji {
-  background: rgba(244, 189, 50, 0.16);
 }
 
 .ios-big-action-btn {
@@ -1566,7 +1560,7 @@ html[data-theme="dark"] .loading-fallback-bar{background:rgba(255,255,255,.16)}
 .faq-item[open] .faq-answer{animation:faqOpen .28s ease both}
 
 /* Apple-style buttons: large targets, soft depth, spring press */
-button,.btn,.ios-big-action-btn,.ios-contact-btn,.ios-chip,.ios-date-chip,.ios-lang-btn,.theme-toggle,.nav-toggle{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button,.btn,.ios-big-action-btn,.ios-pill-btn,.ios-chip,.ios-date-chip,.ios-lang-btn,.theme-toggle,.nav-toggle{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 
 .btn{min-height:48px;padding:0 20px;border-radius:14px;font-size:15px;font-weight:700;letter-spacing:-.01em;box-shadow:0 1px 2px rgba(11,28,44,.06);transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s cubic-bezier(.2,.8,.2,1),background-color .22s,border-color .22s,color .22s}
 .btn:hover{transform:translateY(-1px)}
@@ -1684,26 +1678,18 @@ html[data-theme="dark"] .mobile-nav-links a.is-active{background:rgba(244,189,50
 }
 
 @media(max-width:580px){
-  .ios-hero-compact{padding-block:34px 46px}
-  .ios-hero-box{gap:14px}
+  .ios-hero-compact{padding-block:26px 34px}
+  .ios-hero-box{gap:11px}
   .ios-hero-top-pills{gap:8px}
-  .ios-hero-cta{margin-top:14px;gap:10px}
-  .ios-hero-primary{min-height:70px;padding:14px 16px;gap:12px;border-radius:16px}
-  .ios-hero-primary .ios-btn-emoji{width:42px;height:42px;border-radius:12px;font-size:20px}
-  .ios-hero-primary .ios-btn-text strong{font-size:15.5px}
-  .ios-hero-primary .ios-btn-text small{font-size:11.5px}
-  .ios-contact-btn{min-height:62px;padding:10px 12px;gap:10px;border-radius:14px}
-  .ios-contact-btn .ios-contact-emoji{width:36px;height:36px;border-radius:10px;font-size:17px}
-  .ios-contact-copy strong{font-size:13.5px}
-  .ios-contact-copy small{font-size:11px}
+  .ios-hero-cta{margin-top:4px;gap:5px}
+  .ios-hero-actions{gap:8px}
+  .ios-pill-btn{min-height:44px;padding:8px 16px;font-size:13.5px}
+  .ios-pill-btn svg{width:16px;height:16px}
+  .ios-hero-helper{font-size:11.5px;line-height:1.45}
   .ios-big-action-btn{min-height:66px;padding:12px 14px;border-radius:16px}
   .ios-btn-emoji{width:38px;height:38px;border-radius:10px;font-size:19px}
   .ios-btn-text strong{font-size:14.5px}
   .ios-btn-text small{font-size:11.5px}
-}
-
-@media(max-width:360px){
-  .ios-hero-secondary{grid-template-columns:1fr}
 }
 
 .ios-banner-actions{display:flex;flex-wrap:wrap;gap:10px}

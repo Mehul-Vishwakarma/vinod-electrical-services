@@ -9,12 +9,13 @@ The site is a lead-generation tool: visitors can call, open WhatsApp, or fill a 
 ## Key features
 
 - **Owner-confirmed experience claim:** “16 Years of Experience” (no “+”).
-- **Bilingual UI:** English default, Hindi toggle, persisted in `localStorage` (`rkv-lang`); `?lang=hi` / `?lang=en` supported.
+- **Bilingual UI:** English default, Hindi toggle, persisted in `localStorage` (`rkv-lang`); `?lang=hi` / `?lang=en` supported. **First-visit modal auto-selects English after 3 seconds** if no choice is made (Escape/backdrop also defaults to English).
 - **Light / dark theme:** persisted in `localStorage` (`rkv-theme`), applied before paint by `public/theme-init.js`.
 - **WhatsApp enquiry form:** validates in the selected language, builds a structured message, opens WhatsApp, and shows a manual fallback link. The visitor must press **Send**.
 - **Direct contact actions:** Call, WhatsApp and Instagram links are rendered from central config; unconfigured channels stay hidden.
 - **Per-route SEO:** title, description, canonical, Open Graph, Twitter and robots are updated by `src/utils/usePageMeta.ts`.
 - **Device-local schedule book:** `/admin` is an optional localStorage tool for the owner. It is **not** a server dashboard and does not receive website enquiries.
+- **Compact hero CTA row:** Primary amber pill "Book Work Online", glass pill with phone number, subtle WhatsApp green pill, helper copy underneath; inline SVG icons, no heavy card blocks.
 
 ---
 

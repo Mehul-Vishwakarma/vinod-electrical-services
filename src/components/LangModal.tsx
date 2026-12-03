@@ -27,6 +27,11 @@ export const LangModal: React.FC = () => {
   useEffect(() => {
     if (isOpen) {
       enBtnRef.current?.focus();
+      // Auto-default to English after 3 seconds if no choice is made
+      const timer = setTimeout(() => {
+        handleChoose('en');
+      }, 3000);
+      return () => clearTimeout(timer);
     }
     return () => {
       document.body.classList.remove('modal-open');

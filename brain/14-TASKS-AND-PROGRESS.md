@@ -222,6 +222,16 @@ Evidence: `npm run lint` pass; `npm test` 90/90 pass; `npm run build` pass (CSS 
 
 Not verified: real-phone visual/WhatsApp pass remains `PENDING` for the owner.
 
+## 2026-12-03 - Hero rebuild & language auto-default
+
+- **Hero CTA rebuild** (`src/pages/HomePage.tsx`, `src/index.css`): replaced the three-card hero buttons with a compact inline pill row — primary amber "Book Work Online", glass pill with phone number, subtle WhatsApp green pill, helper copy underneath; inline SVG icons (`BoltIcon`, `PhoneIcon`, `ChatIcon`); soft amber/blue glow + 3.5% electrical grid on the hero background; tighter vertical rhythm so the services grid starts above the fold.
+- **Language modal 3-second auto-English** (`src/components/LangModal.tsx`): if the visitor makes no choice within 3 seconds, the modal closes and English is selected (Escape/backdrop click also default to English).
+- `README.md` updated with both changes.
+
+Evidence: `npm run lint` pass; `npm test` 90/90 pass; `npm run build` pass (CSS 64.97 KB / 12.59 KB gzip).
+
+Not verified: real-phone visual/WhatsApp pass remains `PENDING` for the owner.
+
 ## Next action
 
 **Exact next step:** owner review of the 2026-12-03 navigation/mobile/SEO pass. The local working tree already contained a large uncommitted Phase 2 change set before this pass; review both together before deciding what to commit. Do not push until the owner approves; a push to `main` auto-deploys. The real-phone pass (live URL, language toggle, every contact link, one complete WhatsApp enquiry) remains the launch gate and is still `PENDING`.

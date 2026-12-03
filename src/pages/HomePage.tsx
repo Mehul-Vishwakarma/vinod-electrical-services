@@ -4,6 +4,26 @@ import { useEnquiryModal } from '../context/EnquiryModalContext';
 import { config } from '../config';
 import { telHref, whatsappHref } from '../utils/phone';
 
+// Lightweight inline icons for the hero actions — no badge squares.
+const BoltIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M13.5 2 5 13h5.5L9.5 22 19 10.5h-5.5L13.5 2z" />
+  </svg>
+);
+
+const PhoneIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.5 11.5 0 0 0 3.6.58 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.2.2 2.4.6 3.5a1 1 0 0 1-.25 1z" />
+  </svg>
+);
+
+const ChatIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M20.5 11.5a8.5 8.5 0 0 1-12.3 7.6L3 20.5l1.4-5.2A8.5 8.5 0 1 1 20.5 11.5z" />
+    <path d="M8.5 11.5h7M8.5 8h4.5" />
+  </svg>
+);
+
 // Custom SVG icons for each service type - designed for clear visual understanding across all ages
 const HomeWiringIcon = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -185,46 +205,44 @@ export const HomePage: React.FC = () => {
               )}
             </p>
 
-            {/* Clear action hierarchy: primary booking, compact contact pair, subtle Instagram link */}
+            {/* Compact pill actions: short labels, supporting copy moved below the row */}
             <div className="ios-hero-cta">
-              <button
-                type="button"
-                className="ios-big-action-btn ios-btn-book ios-hero-primary"
-                onClick={() => openModal()}
-              >
-                <span className="ios-btn-emoji" aria-hidden="true">⚡</span>
-                <div className="ios-btn-text">
-                  <strong>{t('Book Work Online', 'काम बुक करें (आसान फॉर्म)')}</strong>
-                  <small>{t('Name, work & area — simple form', 'नाम, काम और इलाका — आसान फॉर्म')}</small>
-                </div>
-              </button>
+              <div className="ios-hero-actions">
+                <button
+                  type="button"
+                  className="ios-pill-btn ios-pill-primary"
+                  onClick={() => openModal()}
+                >
+                  <BoltIcon />
+                  <span>{t('Book Work Online', 'काम बुक करें')}</span>
+                </button>
 
-              <div className="ios-hero-secondary">
                 {heroCallHref && (
-                  <a className="ios-contact-btn ios-btn-call" href={heroCallHref}>
-                    <span className="ios-contact-emoji" aria-hidden="true">📞</span>
-                    <span className="ios-contact-copy">
-                      <strong>{t('Call Now', 'सीधे कॉल करें')}</strong>
-                      <small>{config.electricianPhone}</small>
-                    </span>
+                  <a className="ios-pill-btn ios-pill-call" href={heroCallHref}>
+                    <PhoneIcon />
+                    <span>{config.electricianPhone}</span>
                   </a>
                 )}
 
                 {heroWaHref && (
                   <a
-                    className="ios-contact-btn ios-btn-wa"
+                    className="ios-pill-btn ios-pill-wa"
                     href={heroWaHref}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <span className="ios-contact-emoji" aria-hidden="true">💬</span>
-                    <span className="ios-contact-copy">
-                      <strong>WhatsApp</strong>
-                      <small>{t('Send photo or message', 'फोटो या मैसेज भेजें')}</small>
-                    </span>
+                    <ChatIcon />
+                    <span>WhatsApp</span>
                   </a>
                 )}
               </div>
+
+              <p className="ios-hero-helper">
+                {t(
+                  'Form: name, work & area · WhatsApp: send a photo or message',
+                  'फॉर्म: नाम, काम और इलाका · WhatsApp: फोटो या मैसेज भेजें'
+                )}
+              </p>
 
               {config.instagramUrl && (
                 <a
@@ -234,7 +252,7 @@ export const HomePage: React.FC = () => {
                   rel="noopener noreferrer"
                   aria-label="Instagram @vinod_kumar_vishwakarma_sdl"
                 >
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
                     <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
                     <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
