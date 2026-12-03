@@ -16,8 +16,8 @@ export const AboutPage: React.FC = () => {
       badgeHi: '16 वर्ष',
       titleEn: '16 Years of Experience in Shahdol',
       titleHi: 'शाहडोल में 16 वर्षों का लगातार अनुभव',
-      descEn: 'Direct electrical services by Ravi Kumar Vishwakarma across Shahdol, MP and nearby localities.',
-      descHi: 'रवि कुमार विश्वकर्मा जी द्वारा शाहडोल और आसपास के क्षेत्रों में 16 वर्षों से सीधा और भरोसेमंद काम।'
+      descEn: 'Direct electrical services by Vinod Kumar Vishwakarma across Shahdol, MP and nearby localities.',
+      descHi: 'विनोद कुमार विश्वकर्मा जी द्वारा शाहडोल और आसपास के क्षेत्रों में 16 वर्षों से सीधा और भरोसेमंद काम।'
     },
     {
       badge: 'Homes & Buildings',
@@ -50,7 +50,7 @@ export const AboutPage: React.FC = () => {
       <section className="section section--white ios-section-compact">
         <div className="container">
           <div className="ios-section-header">
-            <h1>{t('Ravi Kumar Vishwakarma', 'रवि कुमार विश्वकर्मा')}</h1>
+            <h1>{t('Vinod Kumar Vishwakarma', 'विनोद कुमार विश्वकर्मा')}</h1>
             <p>
               {t(
                 '16 Years of Electrical Work in Shahdol, Madhya Pradesh — What we have done:',
@@ -71,7 +71,7 @@ export const AboutPage: React.FC = () => {
 
           <div className="ios-bottom-banner" style={{ marginTop: '28px' }}>
             <div>
-              <h3>{t('Speak Directly with Ravi Ji', 'सीधे रवि जी से बात करें')}</h3>
+              <h3>{t('Speak Directly with Vinod Ji', 'सीधे विनोद जी से बात करें')}</h3>
               <p>{t('No middleman or call center. Book online or call directly.', 'कोई बिचौलिया नहीं — सीधे कॉल करें या ऑनलाइन बुकिंग भेजें।')}</p>
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
