@@ -1,5 +1,5 @@
 /*
-  Ravi Electrical Services — Local Schedule Storage Management Utility
+  Vinod Electrical Services — Local Schedule Storage Management Utility
   Device-local schedule book. Data stays in this browser's localStorage and is
   never sent to a server. Do not seed it with sample customers or fake jobs.
 */

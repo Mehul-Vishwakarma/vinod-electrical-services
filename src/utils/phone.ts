@@ -82,7 +82,7 @@ export function buildWhatsAppMessage(v: EnquiryFormValues, language: 'en' | 'hi'
 
   const labels = hi
     ? {
-        header: 'नई enquiry — Ravi Electrical Services',
+        header: 'नई enquiry — Vinod Electrical Services',
         name: 'नाम',
         phone: 'मोबाइल नंबर',
         locality: 'इलाका / लोकेशन',
@@ -95,7 +95,7 @@ export function buildWhatsAppMessage(v: EnquiryFormValues, language: 'en' | 'hi'
         contactCall: 'कॉल'
       }
     : {
-        header: 'New enquiry — Ravi Electrical Services',
+        header: 'New enquiry — Vinod Electrical Services',
         name: 'Name',
         phone: 'Phone number',
         locality: 'Area / locality',

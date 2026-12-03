@@ -6,7 +6,7 @@ Before any significant coding, content, SEO or deployment work, read [`brain/00-
 
 ## Project invariants
 
-- Public brand: **Ravi Electrical Services**; owner: **Ravi Kumar Vishwakarma**; location: **Shahdol, Madhya Pradesh**.
+- Public brand: **Vinod Electrical Services**; owner: **Vinod Kumar Vishwakarma**; location: **Shahdol, Madhya Pradesh**.
 - Stack: **React 18 + TypeScript + Vite + React Router v6**, deployed on Vercel. There is a build step (`npm run build`). Routes are `/`, `/services`, `/about`, `/area`, `/faq`, `/contact`; the old `*.html` URLs are kept as aliases in `src/App.tsx`.
 - `src/config.ts` holds typed defaults; `public/config.js` sets `window.RKV_CONFIG` at runtime and is loaded from `index.html`. Contact values live **only** in those two files (keep them in sync). Never add secrets, tokens, passwords or private customer data.
 - English is the default language. Hindi is toggled in the UI; the choice is persisted in `localStorage` under `rkv-lang` and can be set with `?lang=hi` / `?lang=en`. Every new visible string needs both an English and a Hindi version unless it is a proper noun.

@@ -19,7 +19,7 @@ const AboutPage = lazy(() => import('./pages/AboutPage').then(m => ({ default: m
 const AreaPage = lazy(() => import('./pages/AreaPage').then(m => ({ default: m.AreaPage })));
 const FAQPage = lazy(() => import('./pages/FAQPage').then(m => ({ default: m.FAQPage })));
 const ContactPage = lazy(() => import('./pages/ContactPage').then(m => ({ default: m.ContactPage })));
-const RaviSchedulesPage = lazy(() => import('./pages/RaviSchedulesPage'));
+const SchedulesPage = lazy(() => import('./pages/SchedulesPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
 const AppEffects: React.FC = () => {
@@ -60,11 +60,11 @@ const AnimatedRoutes: React.FC = () => {
           <Route path="/faq.html" element={<FAQPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/contact.html" element={<ContactPage />} />
-          <Route path="/admin" element={<RaviSchedulesPage />} />
-          <Route path="/admin.html" element={<RaviSchedulesPage />} />
-          <Route path="/schedules" element={<RaviSchedulesPage />} />
-          <Route path="/schedules.html" element={<RaviSchedulesPage />} />
-          <Route path="/ravi-schedules" element={<RaviSchedulesPage />} />
+          <Route path="/admin" element={<SchedulesPage />} />
+          <Route path="/admin.html" element={<SchedulesPage />} />
+          <Route path="/schedules" element={<SchedulesPage />} />
+          <Route path="/schedules.html" element={<SchedulesPage />} />
+          <Route path="/ravi-schedules" element={<SchedulesPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>

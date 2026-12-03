@@ -1,8 +1,8 @@
 ﻿# Findings & Decisions
 
 ## Requirements
-- Improve the existing Ravi Electrical Services site in four approved areas: design/mobile look, speed, SEO and enquiries/leads.
-- Preserve confirmed business facts: Ravi Kumar Vishwakarma, Shahdol (MP), 16 Years of Experience, WhatsApp-first enquiries.
+- Improve the existing Vinod Electrical Services site in four approved areas: design/mobile look, speed, SEO and enquiries/leads.
+- Preserve confirmed business facts: Vinod Kumar Vishwakarma, Shahdol (MP), 16 Years of Experience, WhatsApp-first enquiries.
 - Do not invent reviews, prices, hours, certifications, completed-job counts or testimonials.
 - Update Git locally; ask before pushing.
 

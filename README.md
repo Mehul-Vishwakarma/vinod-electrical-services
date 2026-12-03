@@ -1,6 +1,6 @@
-# ⚡ Ravi Electrical Services (रवि इलेक्ट्रिकल सर्विसेज) — Shahdol, MP
+# ⚡ Vinod Electrical Services (विनोद इलेक्ट्रिकल सर्विसेज) — Shahdol, MP
 
-A mobile-first **React 18 + TypeScript + Vite** website for **Ravi Electrical Services**, run by **Ravi Kumar Vishwakarma** in **Shahdol, Madhya Pradesh, India**.
+A mobile-first **React 18 + TypeScript + Vite** website for **Vinod Electrical Services**, run by **Vinod Kumar Vishwakarma** in **Shahdol, Madhya Pradesh, India**.
 
 The site is a lead-generation tool: visitors can call, open WhatsApp, or fill a short form that prepares a WhatsApp message. There is no backend, database, login or online payment.
 
@@ -70,11 +70,11 @@ Edit **`public/config.js`** (runtime, no rebuild needed for a deploy) and keep t
 
 ```javascript
 window.RKV_CONFIG = {
-  electricianDisplayName: "Ravi Kumar Vishwakarma",
+  electricianDisplayName: "Vinod Kumar Vishwakarma",
   electricianPhone: "9752399005",
   electricianWhatsApp: "9752399005",
 
-  coordinatorDisplayName: "Ravi Kumar Vishwakarma",
+  coordinatorDisplayName: "Vinod Kumar Vishwakarma",
   coordinatorPhone: "9752399005",
   coordinatorWhatsApp: "9752399005",
 
@@ -131,4 +131,4 @@ Requires Node.js 18+ and npm 9+.
 
 ---
 
-**© Ravi Electrical Services — Shahdol, Madhya Pradesh.**
+**© Vinod Electrical Services — Shahdol, Madhya Pradesh.**

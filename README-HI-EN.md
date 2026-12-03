@@ -1,12 +1,12 @@
-# Ravi Electrical Services (रवि इलेक्ट्रिकल सर्विसेज) — Shahdol, Madhya Pradesh
+# Vinod Electrical Services (विनोद इलेक्ट्रिकल सर्विसेज) — Shahdol, Madhya Pradesh
 
-रवि कुमार विश्वकर्मा (**16 वर्षों का अनुभव**) की इलेक्ट्रिकल सेवाओं के लिए एक आधुनिक, तेज़ और मोबाइल-फ्रेंडली वेब एप्लीकेशन।
+रवि कुमार विश्वकर्मा (**16 वर्षों का अनुभव**) की विनोद इलेक्ट्रिकल सर्विसेज के लिए एक आधुनिक, तेज़ और मोबाइल-फ्रेंडली वेब एप्लीकेशन।
 
 ---
 
 ## 📌 मुख्य विशेषताएं (Key Features)
 
-- **16 वर्षों का अनुभव:** रवि जी के अनुभव और भरोसेमंद सेवा का स्पष्ट उल्लेख।
+- **16 वर्षों का अनुभव:** Vinod Ji के अनुभव और भरोसेमंद सेवा का स्पष्ट उल्लेख।
 - **द्विभाषी (English & Hindi):** पहली बार आने वाले ग्राहकों के लिए भाषा चयन पॉपअप और तुरंत स्विच करने की सुविधा। `localStorage` में चुनाव सुरक्षित रहता है।
 - **लाइट / डार्क मोड (Light & Dark Theme):** दिन और रात में बेहतर अनुभव के लिए थीम टॉगल।
 - **व्हाट्सएप पूछताछ (WhatsApp Enquiry Generator):** फॉर्म भरते ही व्हाट्सएप संदेश तैयार हो जाता है; ग्राहक WhatsApp में **Send** दबाकर सीधे रवि जी को भेजता है। वेबसाइट संदेश को स्वयं नहीं भेजती और न ही सेव करती है।
@@ -21,10 +21,10 @@
 
 ```javascript
 window.RKV_CONFIG = {
-  electricianDisplayName: "Ravi Kumar Vishwakarma",
+  electricianDisplayName: "Vinod Kumar Vishwakarma",
   electricianPhone: "9752399005",
   electricianWhatsApp: "9752399005",
-  coordinatorDisplayName: "Ravi Kumar Vishwakarma",
+  coordinatorDisplayName: "Vinod Kumar Vishwakarma",
   coordinatorPhone: "9752399005",
   coordinatorWhatsApp: "9752399005",
   businessEmail: "",
@@ -62,4 +62,4 @@ window.RKV_CONFIG = {
 
 ---
 
-**© Ravi Electrical Services — शहडोल, मध्य प्रदेश**
+**© Vinod Electrical Services — शहडोल, मध्य प्रदेश**
