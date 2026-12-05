@@ -5,4 +5,4 @@ Disallow: /brain/
 Disallow: /AGENTS.md
 Disallow: /README.md
 
-Sitemap: https://ravi-electrical-services.vercel.app/sitemap.xml
+Sitemap: https://vinod-electrical-services.vercel.app/sitemap.xml
