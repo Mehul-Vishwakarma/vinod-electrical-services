@@ -4,6 +4,12 @@ A mobile-first **React 18 + TypeScript + Vite** website for **Vinod Electrical S
 
 The site is a lead-generation tool: visitors can call, open WhatsApp, or fill a short form that prepares a WhatsApp message. There is no backend, database, login or online payment.
 
+## About the Business
+
+**Vinod Electrical Services** is a Shahdol, Madhya Pradesh-based electrical installation, repair, and maintenance business run by **Vinod Kumar Vishwakarma** with **16 years of experience**. We serve residential and commercial customers across Shahdol and nearby areas, offering switchboard fitting, fan and geyser repair, LED and sensor lighting, inverter and battery work, MCB and distribution board services, water pump and motor electrical work, new wiring, and complete house/building electrical work.
+
+Our website is a mobile-first lead-generation tool that lets customers call, WhatsApp, or send an enquiry directly to the owner — no backend, no database, no online payments. Every enquiry reaches Vinod Kumar Vishwakarma personally via WhatsApp.
+
 ---
 
 ## Key features
