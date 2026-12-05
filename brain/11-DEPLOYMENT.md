@@ -4,7 +4,7 @@
 
 **The current six-page release is LIVE** (owner-approved and deployed 2026-10-23):
 
-- **URL:** `https://ravi-electrical-services.vercel.app/` (Vercel free subdomain).
+- **URL:** `https://vinod-electrical-services.vercel.app/` (Vercel free subdomain).
 - **Deployed release:** `edeb34e` — six pages, "16 Years of Experience" highlight, first-visit language popup, owner-supplied contact number in `config.js`, pricing line on the contact page, `assets/logo.png`, six-URL sitemap.
 - **Live checks `VERIFIED` 2026-10-23:** all six pages return HTTP `200` with their own titles/H1s; `config.js` serves the owner number (`9752399005`); `assets/logo.png` and `assets/og-image.png` return `200`; `sitemap.xml` lists all six URLs; `robots.txt` present. Security headers confirmed live: HSTS `max-age=63072000; includeSubDomains; preload` and CSP active.
 - The real-phone pass (contact links, popup, one complete WhatsApp enquiry) is still `PENDING` — do not claim end-to-end launch readiness.
@@ -25,7 +25,7 @@ Git state (`VERIFIED` 2026-10-23):
 
 ## GitHub repository — `DONE`
 
-The repository already exists at `https://github.com/Mehul-Vishwakarma/ravi-electrical-services.git`, branch `main`, with `origin` configured. Future release sequence (only with owner approval):
+The repository already exists at `https://github.com/Mehul-Vishwakarma/vinod-electrical-services.git`, branch `main`, with `origin` configured. Future release sequence (only with owner approval):
 
 ```powershell
 git status
