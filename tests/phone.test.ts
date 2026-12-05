@@ -144,7 +144,7 @@ describe('buildWhatsAppMessage', () => {
   it('serialises every field of a complete English enquiry in order', () => {
     const lines = buildWhatsAppMessage(baseValues, 'en').split('\n');
     expect(lines).toEqual([
-      'New enquiry \u2014 Ravi Electrical Services',
+      'New enquiry \u2014 Vinod Electrical Services',
       'Name: Ravi Kumar',
       'Phone number: 919752399005',
       'Area / locality: Kotma Road, Gandhi Chowk',
@@ -224,7 +224,7 @@ describe('buildWhatsAppMessage', () => {
 
     const hindi = buildWhatsAppMessage({ ...baseValues, contact: 'Call' }, 'hi');
     expect(hindi).not.toContain('New enquiry');
-    expect(hindi).toContain('Ravi Electrical Services');
+    expect(hindi).toContain('Vinod Electrical Services');
     expect(hindi).toContain('919752399005');
   });
 });

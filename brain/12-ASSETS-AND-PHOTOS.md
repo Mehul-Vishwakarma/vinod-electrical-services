@@ -2,25 +2,25 @@
 
 ## Current inventory
 
-`VERIFIED` on 2026-10-23:
+`VERIFIED` on 2026-12-05:
 
 | Asset | Expected path | Status |
 |---|---|---|
-| Logo | `assets/logo.png` | **Present** — owner-supplied circular logo, 320×320 PNG, ~129 KB, added 2026-10-23 |
-| Favicon | Inline SVG data URI in every page's `<head>` | Present as a temporary navy/yellow bolt |
+| Logo | `public/assets/logo.png` | **Present** — owner-supplied circular logo, 128×128 PNG, ~25 KB (resized from 320×320 on 2026-11-15) |
+| Favicon | `<link rel="icon" href="/assets/logo.png">` in `index.html` | Present — same logo file |
 | Hero visual | CSS/SVG electrical graphic (home page) | Present; no photo slot |
 | Project photos | — | **REMOVED.** The projects/gallery section was deleted; no photo slots exist. Re-adding one requires an explicit owner decision |
 | Asset instructions | `assets/projects/README.txt` | Present (legacy folder, unreferenced by the site) |
-| Social share image | `assets/og-image.png` via `og:image` on every page | **Implemented** — 1200×630, served live |
+| Social share image | `public/assets/og-image.png` via `og:image` on every page | **Implemented** — 1200×630, served live |
 
 There are no real photographs in the repository. Never describe a placeholder or stock image as completed work.
 
 ## Logo
 
-- The real circular logo is in place at `assets/logo.png` (owner-supplied file `Ravi-Electrical-Services-logo.png`, 1254×1254 original kept outside the repo; web copy resized to 320×320 PNG, ~129 KB, added 2026-10-23).
-- `script.js` probes that path on load. When it loads, it replaces the `V ⚡ K` badge in the header/footer and sets the favicon to the same file.
+- The real circular logo is in place at `public/assets/logo.png` (owner-supplied original `Ravi-Electrical-Services-logo.png`, 1254×1254, kept outside the repo and gitignored; web copy resized to 320×320 on 2026-10-23, then to 128×128 / ~25 KB on 2026-11-15).
+- `src/components/Header.tsx` and `src/components/Footer.tsx` render it directly; `index.html` uses it as the favicon and apple-touch-icon. The inline `V ⚡ K` monogram is the fallback when the image is absent.
 - CSS renders the badge as a circle and crops the image with `object-fit: cover`.
-- To swap it later, replace `assets/logo.png` (square PNG, circular-safe composition, optimised well under ~150 KB). Do not rename the path unless you also update `script.js`.
+- To swap it later, replace `public/assets/logo.png` (square PNG, circular-safe composition, optimised well under ~50 KB). The path is referenced in both components and `index.html`; update all three if it changes.
 - If a true multi-size favicon is needed later, add the files and explicit `<link>` tags; the current loader only swaps to `logo.png`.
 
 ## Photo slots (removed)
@@ -37,7 +37,7 @@ The hero uses a deliberate navy/yellow graphic (grid, overlay, bolt SVG) rather 
 
 ## Required qualities
 
-- **Genuine work only.** Photos of real jobs by Ravi Electrical Services, taken or used with permission.
+- **Genuine work only.** Photos of real jobs by Vinod Electrical Services, taken or used with permission.
 - **No identifiable customer details** without consent: house numbers, nameplates, faces, documents, or personal belongings.
 - **Strip EXIF/GPS metadata** before publishing (especially from phone photos).
 - **Compress** to a sensible size; aim for well under ~300 KB per card image and under ~500 KB for the hero.

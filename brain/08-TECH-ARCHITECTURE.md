@@ -8,14 +8,14 @@ All static-era statements below were checked against the repository on 2026-10-2
 
 - **Plain static HTML, CSS, and vanilla JavaScript.** No framework, no bundler, no build step, no package manager, no `package.json`.
 - **No backend, database, API, authentication, or server-side code.**
-- **No automated tests.** Verification is manual ([10-TESTING-CHECKLIST.md](./10-TESTING-CHECKLIST.md)).
+- **Automated tests exist:** `npm test` (Vitest + Testing Library, `tests/`). See [10-TESTING-CHECKLIST.md](./10-TESTING-CHECKLIST.md).
 - External services at runtime: Google Fonts, WhatsApp (`wa.me`), optional FormSubmit endpoint, optional Instagram link.
 - Live host: Vercel; the configuration is static and portable to any host ([11-DEPLOYMENT.md](./11-DEPLOYMENT.md)).
 
 ## Directory layout
 
 ```text
-ravi-electrical services/
+vinod-electrical services/
 ├── index.html              # Home page
 ├── services.html           # Services listing page
 ├── about.html              # Process ("how it works") page
@@ -56,7 +56,7 @@ The six pages share the same header, contact bar, footer, and script tags, **dup
 
 ```js
 window.RKV_CONFIG = {
-  electricianDisplayName: "Ravi Kumar Vishwakarma",
+  electricianDisplayName: "Vinod Kumar Vishwakarma",
   electricianPhone: "",
   electricianWhatsApp: "",
   coordinatorDisplayName: "",

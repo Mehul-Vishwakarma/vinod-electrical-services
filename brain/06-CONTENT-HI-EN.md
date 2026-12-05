@@ -192,11 +192,11 @@ When editing, keep both languages in sync and keep the "you must press Send" mea
 
 ## Brand and footer
 
-- Brand: Ravi Electrical Services
+- Brand: Vinod Electrical Services
 - Sub-line: SHAHDOL · MADHYA PRADESH
 - Footer nav: Services, About, Service Area, FAQ, Contact, Back to top
 - Footer category: Residential · Commercial · Electrical Projects
-- Copyright: © {current year} Ravi Electrical Services
+- Copyright: © {current year} Vinod Electrical Services
 
 ## Terminology
 

@@ -1,6 +1,6 @@
 # 05 — Contact and leads
 
-Implementation: `config.js` (values) and `script.js` (behaviour). Do not hard-code contact details anywhere else.
+Implementation: `public/config.js` (runtime values), `src/config.ts` (typed defaults) and `src/utils/phone.ts` (link/message helpers). Do not hard-code contact details anywhere else.
 
 ## Current configuration status
 
@@ -8,14 +8,14 @@ Implementation: `config.js` (values) and `script.js` (behaviour). Do not hard-co
 
 | Key | Purpose | Current value |
 |---|---|---|
-| `electricianDisplayName` | Name shown on the electrician card | `"Ravi Kumar Vishwakarma"` (`CONFIRMED`) |
+| `electricianDisplayName` | Name shown on the electrician card | `"Vinod Kumar Vishwakarma"` (`CONFIRMED`) |
 | `electricianPhone` | Electrician "Call" button | Owner-supplied mobile, 10-digit form (`CONFIRMED` 2026-10-23) |
 | `electricianWhatsApp` | Electrician WhatsApp button | Same number (`CONFIRMED` 2026-10-23) |
-| `coordinatorDisplayName` | Name shown on the coordinator card | `"Ravi Kumar Vishwakarma"` — no separate coordinator; enquiries go to the owner |
+| `coordinatorDisplayName` | Name shown on the coordinator card | `"Vinod Kumar Vishwakarma"` — no separate coordinator; enquiries go to the owner |
 | `coordinatorPhone` | Coordinator "Call" button | Same owner-supplied number |
 | `coordinatorWhatsApp` | **Target of the enquiry form** | Same owner-supplied number |
 | `businessEmail` | Optional mailto link | `""` — `PENDING` |
-| `instagramUrl` | Optional Instagram link | `""` — `PENDING` |
+| `instagramUrl` | Optional Instagram link | `https://www.instagram.com/vinod_kumar_vishwakarma_sdl/` — configured (`VERIFIED` 2026-12-05) |
 | `serviceArea` | Overrides the default area text | `""` — default copy used |
 | `emailFormEndpoint` | Optional FormSubmit email path | `""` — email button hidden |
 

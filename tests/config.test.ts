@@ -17,7 +17,7 @@ describe('runtime config merge', () => {
   it('uses the typed defaults when public/config.js has not been loaded', async () => {
     delete windowWithConfig.RKV_CONFIG;
     const config = await loadConfig();
-    expect(config.electricianDisplayName).toBe('Ravi Kumar Vishwakarma');
+    expect(config.electricianDisplayName).toBe('Vinod Kumar Vishwakarma');
     expect(config.electricianPhone).toBe('9752399005');
     expect(config.electricianWhatsApp).toBe('9752399005');
     expect(config.serviceArea).toBe('Shahdol, Madhya Pradesh and nearby areas');

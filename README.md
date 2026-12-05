@@ -42,7 +42,7 @@ No icon library is bundled; icons are inline SVG.
 ## Project architecture
 
 ```text
-ravi-electrical-services/
+vinod-electrical-services/
 ├── public/
 │   ├── assets/logo.png        # Brand logo + favicon
 │   ├── assets/og-image.png    # 1200×630 social image
@@ -55,7 +55,7 @@ ravi-electrical-services/
 │   │                          # EnquiryModal, LangModal, CTASection, ErrorBoundary
 │   ├── context/               # Language, Theme, EnquiryModal providers
 │   ├── pages/                 # Home, Services, About, Area, FAQ, Contact,
-│   │                          # RaviSchedules (admin), NotFound
+│   │                          # Schedules (admin), NotFound
 │   ├── utils/                 # phone/message helpers, page meta, reveals, storage
 │   ├── config.ts              # Typed config defaults (+ RKV_CONFIG override)
 │   ├── index.css              # Design system and responsive styles

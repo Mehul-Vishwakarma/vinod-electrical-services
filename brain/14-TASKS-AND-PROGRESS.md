@@ -1,6 +1,18 @@
 # 14 — Tasks and progress
 
-Status as of **2026-10-26**. Update at meaningful milestones, not every edit.
+Status as of **2026-12-05**. Update at meaningful milestones, not every edit.
+
+## 2026-12-05 repo audit + P0 remediation
+
+| Item | Evidence | Status |
+|---|---|---|
+| Served sitemap points at the live host | `public/sitemap.xml` rewritten from `ravi-…` to `vinod-…`; rebuilt `dist/sitemap.xml` checked | `VERIFIED` 2026-12-05 |
+| Test suite green on `main` | `npm test` — 13 files, 90/90 pass | `VERIFIED` 2026-12-05 |
+| Typecheck + production build | `npm run lint`, `npm run build` | `VERIFIED` 2026-12-05 |
+| Brain brand/host sync | `brain/` 00/01/02/05/06/07/08/11/12/13/14 updated; C-010 logged | `VERIFIED` 2026-12-05 |
+| Inaccurate "final status" reports removed | `FINAL-REBRAND-STATUS.md`, `REBRAND-SUMMARY.md`, `FINAL-STATUS.txt` deleted; status now lives here | `VERIFIED` 2026-12-05 |
+| Legacy static layer still tracked | `styles.css`, root `robots.txt`/`sitemap.xml`, root `assets/`, `_headers`, `metadata.json`, agent scratch files | `PENDING` — P1 cleanup |
+| Real-phone call / WhatsApp send / visual QA | — | `PENDING` (owner) |
 
 ## 2026-10-26 audit milestone
 
@@ -19,7 +31,7 @@ Status as of **2026-10-26**. Update at meaningful milestones, not every edit.
 
 **Current stack:** React 18 + TypeScript + Vite + React Router v6, deployed on Vercel. Routes are `/`, `/services`, `/about`, `/area`, `/faq`, `/contact`, `/admin`; old `*.html` URLs remain aliases. The public enquiry flow is an iPhone-style quick form plus `EnquiryModal` (Name, service, phone, area, date, notes) that opens a prefilled WhatsApp message.
 
-**Admin:** `/admin` (`RaviSchedulesPage`) is a **device-local** schedule book stored in `localStorage`. It does not receive website enquiries and is not a server dashboard.
+**Admin:** `/admin` (`SchedulesPage`, still exported as `RaviSchedulesPage`) is a **device-local** schedule book stored in `localStorage`. It does not receive website enquiries and is not a server dashboard.
 
 **Launch readiness (2026-10-26):** `npm run lint` and `npm run build` pass. `vite preview` returned HTTP 200 for `/`, `/services`, `/about`, `/admin`, `/config.js`, `/theme-init.js`, `/sitemap.xml` and `/robots.txt`. Real-phone call/WhatsApp send, visual QA and production deploy remain `PENDING`. This audit is **not committed or pushed**.
 
@@ -55,7 +67,7 @@ Do not mark a task complete because code was written. "Complete" requires the ve
 | `FAQPage` JSON-LD — 6 visible Hindi Q&As, answers byte-identical to `data-hi` copy | `faq.html` schema + automated comparison (6/6 MATCH, single-page era) | `VERIFIED` 2026-10-23 |
 | `sitemap.xml` with six URLs for the Vercel URL + `robots.txt` | repo root files; live single-URL version | `VERIFIED` in repo (lastmod 2026-10-23) |
 | Security headers and CSP | `vercel.json`, `_headers`; live header check | `VERIFIED` 2026-10-23 |
-| Live deployment exists and serves the page | `https://ravi-electrical-services.vercel.app/` — HTTP 200 | `VERIFIED` 2026-10-23 (live build is the old single page) |
+| Live deployment exists and serves the page | `https://vinod-electrical-services.vercel.app/` — HTTP 200 | `VERIFIED` 2026-12-03 (rebranded React build live) |
 | Live `config.js` presence | served HTTP 200 with the owner-supplied electrician/coordinator number; contact actions visible live | `VERIFIED` 2026-10-23 |
 | Phase 0 blockers + Phase 1 design-system pass | `script.js`, all six pages, `styles.css`, `.vercelignore`; headless harnesses; see "Phase 0/1 milestone" below | `VERIFIED` at code/headless level 2026-10-23; real-device pass `PENDING` |
 | Phase 2 home-page pass | `index.html` hero label; `styles.css` mobile hero/trust/CTA/service-card rules; see "Phase 2 milestone" below | `IMPLEMENTED` 2026-10-23; owner visual review `PENDING` |

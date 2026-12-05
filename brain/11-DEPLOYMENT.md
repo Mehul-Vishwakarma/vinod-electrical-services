@@ -5,14 +5,14 @@
 **The current six-page release is LIVE** (owner-approved and deployed 2026-10-23):
 
 - **URL:** `https://vinod-electrical-services.vercel.app/` (Vercel free subdomain).
-- **Deployed release:** `edeb34e` — six pages, "16 Years of Experience" highlight, first-visit language popup, owner-supplied contact number in `config.js`, pricing line on the contact page, `assets/logo.png`, six-URL sitemap.
-- **Live checks `VERIFIED` 2026-10-23:** all six pages return HTTP `200` with their own titles/H1s; `config.js` serves the owner number (`9752399005`); `assets/logo.png` and `assets/og-image.png` return `200`; `sitemap.xml` lists all six URLs; `robots.txt` present. Security headers confirmed live: HSTS `max-age=63072000; includeSubDomains; preload` and CSP active.
+- **Deployed release:** the React 18 + TypeScript + Vite build from `main`; the `vinod` host serves the rebranded build (see C-009).
+- **Live checks:** six public routes return HTTP `200` with route-specific titles/H1s; `/config.js` serves the owner number (`9752399005`); `/assets/logo.png` and `/assets/og-image.png` return `200`; `robots.txt` and `sitemap.xml` are present. Security headers confirmed live: HSTS `max-age=63072000; includeSubDomains; preload` and CSP active. Verified on the vinod host 2026-12-03; served sitemap host corrected 2026-12-05.
 - The real-phone pass (contact links, popup, one complete WhatsApp enquiry) is still `PENDING` — do not claim end-to-end launch readiness.
 
-Git state (`VERIFIED` 2026-10-23):
+Git state (`VERIFIED` 2026-12-05):
 
-- Local branch: `main`; remote `origin` = `https://github.com/Mehul-Vishwakarma/ravi-electrical-services.git`.
-- Commits `1395045`…`edeb34e` pushed; pushes auto-deploy to Vercel (`c811bd9..edeb34e` deploy confirmed by the live checks above — Git-integration trigger now `CONFIRMED` in practice).
+- Local branch: `main`; remote `origin` = `https://github.com/Mehul-Vishwakarma/vinod-electrical-services.git`.
+- `main` is clean and in sync with `origin/main`; latest commit `36a820d` (2026-12-05). Pushes auto-deploy to Vercel.
 
 `HOLD` lifted: the owner approved the deploy on 2026-10-23 ("kro"). Future pushes to `main` will deploy again — still confirm before pushing anything new.
 
@@ -30,7 +30,7 @@ The repository already exists at `https://github.com/Mehul-Vishwakarma/vinod-ele
 ```powershell
 git status
 git diff
-git add index.html services.html about.html area.html faq.html contact.html styles.css script.js config.js sitemap.xml
+git add -A
 git commit -m "Describe the change"
 git push origin main
 ```
@@ -61,8 +61,8 @@ If the dashboard requires a different output setting for a root-level static sit
 
 `CONFIRMED` for first release:
 
-- The canonical URL is `https://ravi-electrical-services.vercel.app/` (owner-confirmed 2026-10-23). Canonical, `og:url`, `og:image`, Twitter image, `robots.txt`, and `sitemap.xml` all point there ([07](./07-SEO-AND-LOCAL.md)).
-- The site is live and serves the old release with empty config, so live contact actions stay hidden. The committed config has the owner-supplied number; release it only after the real-phone tests in [10](./10-TESTING-CHECKLIST.md).
+- The canonical URL is `https://vinod-electrical-services.vercel.app/` (owner-confirmed 2026-12-03). Canonical, `og:url`, `og:image`, Twitter image, `robots.txt`, and `sitemap.xml` all point there ([07](./07-SEO-AND-LOCAL.md)).
+- The owner number is committed in `public/config.js`, so call/WhatsApp actions are live. The real-phone pass in [10](./10-TESTING-CHECKLIST.md) is still `PENDING`.
 - A custom domain is optional and `PENDING`; if added, update all URL references together and keep exactly one canonical host.
 
 ## Updates

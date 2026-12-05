@@ -5,7 +5,7 @@ Deployment URL (owner-confirmed, 2026-12-03): **https://vinod-electrical-service
 | Item | Value / status |
 |---|---|
 | `<html lang>` | `en` by default; changes to `hi` via the toggle or stored choice |
-| Page titles | Per page: home `Electrician in Shahdol | 16 Years Experience | Ravi Electrical Services`; `services.html`, `about.html`, `area.html`, `faq.html`, `contact.html` carry their own titles |
+| Page titles | Per page: home `Electrician in Shahdol | 16 Years | Vinod Electrical Services`; each route has its own title from `src/utils/usePageMeta.ts` |
 | Meta descriptions | Per page, English, each naming Shahdol/MP; OG/Twitter use the same page description |
 | Viewport | Present, responsive |
 | Theme colour | `#0b1c2c` on every page |
@@ -21,7 +21,7 @@ Deployment URL (owner-confirmed, 2026-12-03): **https://vinod-electrical-service
 | Favicon | Inline SVG data URI; replaced by `assets/logo.png` if present |
 | Analytics | None |
 
-`LocalBusiness` / `Electrician` JSON-LD is deliberately **not** added yet: `config.js` has no phone numbers (owner declined today), so verified NAP does not exist.
+`Electrician` JSON-LD is present in `index.html` with `name`, `url`, `image`, `description`, `telephone`, locality-level `PostalAddress`, `areaServed` and `sameAs` (Instagram). It deliberately carries no `priceRange`, `aggregateRating`, `review` or opening hours ([07 decisions](./13-DECISIONS-LOG.md), D-007).
 
 The pages use semantic landmarks (`header`, `nav`, `main`, `section`, `footer`), exactly one `h1` per page (subpages get a dark `.page-hero` intro heading), and descriptive `h2`/`h3` structure. Project imagery was removed, so image SEO is not yet meaningful.
 
